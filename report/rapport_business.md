@@ -176,7 +176,7 @@ Mêmes avis, mêmes notes, même classement des applications. Seule l'analyse de
 - **Égalités signalées.** Certains « premiers motifs » reposaient sur un écart de moins d'un point.
 - **MyBOA atteint aussi le plafond de 5 000 avis**, ce que l'analyse ne signalait pas : ses avis ne remontent qu'à août 2022.
 
-### Deuxième version (juillet 2026)
+### Deuxième version (novembre 2026)
 
 Les chiffres de cette partie sont ceux de l'époque.
 
