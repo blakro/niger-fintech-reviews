@@ -305,7 +305,7 @@ def main() -> None:
     pain = [t for t in THEMES if t not in POSITIVE_THEMES]
     df["any_pain"] = df[pain].any(axis=1)
 
-    out_cols = ["reviewId", "score", "content", "at", "replyContent", "appVersion", "userName",
+    out_cols = ["reviewId", "score", "content", "at", "replyContent", "appVersion",
                 "thumbsUpCount", "app_id", "app_name", "month", "category", "n_words", "is_short",
                 "has_reply", "sentiment", *THEMES, "n_themes"]
     df[out_cols].to_csv(ROOT / "data/reviews_clean.csv", index=False, encoding="utf-8-sig")

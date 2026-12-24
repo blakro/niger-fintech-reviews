@@ -15,7 +15,7 @@
 2. **Une seule application concentre près de la moitié des plaintes.** Ecobank Mobile totalise 2 560 des 5 350 avis négatifs de l'échantillon (48 %). Sans Ecobank, les banques sont à 4,05/5 sur toute la période et à 4,31/5 sur la période commune.
 3. **Le problème n° 1 est l'accès au compte**, pas le design ni les frais. Codes de confirmation par SMS (« OTP ») qui n'arrivent pas, comptes bloqués, changement de téléphone impossible : ce sujet apparaît dans 31 % des avis négatifs (36 % côté banques). Viennent ensuite les mises à jour et installations ratées (20 %), les transactions (19 %) et les bugs (17 %). **Une exception de taille : My Airtel**, où 35 % des plaintes visent les forfaits et les bonus (« roue de la chance »).
 4. **Les mises à jour sont des moments de vérité.** Le passage d'Ecobank à sa version 4 (fin 2019) a fait chuter la note de 3,3 à 2,4, et aucune version n'a atteint 3,2 depuis. À l'inverse, les fortes hausses observées chez Atlantique Mobile et MyBOA s'expliquent en partie par un afflux d'avis positifs plutôt que par une baisse des plaintes : il faut les lire avec prudence.
-5. **Répondre aux avis ne suffit pas.** Les entreprises répondent à 64 % des avis négatifs, mais 96 % des réponses sont des messages types. Les trois applis qui répondent le plus (My Airtel, Ecobank, MyBOA) ont des notes très différentes (4,42, 2,78, 4,14), et le n° 1 du classement, My Nita, ne répond à aucun avis.
+5. **Répondre aux avis ne suffit pas.** Les entreprises répondent à 64 % des avis négatifs, mais 97 % des réponses sont des messages types. Les trois applis qui répondent le plus (My Airtel, Ecobank, MyBOA) ont des notes très différentes (4,42, 2,78, 4,14), et le n° 1 du classement, My Nita, ne répond à aucun avis.
 
 ## Chiffres clés
 
@@ -28,7 +28,7 @@
 | Avis très courts (≤ 3 mots : « top », « très bien ») | 45 % |
 | Avis négatifs qui citent un motif précis | 71 % (79 % si l'on exclut les avis très courts) |
 | Avis négatifs ayant reçu une réponse de l'entreprise | 64 % |
-| … dont messages types (copier-coller) | 96 % |
+| … dont messages types (copier-coller) | 97 % |
 | Note Mobile Money vs Banque, toute la période | 4,51 vs 3,62 |
 | Note Mobile Money vs Banque, période commune (mars → juillet 2026) | 4,61 vs 4,15 |
 
@@ -121,7 +121,7 @@ Chaque avis indique la version de l'application utilisée, ce qui permet de suiv
 | Application | Avis négatifs | Avec réponse de l'entreprise | Dont messages types | Note |
 |---|---|---|---|---|
 | My Airtel | 424 | 100 % | près de 100 % (seul le prénom change) | 4,42 |
-| Ecobank Mobile | 2 560 | 97 % | 91 % | 2,78 |
+| Ecobank Mobile | 2 560 | 97 % | 92 % | 2,78 |
 | MyBOA | 558 | 92 % | 99 % | 4,14 |
 | Atlantique Mobile | 654 | 5 % | 32 % (sur 44 réponses seulement) | 4,07 |
 | My Nita, Wave, Amanata, Coris, My KEAZ, BSIC | — | 0 % | — | de 2,38 à 4,70 |
@@ -152,6 +152,7 @@ Un « message type » est une réponse dont les 12 premiers mots sont identiques
 - **Sujets** : détection par mots-clés (texte mis en minuscules, accents retirés, recherche de mots entiers). Méthode simple, transparente et vérifiable, mais qui ne comprend ni l'ironie ni les avis en haoussa ou en zarma. 45 % des avis font 3 mots ou moins et ne peuvent pas être classés par sujet.
 - **Note ajustée** : (somme des notes + 50 × 4,10) ÷ (nombre d'avis + 50). **Fourchettes** des pourcentages : marge d'erreur à 95 % (méthode dite de Wilson).
 - **Tendance** : un écart est dit « net » si sa marge d'erreur à 95 % (méthode dite de Welch) exclut zéro et s'il atteint au moins 0,05 point.
+- **Noms des auteurs** : ils ne sont pas conservés. Le masquage est automatique et peut laisser passer une tournure inhabituelle.
 - **Représentativité** : les avis Play Store ne sont pas un sondage. Les utilisateurs très satisfaits et très mécontents s'expriment davantage, et une appli qui demande une note à ses utilisateurs en reçoit plus de positives.
 - **Pays** : les applis présentes dans plusieurs pays (Wave, Airtel, Ecobank, BOA…) incluent des avis d'utilisateurs hors Niger. Google n'indique pas le pays de l'auteur.
 - **Langue** : analyse volontairement limitée aux avis en français : c'est un choix du projet.
@@ -168,6 +169,7 @@ Les notes, le classement et la comparaison banques / mobile money sont inchangé
 - **Les avis écrits sans apostrophe** (« je n arrive pas », « refuse de s ouvrir ») sont maintenant reconnus, ainsi que « ne marche même pas » ou « refuse de s'ouvrir ». Les bugs passent de 14,9 % à 17,2 % des plaintes et deviennent le premier motif d'Atlantique Mobile.
 - **Les tendances ont une marge d'erreur.** Trois hausses annoncées (Ecobank, Atlantique Mobile et CCP Mobile) ne se distinguent en réalité pas du hasard.
 - **MyBOA atteint bien le plafond de 5 000 avis.** Un avis vide, retiré au nettoyage, la faisait passer à 4 999 et donc à tort pour une collecte complète.
+- **Les noms des auteurs ont été retirés des données publiées** : la colonne est supprimée et les mentions dans les textes (« Hello Aïcha, … ») sont remplacées par « [nom] ». Un nom différent ne cache donc plus un copier-coller : la part de messages types passe de 96 % à 97 %.
 
 ### Deuxième version
 

@@ -1,8 +1,11 @@
 """Les calculs : lexique des thèmes, outils statistiques, repérage des collectes plafonnées."""
+import json
+
 import pandas as pd
 import pytest
 
 import analyze_reviews as A
+from conftest import ROOT
 
 
 @pytest.mark.parametrize("sentence, must, must_not", A.LEXICON_TESTS, ids=[s for s, _, _ in A.LEXICON_TESTS])
@@ -47,7 +50,43 @@ def test_aucune_citation_publiee_ne_contient_de_coordonnees(agg):
     assert quotes
     for q in quotes:
         assert not A.CONTACT_RE.search(q["text"]), q["text"]
-        assert "userName" not in q
+
+
+@pytest.fixture(scope="module")
+def mask_names():
+    """La fonction d'anonymisation du notebook de collecte."""
+    nb = json.loads((ROOT / "notebooks/scrape_playstore_reviews.ipynb").read_text(encoding="utf-8"))
+    cells = ["".join(c["source"]) for c in nb["cells"]]
+    env: dict = {}
+    exec(next(c for c in cells if c.startswith("# 3 bis. Anonymisation")), env)
+    return env["mask_names"]
+
+
+@pytest.mark.parametrize("reply, user, expected", [
+    ("Hello Aïcha, Thanks for the rating.", "Aicha Test", "Hello [nom], Thanks for the rating."),
+    ("Chère Aïcha Test, merci.", "Un utilisateur de Google", "Chère [nom], merci."),
+    ("Bonjour Aïcha Test Nous vous présentons nos excuses.", "Aïcha Test", "Bonjour [nom] Nous vous présentons nos excuses."),
+    ("Merci de nous avoir contacté Aïcha Test. À bientôt.", "Autre Pseudo", "Merci de nous avoir contacté [nom]. À bientôt."),
+    ("Cher client, merci pour votre avis.", "Merci Client", "Cher client, merci pour votre avis."),
+    ("Bonjour, merci pour votre feedback.", "Aïcha Test", "Bonjour, merci pour votre feedback."),
+    ("Bonjour , nous vous remercions.", "Aïcha Test", "Bonjour , nous vous remercions."),
+])
+def test_noms_masques_dans_les_reponses(mask_names, reply, user, expected):
+    assert mask_names("Très bien", reply, user) == ("Très bien", expected)
+
+
+def test_nom_masque_quand_l_auteur_signe(mask_names):
+    assert mask_names("je suis aicha test, bonne appli", None, "Aïcha TEST") == ("je suis [nom], bonne appli", None)
+
+
+@pytest.mark.parametrize("path", ["data/all_playstore_reviews.csv", "data/reviews_clean.csv"])
+def test_aucun_nom_d_auteur_dans_les_fichiers_publies(path):
+    df = pd.read_csv(ROOT / path)
+    assert "userName" not in df.columns
+    greeted = df["replyContent"].dropna().str.extract(r"^\s*Hello ([^,!.\n]{1,40})[,!.]")[0].dropna()
+    assert len(greeted) > 4000
+    left = {x for x in greeted if "[nom]" not in x} - {"Merci", "You", "Ami"}     # pseudos qui ne sont pas des noms
+    assert not left, "réponses qui nomment encore l'auteur"
 
 
 def test_tendances_coherentes(agg):

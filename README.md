@@ -16,7 +16,7 @@ Ce projet lit **32 586 avis** laissés sur Google Play pour **20 applications** 
 - **Ecobank Mobile reçoit à elle seule près de la moitié (48 %) de toutes les plaintes.**
 - **Plainte n° 1 : « je n'arrive pas à entrer dans mon compte »** (code qui n'arrive pas, compte bloqué, nouveau téléphone). Elle revient dans près d'1 avis négatif sur 3 (31 %).
 - **My Airtel fait exception** : ses utilisateurs se plaignent d'abord des forfaits et des bonus (« roue de la chance ») : 35 % de ses avis négatifs.
-- **Répondre ne suffit pas** : les entreprises répondent à 64 % des avis négatifs, mais 96 % de leurs réponses sont des messages copiés-collés, et l'appli la mieux notée ne répond jamais.
+- **Répondre ne suffit pas** : les entreprises répondent à 64 % des avis négatifs, mais 97 % de leurs réponses sont des messages copiés-collés, et l'appli la mieux notée ne répond jamais.
 
 ---
 
@@ -42,6 +42,8 @@ Pour chaque avis, on garde :
 - la **date** ;
 - la **version de l'appli** utilisée (utile pour repérer les mises à jour ratées) ;
 - la **réponse de l'entreprise**, s'il y en a une.
+
+Le **nom de l'auteur n'est pas conservé**. Quand l'entreprise le cite (« Hello Aïcha, … ») ou que l'auteur signe son avis, il est remplacé par « [nom] ».
 
 Trois règles encadrent la collecte :
 - uniquement les avis **en français**, sur le **Google Play du Niger** ;
