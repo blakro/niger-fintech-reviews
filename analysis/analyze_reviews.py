@@ -1,6 +1,7 @@
 """Analyse des avis Google Play — Mobile Money & Banques au Niger.
 
-Entrée  : data/all_playstore_reviews.csv  (produit par notebooks/scrape_playstore_reviews.ipynb)
+Entrées : data/all_playstore_reviews.csv  (produit par notebooks/scrape_playstore_reviews.ipynb)
+          analysis/avis_temoins.csv       300 avis négatifs annotés à la main (mesure du lexique)
 Sorties : data/reviews_clean.csv          un avis par ligne, enrichi (thèmes, sentiment, longueur…)
           analysis/aggregates.json        tous les indicateurs calculés
           docs/data.js                    les mêmes indicateurs, lus par le dashboard (docs/index.html)
@@ -42,74 +43,118 @@ APP_TRENDS_SINCE = "2024-01-01"
 
 BANKS = {"Ecobank Mobile", "MyBOA", "BIA Niger Mobile", "My KEAZ (Orabank)", "BSIC NET",
          "Atlantique Mobile", "BAGRINET", "BIN MOBILE", "BHN Mobile"}
+MOBILE_MONEY = {"My Airtel", "MyMoovNiger", "Wave", "iMoney Finance", "My Nita", "Amanata",
+                "Al Izza Business Pay", "AFUWA MONEY", "ZeynaCash", "Coris Money V2", "CCP Mobile"}
+RAW_COLUMNS = {"reviewId", "score", "content", "at", "replyContent", "appVersion", "thumbsUpCount",
+               "app_id", "app_name"}
+CATEGORY = {**dict.fromkeys(BANKS, "Banque"), **dict.fromkeys(MOBILE_MONEY, "Mobile Money")}
 
 # ─────────────────────────────────────────────────────────────────────────────
 # LEXIQUE DES THÈMES (utilisé à l'étape 3)
-#    Le texte est d'abord mis en minuscules et débarrassé de ses accents
-#    (« Mise à jour » → « mise a jour »), puis chaque expression est cherchée
-#    comme MOT ENTIER : « lent » ne correspond plus à « excellent », « cher » ne
-#    correspond plus à « chercher » ou « marcher » (bugs de la version précédente).
-#    \w* = « n'importe quelle fin de mot » (connect\w* → connecter, connexion…)
+#    Le texte est d'abord mis en minuscules, débarrassé de ses accents
+#    (« Mise à jour » → « mise a jour ») et de ses fautes d'apostrophe les plus
+#    courantes (« je narrive », « je n arrive » → « je n'arrive »). Chaque
+#    expression est ensuite cherchée comme MOT ENTIER : « lent » ne correspond pas
+#    à « excellent », ni « cher » à « chercher ».
+#    \w*    = « n'importe quelle fin de mot » (connect\w* → connecter, connecte…)
+#    (?!…)  = « sauf si c'est suivi de… »    (?<!…) = « sauf si c'est précédé de… »
+#    La qualité du classement est mesurée sur les avis annotés à la main de
+#    analysis/avis_temoins.csv (voir lexicon_quality).
 # ─────────────────────────────────────────────────────────────────────────────
+APP = r"(?:l'|cette |votre |mon |ton |son |notre )?(?:appli\w*|app)"
+NEG = r"(?:meme |toujours |vraiment |tout simplement |presque )?(?:pas|plus|jamais)"
+
 THEMES: dict[str, list[str]] = {
     "Connexion / Accès": [
-        r"connexion", r"(?:de)?connect\w*", r"log ?in", r"otp", r"mot de passe", r"password", r"mdp",
-        r"codes?", r"pin", r"authentifi\w*", r"identifiants?", r"acceder", r"acces",
-        r"(?:de)?verrouill\w*", r"(?:de)?bloqu\w*", r"biometri\w*", r"empreinte\w*",
-        r"change\w* (?:de |mon |d')?(?:telephone|portable|appareil|numero|sim|puce)",
-        r"(?:n'arrive|arrive) (?:pas|plus) a (?:me |m')?(?:connect\w*|acceder|entrer)",
+        # « connexion internet », « bonne connexion » parlent du réseau, pas du compte
+        r"(?<!bonne )(?<!sans )(?<!hors )(?<!pas de )(?<!verifier ma )(?<!verifier votre )conn?e(?:x|ct)ions?"
+        r"(?! (?:a )?(?:l')?internet| est (?:bonne|lente|stable|faible))",
+        r"(?:de|re)?connect(?:e|er|es|ez|ee|ent|ant)", r"log ?in", r"otp",
+        r"mots? de pass\w*", r"password", r"mdp",
+        # le « code GAB » sert à retirer de l'argent, il est rangé dans Transactions
+        r"(?<!generer un )(?<!genere un )(?<!generer le )(?<!generer des )codes?(?! (?:de retrait|gab|d'erreur|erreur|cvv))",
+        r"pin", r"authentifi\w*", r"identifiants?", r"nom d'utilisateur",
+        r"(?:utilisateur|client) (?:introuvable|inconnu)", r"questions? (?:secretes?|de securite)",
+        r"acced\w*", r"acces+", r"(?:de)?ver+ou?il+\w*", r"(?:de)?bloqu\w*", r"biometri\w*", r"empreintes?",
+        r"r?entrer? (?:dans|sur) (?:mon |le |l'|son )?(?:compte|appli\w*|espace)", r"ouvrir mon compte",
+        r"chang\w* (?:de |mon |d'|le |votre )?(?:numero de )?(?:telephone|portable|appareil|numero|sim|puce)",
     ],
     "Inscription / Activation": [
         r"inscri\w*", r"enregistr\w*", r"enrol\w*", r"enroul\w*",
-        r"cre\w* (?:un |mon |de |le )?compte", r"creation (?:de |du )?compte", r"ouvr\w* (?:un )?compte",
-        r"activ(?:er|ation|e)", r"kyc", r"piece d'identite", r"carte d'identite", r"selfie", r"profil",
+        r"cre(?:er|e|ez|ation)\w* (?:\w+ ){0,2}(?:comptes?|profil)", r"ouvr\w* (?:un )?compte",
+        # « activer un forfait », « activer ma carte » : autre sujet
+        r"(?:re)?activ(?:er|ation|e|ee)(?! (?:\w+ ){0,2}(?:forfaits?|bonus|cartes?|megas?))",
+        r"kyc", r"pieces? d'identite", r"cartes? d'identite", r"selfie",
+        r"(?:configur\w*|ajout\w*) (?:mon |un |le )?profil",
     ],
     "Bugs / Plantages": [
-        r"bug\w*", r"beug\w*", r"crash\w*", r"plant\w*", r"erreur\w*", r"error",
-        r"ne (?:marche|fonctionne|s'ouvre|repond) (?:pas|plus)", r"(?:marche|fonctionne|s'ouvre) (?:pas|plus)",
+        r"bug\w*", r"beug\w*", r"bogue\w*", r"crash\w*", r"plant(?:e|er|es|ee|ages?)", r"erreurs?", r"error",
+        r"(?:marche|fonctionne|fonctionnent|s'ouvre|s'affiche|demarre) " + NEG,
+        r"(?:ca|sa|cela|elle|" + APP + r") (?:ne |n')?(?:repond|passe|charge) " + NEG,
+        r"rien (?:ne |n'y |n')?(?:marche|fonctionne|passe)", r"(?:marche|fonctionne) (?:tres )?mal",
         r"(?:pas|plus|non) fonctionnel\w*", r"(?:dys|dis)fonction\w*",
-        r"(?:n'arrive|arrive) (?:pas|plus|jamais) a (?:l'|s')?ouvrir",
-        r"ferme (?:toute )?seule?", r"page blanche", r"ecran (?:blanc|noir)", r"panne\w*",
-        r"maintenance", r"reessayer plus tard",
+        r"refuse (?:meme |toujours )?(?:de |d')(?:de )?(?:s'ouvrir|ouvrir|fonctionner|marcher|demarrer|passer|charger|se lancer)",
+        r"(?:n'arrive|arrive) " + NEG + r" a (?:l'|s')?ouvrir", r"impossible (?:de |d')(?:l'|s')?ouvrir (?:l'|cette )?appli\w*",
+        r"(?:se )?ferme (?:toute )?seule?", r"page blanche", r"ecran (?:blanc|noir)", r"pannes?",
+        r"maintenance", r"(?:re)?essayer plus tard", r"try again later", r"(?:problemes?|soucis?) techniques?",
+        r"instable", r"inutilisable", r"indisponib\w*",
     ],
     "Mise à jour / Installation": [
-        r"mises? a jour", r"mettre a jour", r"update\w*", r"(?:nouvelle|ancienne|derniere) version", r"version",
-        r"(?:re)?install\w*", r"desinstall\w*", r"telecharg\w*",
+        r"(?<!jamais )(?<!soldes )mis(?:es?)? a jours?", r"mettre (?:\w+ )?a jour", r"maj", r"update\w*",
+        r"(?:nouvel(?:le)?|ancien(?:ne)?|derniere|precedente|autre) (?:version|appli\w*|app)", r"version",
+        r"proceed\w*", r"migr(?:er|ation|ate|ite)",
+        # « désinstaller » seul exprime la colère, pas un problème d'installation
+        r"(?:re)?install\w*", r"(?:re)?telecharg\w*",
     ],
     "Transactions / Argent": [
-        r"transfert\w*", r"transferer", r"transactions?", r"retraits?", r"retir\w*", r"depots?", r"deposer",
-        r"paiements?", r"payer", r"virements?", r"solde", r"argent", r"debit\w*", r"rembours\w*",
-        r"credit\w*", r"recharg\w*", r"factur\w*", r"operations?", r"plafon\w*", r"deplafon\w*",
+        r"trans?fer\w*", r"tranf\w*", r"transactions?", r"retraits?", r"retir(?:er|e|es|ee|ez)", r"depots?", r"deposer",
+        r"paie\w*", r"payements?", r"payer", r"virements?", r"soldes?", r"argent", r"fonds",
+        r"(?<!haut )(?<!bon )(?<!bas )debit\w*", r"rembours\w*", r"credit\w*", r"recharg\w*", r"factur\w*",
+        r"operations?", r"plafon\w*", r"deplafon\w*", r"releves?", r"historique", r"salaires?", r"bourses?",
+        r"gener\w* (?:un |le |des |mon |de )?codes?", r"codes? (?:de retrait|gab)", r"unites",
     ],
     "Carte bancaire": [
-        r"cartes? (?:virtuelles?|visa|bancaires?|prepayees?|gim|gab)", r"visa", r"mastercard",
+        r"cartes?(?! (?:sim|d'identite|nationale|cni|d'electeur))", r"visa", r"mastercard", r"cvv",
     ],
     "Frais / Tarifs": [
-        r"frais", r"tarif\w*", r"commissions?", r"chers?", r"cheres?", r"couts?", r"couteu\w*",
-        r"preleve\w*", r"prelevements?", r"gratuit\w*", r"taxes?", r"ponctions?",
+        # « cher » n'est un prix que dans certaines tournures : « Chers développeurs » n'en parle pas
+        r"frais", r"tarif\w*", r"commissions?", r"(?:trop|tres|plus|moins|si|aussi|assez|est|sont|coute|coutent|vraiment|pas) cher(?:e|s|es)?",
+        r"couts?", r"coute\w*", r"couteu\w*", r"preleve\w*", r"prelevements?", r"(?<!en )payante?s?", r"taxes?", r"ponctions?",
+        r"(?<!giga )(?<!go )(?<!gb )(?<!mb )(?<!mo )(?<!forfait )(?<!megas )gratuit\w*",
     ],
     "Service client": [
-        r"service clients?", r"service apres", r"support", r"assistance", r"customer (?:service|care)",
-        r"conseill(?:er|ere)s?", r"gestionnaire", r"joindre", r"injoignable", r"contact\w*",
-        r"reclamations?", r"aucune (?:aide|reponse|suite)", r"personne ne (?:repond|decroche)",
-        r"sans (?:aucune )?(?:explications?|communication|reponse)", r"call ?center", r"centre d'appel",
-        r"hotline", r"numero vert",
+        r"services? (?:clients?|clientele|apres|support|technique|en ligne|d'aide|d'assistance|depannage)", r"clientele",
+        r"support", r"assistance", r"customer (?:service|care)", r"conseill(?:er|ere)s?", r"gestionnaires?",
+        r"agences?", r"joindre (?:le|la|les|votre|vos|un|quelqu'un)", r"injoignables?", r"contact(?:er|e|es|ez)", r"reclam\w*",
+        r"(?:aucune?|sans|pas de|jamais de|pas eu de) (?:aide|reponses?|suite|retours?|explications?|communication|solutions?)",
+        r"personne ne (?:repond|decroche)", r"(?:vous|ils|on|me|m'ont) (?:ne |n'ont |n'avez )?(?:repond\w*|repondu) (?:pas|jamais)",
+        r"(?:jamais|pas) repondu", r"decroch\w*", r"(?:je (?:vous |les )?|j'ai )(?:appelle|appele|ecrit|ecris)",
+        r"call ?center", r"centre d'appels?", r"hotline", r"numero vert",
+    ],
+    "Forfaits / Bonus": [
+        r"forfaits?", r"bonus", r"roue", r"roulette", r"jet+ons?", r"recompenses?", r"cadeaux?", r"tirages?",
+        r"(?![2-5] ?g\b)\d+ ?(?:g|go|gb|gigas?|megas?)", r"gigas?", r"gigabits?", r"megas?", r"netmilay",
     ],
     "Lenteur / Réseau": [
-        r"lente?s?", r"lenteurs?", r"lentement", r"slow", r"reseaux?", r"network", r"internet",
+        r"lente?s?", r"lenteurs?", r"lentement", r"slow", r"reseaux?", r"network", r"internet", r"donnees mobiles",
+        r"(?:sans|hors|pas de|bonne|mauvaise|verifier ma|verifier votre) connexion", r"connexion est (?:lente|faible)",
         r"chargement", r"charge pas", r"ne charge", r"tourne en rond", r"attente", r"attendre",
-        r"timeout", r"delais?",
+        r"trop (?:de temps|long|longue)", r"prend (?:du|beaucoup de|trop de) temps", r"rame", r"timeout", r"delais?",
     ],
     "Sécurité / Fraude": [
-        r"securi\w*", r"arnaqu\w*", r"escro\w*", r"fraud\w*", r"vol", r"vole", r"volee", r"voleurs?",
-        r"pirat\w*", r"hack\w*", r"disparu\w*", r"disparition",
+        r"(?<!question de )(?<!questions de )(?<!code de )securi\w*", r"arnaqu\w*", r"escro\w*", r"fraud\w*",
+        r"vol", r"vole(?:r|e|es|z|nt)?(?! le temps)", r"voleurs?", r"pirat\w*", r"hack\w*", r"disparu\w*", r"disparition",
     ],
     "Facilité / Rapidité": [
-        r"facile\w*", r"simple\w*", r"simplicite", r"pratique\w*", r"interface", r"design", r"intuiti\w*",
+        # « tout simplement nul », « pratiquement jamais » ne sont pas des compliments
+        r"(?<!pas )(?<!pas tres )facile\w*", r"(?<!pas )simples?", r"simplicite", r"simplifi\w*",
+        r"(?<!pas )(?<!peu )(?<!pas tres )pratiques?", r"interface", r"design", r"intuiti\w*",
         r"ergonom\w*", r"rapide\w*", r"rapidite", r"fluide", r"efficace\w*", r"accessible",
     ],
 }
 POSITIVE_THEMES = {"Facilité / Rapidité"}   # thèmes « compliments » (exclus des irritants)
+
+ENTRY_THEMES = ("Connexion / Accès", "Inscription / Activation", "Mise à jour / Installation")   # « réussir à entrer »
 
 # Phrases témoins : le script s'arrête si le lexique ne les classe pas comme attendu.
 # Ajoutez-en une à chaque fois que vous corrigez une erreur de classement.
@@ -129,6 +174,17 @@ LEXICON_TESTS = [
     ("Service client injoignable", {"Service client"}, set()),
     ("On m'a volé mon argent, c'est une arnaque", {"Sécurité / Fraude", "Transactions / Argent"}, set()),
     ("Simple, facile et rapide", {"Facilité / Rapidité"}, set()),
+    ("Je narrive pas à rentrer dans mon compte", {"Connexion / Accès"}, set()),
+    ("On me dit toujours profil verrouillé", {"Connexion / Accès"}, {"Inscription / Activation"}),
+    ("Je n ai pas de connexion internet", {"Lenteur / Réseau"}, {"Connexion / Accès"}),
+    ("Impossible de générer un code pour le GAB", {"Transactions / Argent"}, {"Connexion / Accès"}),
+    ("L'application refuse de s'ouvrir", {"Bugs / Plantages"}, set()),
+    ("Depuis la MAJ rien ne marche", {"Mise à jour / Installation", "Bugs / Plantages"}, set()),
+    ("Chers développeurs, revoyez cette application", set(), {"Frais / Tarifs"}),
+    ("Je n'ai pas reçu mon bonus de 1Go", {"Forfaits / Bonus"}, set()),
+    ("Activer un forfait est impossible", {"Forfaits / Bonus"}, {"Inscription / Activation"}),
+    ("Je vous écris mais vous ne répondez jamais", {"Service client"}, {"Bugs / Plantages"}),
+    ("C'est tout simplement nul", set(), {"Facilité / Rapidité"}),
 ]
 
 
@@ -142,8 +198,14 @@ def normalize(text: str) -> str:
 THEME_RE = {t: re.compile(r"\b(?:" + "|".join(alts) + r")\b") for t, alts in THEMES.items()}
 
 
+def fix_apostrophes(text: str) -> str:
+    """« je narrive », « je n arrive », « l application » → « je n'arrive », « l'application »."""
+    text = re.sub(r"\bnarriv", "n'arriv", text)
+    return re.sub(r"\b([cdjlmnst]|qu)[ .´`]{1,2}(?=[aeiouh])", r"\1'", text)
+
+
 def themes_of(text: str) -> set[str]:
-    t = normalize(text)
+    t = fix_apostrophes(normalize(text))
     return {name for name, rx in THEME_RE.items() if rx.search(t)}
 
 
@@ -208,6 +270,45 @@ def to_json_safe(obj):
     return obj
 
 
+def lexicon_quality(sample: str = "verification") -> dict:
+    """Compare le classement automatique aux avis annotés à la main (analysis/avis_temoins.csv).
+
+    precision : parmi les sujets détectés, % réellement présents dans l'avis.
+    recall    : parmi les sujets réellement présents, % détectés.
+    Échantillon « reglage » : consulté pendant la mise au point du lexique (score flatteur).
+    Échantillon « verification » : tiré et annoté après, c'est lui qui donne la mesure honnête.
+    """
+    gold = pd.read_csv(ROOT / "analysis/avis_temoins.csv", keep_default_na=False)
+    gold = gold[gold["echantillon"] == sample]
+    pain = set(THEMES) - POSITIVE_THEMES
+    truth = [set(t.split(" + ")) - {""} for t in gold["themes"]]
+    found = [themes_of(text) & pain for text in gold["content"]]
+
+    def rates(names: set[str]) -> dict:
+        tp = sum(len(t & f & names) for t, f in zip(truth, found))
+        n_true, n_found = (sum(len(x & names) for x in xs) for xs in (truth, found))
+        return {"n": n_true, "precision": r(100 * tp / n_found, 0) if n_found else None,
+                "recall": r(100 * tp / n_true, 0) if n_true else None}
+
+    return {"n_reviews": len(gold), **rates(pain), "by_theme": {t: rates({t}) for t in THEMES if t in pain}}
+
+
+def main_complaint(neg_app: pd.DataFrame, pain: list[str]) -> dict:
+    """Premier motif de plainte d'une app, et les motifs trop proches pour être départagés.
+
+    Deux motifs sont « à égalité » si l'écart entre eux peut venir du hasard (test de McNemar à 95 %).
+    """
+    shares = neg_app[pain].mean().sort_values(ascending=False, kind="stable")
+    top = shares.index[0]
+    ties = []
+    for other in shares.index[1:]:
+        only_top = int((neg_app[top] & ~neg_app[other]).sum())
+        only_other = int((neg_app[other] & ~neg_app[top]).sum())
+        if (only_top - only_other) ** 2 < 1.96**2 * (only_top + only_other):
+            ties.append(other)
+    return {"theme": top, "pct": r(100 * shares.iloc[0], 1), "ties": ties}
+
+
 def reply_core(text: str) -> str:
     """Cœur d'une réponse d'éditeur, sans formule d'appel ni signature (pour repérer les copier-coller)."""
     t = normalize(text).split("^")[0]
@@ -216,20 +317,37 @@ def reply_core(text: str) -> str:
     return " ".join(t.split()[:12])
 
 
+def load_raw(path: Path) -> pd.DataFrame:
+    """Lit les avis bruts et s'arrête avec un message clair si le fichier n'est pas exploitable."""
+    if not path.exists():
+        raise SystemExit(f"Fichier introuvable : {path}\nLancez d'abord notebooks/scrape_playstore_reviews.ipynb.")
+    # Seule une case vide est « manquante » : un avis qui dit « null » ou « NA » est un vrai avis.
+    raw = pd.read_csv(path, keep_default_na=False, na_values=[""], dtype={"appVersion": "str"})
+    missing = RAW_COLUMNS - set(raw.columns)
+    if missing:
+        raise SystemExit(f"Colonnes absentes de {path.name} : {', '.join(sorted(missing))}")
+    unknown = set(raw["app_name"]) - set(CATEGORY)
+    if unknown:
+        raise SystemExit(f"Applications sans catégorie : {', '.join(sorted(map(str, unknown)))}\n"
+                         "Ajoutez-les à BANKS ou à MOBILE_MONEY dans la section « 1. PARAMÈTRES ».")
+    return raw
+
+
 def main() -> None:
     check_lexicon()
 
     # ─────────────────────────────────────────────────────────────────────────
     # 2. CHARGEMENT & NETTOYAGE
     # ─────────────────────────────────────────────────────────────────────────
-    raw = pd.read_csv(ROOT / "data/all_playstore_reviews.csv")
+    raw = load_raw(ROOT / "data/all_playstore_reviews.csv")
     n_raw = len(raw)
+    n_collected = raw.groupby("app_name").size()     # avant nettoyage : sert à repérer les apps plafonnées
     dup_ids = int(raw["reviewId"].duplicated().sum())
     df = raw.drop_duplicates("reviewId").dropna(subset=["content"]).copy()
     df["at"] = pd.to_datetime(df["at"], errors="coerce")
     df = df.dropna(subset=["at"])
     df["month"] = df["at"].dt.to_period("M").astype(str)
-    df["category"] = df["app_name"].map(lambda a: "Banque" if a in BANKS else "Mobile Money")
+    df["category"] = df["app_name"].map(CATEGORY)
     df["n_words"] = df["content"].map(lambda s: len(normalize(s).split()))
     df["is_short"] = df["n_words"] <= SHORT_REVIEW_WORDS
     df["has_reply"] = df["replyContent"].notna()
@@ -246,7 +364,8 @@ def main() -> None:
     pain = [t for t in THEMES if t not in POSITIVE_THEMES]
     df["any_pain"] = df[pain].any(axis=1)
 
-    out_cols = ["reviewId", "score", "content", "at", "replyContent", "appVersion", "userName",
+    # Les noms des auteurs (userName) ne servent pas à l'analyse : ils ne sont pas recopiés.
+    out_cols = ["reviewId", "score", "content", "at", "replyContent", "appVersion",
                 "thumbsUpCount", "app_id", "app_name", "month", "category", "n_words", "is_short",
                 "has_reply", "sentiment", *THEMES, "n_themes"]
     df[out_cols].to_csv(ROOT / "data/reviews_clean.csv", index=False, encoding="utf-8-sig")
@@ -262,7 +381,7 @@ def main() -> None:
 
     # 4.a Couverture : quelles périodes sont réellement comparables ?
     cov = df.groupby("app_name").agg(n=("reviewId", "size"), first=("at", "min"), last=("at", "max"))
-    cov["capped"] = cov["n"] >= CAP_PER_APP
+    cov["capped"] = n_collected >= CAP_PER_APP
     # Pour une app tronquée, on n'a que ses 5 000 avis les plus récents : sa période couverte
     # commence à son 1er avis collecté. La « fenêtre commune » commence quand TOUTES les apps
     # tronquées sont couvertes — à l'intérieur, toutes les apps sont comparées sur la même période.
@@ -291,6 +410,9 @@ def main() -> None:
         "pct_short": r(pct(df["is_short"]), 1),
         "neg_with_theme": r(pct(neg["any_pain"]), 1),
         "neg_with_theme_long": r(pct(neg.loc[~neg["is_short"], "any_pain"]), 1),
+        "neg_with_theme_bk": r(pct(neg.loc[neg["category"] == "Banque", "any_pain"]), 1),
+        "neg_with_theme_mm": r(pct(neg.loc[neg["category"] == "Mobile Money", "any_pain"]), 1),
+        "neg_entry_bk": r(pct(neg.loc[neg["category"] == "Banque", list(ENTRY_THEMES)].any(axis=1)), 1),
         "period": f"{start.date()} → {end.date()}",
         "period_start": str(start.date()), "period_end": str(end.date()),
     }
@@ -326,10 +448,7 @@ def main() -> None:
         recent = g[g["at"] > trend_mid]
         prev_complete = (not c["capped"]) or c["first"] <= trend_start
         trend_ok = prev_complete and len(prev) >= MIN_REVIEWS_WINDOW and len(recent) >= MIN_REVIEWS_WINDOW
-        top_pain = None
-        if len(gn) >= 20:
-            shares = gn[pain].mean().sort_values(ascending=False)
-            top_pain = {"theme": shares.index[0], "pct": r(100 * shares.iloc[0], 1)}
+        top_pain = main_complaint(gn, pain) if len(gn) >= 20 else None
         tpl = templated_by_app["mean"].get(app) if templated_by_app["size"].get(app, 0) >= 20 else None
         rows.append({
             "app_name": app, "cat": g["category"].iloc[0], "reviews": b["n"],
@@ -371,13 +490,13 @@ def main() -> None:
     # 4.g Évolution mensuelle (global + par catégorie) et des principales apps
     mo = df[df["at"] >= MONTHLY_SINCE]
     monthly = mo.groupby("month").agg(n=("score", "size"), avg=("score", "mean"))
-    by_cat = mo.groupby(["month", "category"])["score"].agg(["size", "mean"]).unstack()
+    by_cat = mo.groupby(["month", "category"])["score"].agg(["size", "mean"])
+    n_cat = by_cat["size"].unstack(fill_value=0).reindex(columns=["Banque", "Mobile Money"], fill_value=0)
+    avg_cat = by_cat["mean"].unstack().reindex(columns=["Banque", "Mobile Money"])   # NaN = aucun avis ce mois-là
     agg["monthly"] = [
         {"month": m, "n": int(row["n"]), "avg": r(row["avg"]),
-         "n_bk": int(by_cat[("size", "Banque")].get(m, 0) or 0) if ("size", "Banque") in by_cat else 0,
-         "n_mm": int(by_cat[("size", "Mobile Money")].get(m, 0) or 0) if ("size", "Mobile Money") in by_cat else 0,
-         "avg_bk": r(by_cat[("mean", "Banque")].get(m)) if ("mean", "Banque") in by_cat else None,
-         "avg_mm": r(by_cat[("mean", "Mobile Money")].get(m)) if ("mean", "Mobile Money") in by_cat else None}
+         "n_bk": int(n_cat.loc[m, "Banque"]), "n_mm": int(n_cat.loc[m, "Mobile Money"]),
+         "avg_bk": r(avg_cat.loc[m, "Banque"]), "avg_mm": r(avg_cat.loc[m, "Mobile Money"])}
         for m, row in monthly.iterrows()
     ]
     agg["sample_entries"] = [
@@ -407,6 +526,7 @@ def main() -> None:
         })
     themes.sort(key=lambda x: (x["positive"], -x["share_of_neg"]))
     agg["themes"] = themes
+    agg["lexicon_quality"] = lexicon_quality()
 
     # 4.i Matrice app × thème : % des avis négatifs de chaque app qui citent chaque thème
     matrix = []
@@ -446,13 +566,14 @@ def main() -> None:
         sel = pool[pool[t] & (pool["score"] >= 4 if t in POSITIVE_THEMES else pool["is_neg"])]
         picks = []
         for _, x in sel.iterrows():
-            if x["reviewId"] in used:
+            txt = re.sub(r"\s+", " ", str(x["content"])).strip()
+            txt = txt if len(txt) <= 320 else txt[:317].rsplit(" ", 1)[0] + "…"
+            # l'extrait affiché doit lui-même parler du sujet (pas seulement la partie coupée)
+            if x["reviewId"] in used or t not in themes_of(txt):
                 continue
             used.add(x["reviewId"])
-            txt = re.sub(r"\s+", " ", str(x["content"])).strip()
             picks.append({"app": x["app_name"], "score": int(x["score"]), "date": str(x["at"].date()),
-                          "thumbs": int(x["thumbsUpCount"]),
-                          "text": txt if len(txt) <= 320 else txt[:317].rsplit(" ", 1)[0] + "…"})
+                          "thumbs": int(x["thumbsUpCount"]), "text": txt})
             if len(picks) == 3:
                 break
         verb[t] = picks
@@ -471,6 +592,9 @@ def main() -> None:
     print(f"✔ {k['total_reviews']:,} avis · {k['n_apps']} apps · note moyenne {k['avg_score']} · "
           f"{k['pct_negative']} % négatifs".replace(",", " "))
     print(f"✔ Fenêtre commune de comparaison : {agg['windows']['common_start']} → {agg['windows']['common_end']}")
+    q = agg["lexicon_quality"]
+    print(f"✔ Classement par sujet, mesuré sur {q['n_reviews']} avis annotés : "
+          f"précision {q['precision']:.0f} %, rappel {q['recall']:.0f} %")
     print("✔ Fichiers écrits : data/reviews_clean.csv · analysis/aggregates.json · docs/data.js")
 
 

@@ -15,6 +15,7 @@ Ce projet lit **32 586 avis** laissés sur Google Play pour **20 applications** 
 - **Les mieux notées** : My Nita (4,7) et Wave (4,6). **Les moins bien notées** : My KEAZ d'Orabank (2,4, sur seulement 222 avis) et Ecobank Mobile (2,8).
 - **Ecobank Mobile reçoit à elle seule près de la moitié (48 %) de toutes les plaintes.**
 - **Plainte n° 1 : « je n'arrive pas à entrer dans mon compte »** (code qui n'arrive pas, compte bloqué, nouveau téléphone). Elle revient dans près d'1 avis négatif sur 3 (31 %).
+- **Chez My Airtel, le sujet qui fâche, ce sont les forfaits et les bonus** promis mais non reçus (36 % de ses avis négatifs).
 - **Répondre ne suffit pas** : les entreprises répondent à 64 % des avis négatifs, mais 96 % de leurs réponses sont des messages copiés-collés, et l'appli la mieux notée ne répond jamais.
 
 ---
@@ -61,19 +62,26 @@ C'est le cœur de l'analyse. Pour chaque sujet, on a établi une **liste de mots
 
 | Sujet | Exemples de mots-clés |
 |---|---|
-| Connexion / Accès | connexion, code, OTP (code reçu par SMS), mot de passe, compte bloqué, changer de téléphone |
+| Connexion / Accès | connexion, code, OTP (code reçu par SMS), mot de passe, compte bloqué, profil verrouillé, changer de téléphone |
 | Inscription / Activation | inscription, créer un compte, enrôlement, activer, pièce d'identité |
-| Mise à jour / Installation | mise à jour, nouvelle version, installer, télécharger |
-| Bugs / Plantages | bug, plante, erreur, ne marche pas, ne s'ouvre pas |
+| Mise à jour / Installation | mise à jour, MAJ, nouvelle version, installer, télécharger |
+| Bugs / Plantages | bug, plante, erreur, ne marche pas, refuse de s'ouvrir |
 | Transactions / Argent | transfert, retrait, dépôt, paiement, solde, argent |
-| Carte bancaire | carte virtuelle, carte Visa |
-| Frais / Tarifs | frais, tarif, commission, cher |
-| Service client | service client, injoignable, réclamation, aucune réponse |
+| Carte bancaire | carte virtuelle, carte Visa, carte prépayée |
+| Frais / Tarifs | frais, tarif, commission, trop cher |
+| Service client | service client, agence, réclamation, aucune réponse |
+| Forfaits / Bonus | forfait, bonus, giga, roue de la chance |
 | Lenteur / Réseau | lent, lenteur, réseau, internet, chargement |
 | Sécurité / Fraude | sécurité, arnaque, fraude, vol, piratage |
 | Facilité / Rapidité *(compliments)* | facile, simple, pratique, rapide, efficace |
 
 > ⚠️ **Le piège des mots cachés.** Le mot « lent » se cache dans « excel**lent** ». Une première version de l'analyse comptait donc les avis « Excellent ! » comme des plaintes de lenteur (plus de 1 000 avis mal rangés). Désormais, on ne cherche que des **mots entiers**. Une liste de phrases témoins est vérifiée automatiquement à chaque lancement : si « Excellent application » était à nouveau rangé dans « Lenteur », le programme s'arrêterait avec un message d'erreur.
+
+**Peut-on faire confiance à ce tri ?** On l'a mesuré. 100 avis négatifs, tirés au hasard, ont été lus un par un et rangés sans regarder la réponse du programme. En comparant les deux :
+- le programme **retrouve 89 %** des sujets réellement présents ;
+- **81 %** des sujets qu'il annonce sont corrects.
+
+Il se trompe donc parfois sur un avis précis, mais les grandes tendances sont solides. La lecture a été faite par une IA, sans relecture humaine : vos corrections dans `analysis/avis_temoins.csv` sont les bienvenues.
 
 ### Étape 4 : Calculer les indicateurs 🧮
 
@@ -85,7 +93,7 @@ C'est le cœur de l'analyse. Pour chaque sujet, on a établi une **liste de mots
 | **Fourchette** | La marge d'erreur d'un pourcentage. « 15 % d'avis négatifs (9 à 22 %) » veut dire : avec si peu d'avis, la vraie valeur est probablement entre 9 et 22 %. Plus l'appli a d'avis, plus la fourchette est étroite. |
 | **Période commune** | Une comparaison sur les **mêmes mois** pour tout le monde. Comme on ne garde que les 5 000 derniers avis, ceux de Wave ne couvrent que 4 mois alors que ceux d'une banque peuvent remonter à 2019. C'est comme comparer deux équipes de foot : il faut regarder la même saison. |
 | **Tendance** | La note des 6 derniers mois comparée aux 6 mois précédents. ▲ = ça monte, ▼ = ça baisse. « Pas assez de recul » = la période précédente est incomplète ou compte trop peu d'avis. |
-| **Principal motif de plainte** | Le sujet le plus cité dans les avis négatifs d'une appli. |
+| **Principal motif de plainte** | Le sujet le plus cité dans les avis négatifs d'une appli. « À égalité » = l'écart avec un autre sujet est trop faible pour les départager. |
 | **Note par version** | La satisfaction pour chaque version de l'appli, pour voir si une mise à jour a amélioré ou abîmé l'expérience. |
 | **Messages types** | Les réponses de l'entreprise qui commencent par exactement la même phrase que d'autres réponses (copier-coller). |
 
@@ -101,7 +109,7 @@ Le tableau de bord est mis à jour **automatiquement** dès qu'on relance l'anal
 
 ## 🧭 Comment lire le tableau de bord
 
-Tout en haut, **« À retenir »** donne les 4 messages clés : commencez par là. Juste en dessous, **« Les mots utilisés sur cette page »** explique le vocabulaire (note ajustée, fourchette, période commune…).
+Tout en haut, des boutons mènent directement à chaque partie. **« À retenir »** donne les 4 messages clés : commencez par là. Juste en dessous, **« Les mots utilisés sur cette page »** explique le vocabulaire (note ajustée, fourchette, période commune…).
 
 Viennent ensuite 7 parties, numérotées comme sur la page :
 
@@ -133,12 +141,14 @@ Sous la plupart des graphiques, **« Voir les données »** affiche les chiffres
 | Dossier / fichier | Contenu |
 |---|---|
 | `notebooks/scrape_playstore_reviews.ipynb` | **Étape 1** : le programme qui collecte les avis |
-| `data/all_playstore_reviews.csv` | Les avis bruts, tels que collectés |
+| `data/all_playstore_reviews.csv` | Les avis bruts, tels que collectés (noms publics des auteurs compris) |
 | `analysis/analyze_reviews.py` | **Étapes 2 à 4** : nettoyage, classement par sujet, calculs. La liste des mots-clés se trouve en haut de ce fichier. |
-| `data/reviews_clean.csv` | Les avis nettoyés, avec leurs sujets |
+| `data/reviews_clean.csv` | Les avis nettoyés, avec leurs sujets, sans les noms des auteurs |
+| `analysis/avis_temoins.csv` | 300 avis annotés un par un, pour mesurer la fiabilité du tri par sujet |
 | `analysis/aggregates.json` | Tous les chiffres calculés |
 | `docs/index.html` + `docs/data.js` | **Étape 5** : le tableau de bord (`docs/chart.umd.min.js` est l'outil qui dessine les graphiques) |
 | `report/rapport_business.md` | **Étape 5** : le rapport écrit |
+| `tests/` | Les vérifications automatiques |
 
 ---
 
@@ -147,7 +157,7 @@ Sous la plupart des graphiques, **« Voir les données »** affiche les chiffres
 Prérequis : Python 3.10 ou plus récent.
 
 ```bash
-pip install pandas google-play-scraper
+pip install -r requirements.txt
 ```
 
 **1. Collecter** : exécuter `notebooks/scrape_playstore_reviews.ipynb` (Colab ou Jupyter). Le dossier `checkpoints/` permet de reprendre après une coupure. Placer le fichier produit, `all_playstore_reviews.csv`, dans `data/`.
@@ -160,6 +170,14 @@ python analysis/analyze_reviews.py
 
 **3. Voir le résultat** : ouvrir `docs/index.html` dans un navigateur. Aucune connexion internet n'est nécessaire : la bibliothèque de graphiques (Chart.js 4.5.1, licence MIT) est incluse dans `docs/`.
 
-**Modifier un réglage** : tous les paramètres (plafond, seuils, poids de la note ajustée, fenêtre de tendance) sont regroupés en haut de `analysis/analyze_reviews.py`, section « 1. PARAMÈTRES ». Pour corriger un classement par sujet, modifier le dictionnaire `THEMES` et ajouter une phrase témoin dans `LEXICON_TESTS`.
+**4. Vérifier** : cette commande contrôle les calculs, la fiabilité du tri par sujet, et que les chiffres écrits dans ce README et dans le rapport correspondent aux données.
+
+```bash
+python -m pytest
+```
+
+Les mêmes vérifications tournent sur GitHub à chaque envoi. Si un chiffre du rapport n'est plus à jour, le message d'erreur donne la phrase ou la ligne attendue.
+
+**Modifier un réglage** : tous les paramètres (plafond, seuils, poids de la note ajustée, fenêtre de tendance) sont regroupés en haut de `analysis/analyze_reviews.py`, section « 1. PARAMÈTRES ». Pour corriger un classement par sujet, modifier le dictionnaire `THEMES` et ajouter une phrase témoin dans `LEXICON_TESTS`. Pour ajouter une application, indiquer sa catégorie dans `BANKS` ou `MOBILE_MONEY`.
 
 **Publication GitHub Pages** : Settings → Pages → Source : *Deploy from a branch* → branche `main`, dossier `/docs`. Le site se met à jour à chaque envoi sur `main`.

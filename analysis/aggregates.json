@@ -9,8 +9,11 @@
   "reply_rate_neg": 64.3,
   "templated_reply_share": 96.3,
   "pct_short": 44.8,
-  "neg_with_theme": 68.7,
-  "neg_with_theme_long": 76.5,
+  "neg_with_theme": 73.5,
+  "neg_with_theme_long": 81.9,
+  "neg_with_theme_bk": 78.7,
+  "neg_with_theme_mm": 58.1,
+  "neg_entry_bk": 54.6,
   "period": "2019-01-16 → 2026-07-13",
   "period_start": "2019-01-16",
   "period_end": "2026-07-13"
@@ -24,6 +27,7 @@
    "Ecobank Mobile",
    "My Airtel",
    "My Nita",
+   "MyBOA",
    "Wave"
   ]
  },
@@ -69,7 +73,8 @@
    "n_neg": 2560,
    "top_pain": {
     "theme": "Connexion / Accès",
-    "pct": 42.1
+    "pct": 42.3,
+    "ties": []
    },
    "ranked": true
   },
@@ -97,8 +102,9 @@
    "trend": null,
    "n_neg": 424,
    "top_pain": {
-    "theme": "Transactions / Argent",
-    "pct": 16.0
+    "theme": "Forfaits / Bonus",
+    "pct": 36.1,
+    "ties": []
    },
    "ranked": true
   },
@@ -127,7 +133,12 @@
    "n_neg": 136,
    "top_pain": {
     "theme": "Transactions / Argent",
-    "pct": 14.7
+    "pct": 14.7,
+    "ties": [
+     "Connexion / Accès",
+     "Frais / Tarifs",
+     "Mise à jour / Installation"
+    ]
    },
    "ranked": true
   },
@@ -156,7 +167,8 @@
    "n_neg": 262,
    "top_pain": {
     "theme": "Transactions / Argent",
-    "pct": 17.2
+    "pct": 17.6,
+    "ties": []
    },
    "ranked": true
   },
@@ -175,7 +187,7 @@
    "templated": 99.4,
    "first": "2022-08-24",
    "last": "2026-07-13",
-   "capped": false,
+   "capped": true,
    "window_n": 275,
    "window_avg": 4.35,
    "window_pct_neg": 7.6,
@@ -185,7 +197,10 @@
    "n_neg": 558,
    "top_pain": {
     "theme": "Transactions / Argent",
-    "pct": 24.6
+    "pct": 26.5,
+    "ties": [
+     "Connexion / Accès"
+    ]
    },
    "ranked": true
   },
@@ -213,8 +228,11 @@
    "trend": 0.14,
    "n_neg": 654,
    "top_pain": {
-    "theme": "Connexion / Accès",
-    "pct": 24.6
+    "theme": "Bugs / Plantages",
+    "pct": 26.3,
+    "ties": [
+     "Connexion / Accès"
+    ]
    },
    "ranked": true
   },
@@ -242,8 +260,14 @@
    "trend": 0.22,
    "n_neg": 174,
    "top_pain": {
-    "theme": "Connexion / Accès",
-    "pct": 20.1
+    "theme": "Lenteur / Réseau",
+    "pct": 18.4,
+    "ties": [
+     "Connexion / Accès",
+     "Mise à jour / Installation",
+     "Transactions / Argent",
+     "Bugs / Plantages"
+    ]
    },
    "ranked": true
   },
@@ -272,7 +296,10 @@
    "n_neg": 266,
    "top_pain": {
     "theme": "Connexion / Accès",
-    "pct": 27.1
+    "pct": 27.1,
+    "ties": [
+     "Bugs / Plantages"
+    ]
    },
    "ranked": true
   },
@@ -301,7 +328,11 @@
    "n_neg": 136,
    "top_pain": {
     "theme": "Inscription / Activation",
-    "pct": 25.7
+    "pct": 25.7,
+    "ties": [
+     "Connexion / Accès",
+     "Bugs / Plantages"
+    ]
    },
    "ranked": true
   },
@@ -356,7 +387,8 @@
    "n_neg": 55,
    "top_pain": {
     "theme": "Connexion / Accès",
-    "pct": 45.5
+    "pct": 45.5,
+    "ties": []
    },
    "ranked": true
   },
@@ -410,8 +442,13 @@
    "trend": 0.21,
    "n_neg": 32,
    "top_pain": {
-    "theme": "Transactions / Argent",
-    "pct": 25.0
+    "theme": "Bugs / Plantages",
+    "pct": 28.1,
+    "ties": [
+     "Transactions / Argent",
+     "Mise à jour / Installation",
+     "Connexion / Accès"
+    ]
    },
    "ranked": true
   },
@@ -465,8 +502,20 @@
    "trend": null,
    "n_neg": 20,
    "top_pain": {
-    "theme": "Transactions / Argent",
-    "pct": 15.0
+    "theme": "Connexion / Accès",
+    "pct": 15.0,
+    "ties": [
+     "Bugs / Plantages",
+     "Transactions / Argent",
+     "Mise à jour / Installation",
+     "Inscription / Activation",
+     "Service client",
+     "Carte bancaire",
+     "Frais / Tarifs",
+     "Forfaits / Bonus",
+     "Lenteur / Réseau",
+     "Sécurité / Fraude"
+    ]
    },
    "ranked": false
   },
@@ -1355,141 +1404,216 @@
   {
    "theme": "Connexion / Accès",
    "positive": false,
-   "n": 2556,
-   "avg": 2.26,
-   "pct_neg": 64.1,
-   "share_of_neg": 30.6,
-   "share_of_neg_bk": 36.0,
-   "share_of_neg_mm": 14.7,
-   "thumbs_neg": 16151
+   "n": 2435,
+   "avg": 2.13,
+   "pct_neg": 67.7,
+   "share_of_neg": 30.8,
+   "share_of_neg_bk": 36.6,
+   "share_of_neg_mm": 13.6,
+   "thumbs_neg": 15887
   },
   {
    "theme": "Mise à jour / Installation",
    "positive": false,
-   "n": 1621,
-   "avg": 2.25,
-   "pct_neg": 64.7,
-   "share_of_neg": 19.6,
-   "share_of_neg_bk": 22.2,
-   "share_of_neg_mm": 11.9,
-   "thumbs_neg": 11067
+   "n": 1747,
+   "avg": 2.27,
+   "pct_neg": 64.0,
+   "share_of_neg": 20.9,
+   "share_of_neg_bk": 23.8,
+   "share_of_neg_mm": 12.2,
+   "thumbs_neg": 11761
   },
   {
    "theme": "Transactions / Argent",
    "positive": false,
-   "n": 3819,
-   "avg": 3.61,
-   "pct_neg": 26.3,
-   "share_of_neg": 18.8,
-   "share_of_neg_bk": 19.6,
-   "share_of_neg_mm": 16.4,
-   "thumbs_neg": 10135
+   "n": 4014,
+   "avg": 3.58,
+   "pct_neg": 26.8,
+   "share_of_neg": 20.1,
+   "share_of_neg_bk": 21.0,
+   "share_of_neg_mm": 17.4,
+   "thumbs_neg": 10449
   },
   {
    "theme": "Bugs / Plantages",
    "positive": false,
-   "n": 1105,
-   "avg": 1.95,
-   "pct_neg": 72.1,
-   "share_of_neg": 14.9,
-   "share_of_neg_bk": 16.9,
-   "share_of_neg_mm": 8.8,
-   "thumbs_neg": 7461
+   "n": 1400,
+   "avg": 1.9,
+   "pct_neg": 73.5,
+   "share_of_neg": 19.2,
+   "share_of_neg_bk": 21.9,
+   "share_of_neg_mm": 11.3,
+   "thumbs_neg": 9509
   },
   {
    "theme": "Inscription / Activation",
    "positive": false,
-   "n": 761,
-   "avg": 1.94,
-   "pct_neg": 74.4,
-   "share_of_neg": 10.6,
-   "share_of_neg_bk": 12.6,
-   "share_of_neg_mm": 4.4,
-   "thumbs_neg": 5250
-  },
-  {
-   "theme": "Lenteur / Réseau",
-   "positive": false,
-   "n": 822,
-   "avg": 3.32,
-   "pct_neg": 33.7,
-   "share_of_neg": 5.2,
-   "share_of_neg_bk": 4.6,
-   "share_of_neg_mm": 6.8,
-   "thumbs_neg": 3634
+   "n": 653,
+   "avg": 1.95,
+   "pct_neg": 74.1,
+   "share_of_neg": 9.0,
+   "share_of_neg_bk": 10.7,
+   "share_of_neg_mm": 4.2,
+   "thumbs_neg": 3677
   },
   {
    "theme": "Service client",
    "positive": false,
-   "n": 374,
-   "avg": 2.14,
-   "pct_neg": 68.4,
-   "share_of_neg": 4.8,
-   "share_of_neg_bk": 5.8,
-   "share_of_neg_mm": 1.9,
-   "thumbs_neg": 3958
+   "n": 826,
+   "avg": 2.48,
+   "pct_neg": 58.6,
+   "share_of_neg": 9.0,
+   "share_of_neg_bk": 11.0,
+   "share_of_neg_mm": 3.3,
+   "thumbs_neg": 6563
+  },
+  {
+   "theme": "Lenteur / Réseau",
+   "positive": false,
+   "n": 974,
+   "avg": 3.34,
+   "pct_neg": 33.2,
+   "share_of_neg": 6.0,
+   "share_of_neg_bk": 5.3,
+   "share_of_neg_mm": 8.1,
+   "thumbs_neg": 3860
   },
   {
    "theme": "Carte bancaire",
    "positive": false,
-   "n": 328,
+   "n": 546,
    "avg": 2.66,
-   "pct_neg": 52.1,
-   "share_of_neg": 3.2,
-   "share_of_neg_bk": 3.9,
-   "share_of_neg_mm": 1.0,
-   "thumbs_neg": 1947
+   "pct_neg": 52.7,
+   "share_of_neg": 5.4,
+   "share_of_neg_bk": 6.6,
+   "share_of_neg_mm": 1.6,
+   "thumbs_neg": 2600
+  },
+  {
+   "theme": "Forfaits / Bonus",
+   "positive": false,
+   "n": 594,
+   "avg": 3.5,
+   "pct_neg": 29.6,
+   "share_of_neg": 3.3,
+   "share_of_neg_bk": 0.3,
+   "share_of_neg_mm": 12.2,
+   "thumbs_neg": 3361
   },
   {
    "theme": "Sécurité / Fraude",
    "positive": false,
-   "n": 768,
-   "avg": 4.06,
-   "pct_neg": 17.6,
-   "share_of_neg": 2.5,
-   "share_of_neg_bk": 2.2,
-   "share_of_neg_mm": 3.4,
-   "thumbs_neg": 1020
+   "n": 748,
+   "avg": 4.11,
+   "pct_neg": 16.2,
+   "share_of_neg": 2.3,
+   "share_of_neg_bk": 1.8,
+   "share_of_neg_mm": 3.6,
+   "thumbs_neg": 903
   },
   {
    "theme": "Frais / Tarifs",
    "positive": false,
-   "n": 513,
-   "avg": 3.73,
-   "pct_neg": 22.8,
-   "share_of_neg": 2.2,
-   "share_of_neg_bk": 1.9,
-   "share_of_neg_mm": 3.0,
-   "thumbs_neg": 920
+   "n": 463,
+   "avg": 3.78,
+   "pct_neg": 21.0,
+   "share_of_neg": 1.8,
+   "share_of_neg_bk": 1.7,
+   "share_of_neg_mm": 2.1,
+   "thumbs_neg": 759
   },
   {
    "theme": "Facilité / Rapidité",
    "positive": true,
-   "n": 4979,
-   "avg": 4.5,
-   "pct_neg": 4.8,
-   "share_of_neg": 4.4,
-   "share_of_neg_bk": 4.1,
-   "share_of_neg_mm": 5.3,
-   "thumbs_neg": 6591
+   "n": 4935,
+   "avg": 4.52,
+   "pct_neg": 4.3,
+   "share_of_neg": 3.9,
+   "share_of_neg_bk": 3.6,
+   "share_of_neg_mm": 5.0,
+   "thumbs_neg": 6119
   }
  ],
+ "lexicon_quality": {
+  "n_reviews": 100,
+  "n": 152,
+  "precision": 81.0,
+  "recall": 89.0,
+  "by_theme": {
+   "Connexion / Accès": {
+    "n": 33,
+    "precision": 84.0,
+    "recall": 94.0
+   },
+   "Inscription / Activation": {
+    "n": 14,
+    "precision": 100.0,
+    "recall": 86.0
+   },
+   "Bugs / Plantages": {
+    "n": 27,
+    "precision": 81.0,
+    "recall": 78.0
+   },
+   "Mise à jour / Installation": {
+    "n": 25,
+    "precision": 65.0,
+    "recall": 96.0
+   },
+   "Transactions / Argent": {
+    "n": 21,
+    "precision": 83.0,
+    "recall": 90.0
+   },
+   "Carte bancaire": {
+    "n": 9,
+    "precision": 100.0,
+    "recall": 100.0
+   },
+   "Frais / Tarifs": {
+    "n": 4,
+    "precision": 100.0,
+    "recall": 100.0
+   },
+   "Service client": {
+    "n": 11,
+    "precision": 77.0,
+    "recall": 91.0
+   },
+   "Forfaits / Bonus": {
+    "n": 1,
+    "precision": null,
+    "recall": 0.0
+   },
+   "Lenteur / Réseau": {
+    "n": 5,
+    "precision": 100.0,
+    "recall": 100.0
+   },
+   "Sécurité / Fraude": {
+    "n": 2,
+    "precision": 50.0,
+    "recall": 50.0
+   }
+  }
+ },
  "theme_matrix": [
   {
    "app": "Ecobank Mobile",
    "n_neg": 2560,
    "cat": "Banque",
    "values": {
-    "Connexion / Accès": 42.1,
-    "Inscription / Activation": 14.7,
-    "Bugs / Plantages": 16.5,
-    "Mise à jour / Installation": 26.6,
-    "Transactions / Argent": 20.8,
-    "Carte bancaire": 5.4,
-    "Frais / Tarifs": 1.9,
-    "Service client": 6.6,
-    "Lenteur / Réseau": 4.8,
-    "Sécurité / Fraude": 3.0
+    "Connexion / Accès": 42.3,
+    "Inscription / Activation": 11.6,
+    "Bugs / Plantages": 22.3,
+    "Mise à jour / Installation": 28.2,
+    "Transactions / Argent": 22.4,
+    "Carte bancaire": 9.2,
+    "Frais / Tarifs": 1.7,
+    "Service client": 11.8,
+    "Forfaits / Bonus": 0.3,
+    "Lenteur / Réseau": 5.6,
+    "Sécurité / Fraude": 2.3
    }
   },
   {
@@ -1497,15 +1621,16 @@
    "n_neg": 654,
    "cat": "Banque",
    "values": {
-    "Connexion / Accès": 24.6,
+    "Connexion / Accès": 24.9,
     "Inscription / Activation": 8.6,
-    "Bugs / Plantages": 21.7,
-    "Mise à jour / Installation": 16.8,
-    "Transactions / Argent": 14.1,
-    "Carte bancaire": 0.8,
-    "Frais / Tarifs": 1.4,
-    "Service client": 4.3,
-    "Lenteur / Réseau": 6.6,
+    "Bugs / Plantages": 26.3,
+    "Mise à jour / Installation": 17.0,
+    "Transactions / Argent": 14.8,
+    "Carte bancaire": 1.7,
+    "Frais / Tarifs": 1.2,
+    "Service client": 8.1,
+    "Forfaits / Bonus": 0.5,
+    "Lenteur / Réseau": 7.2,
     "Sécurité / Fraude": 0.2
    }
   },
@@ -1514,15 +1639,16 @@
    "n_neg": 558,
    "cat": "Banque",
    "values": {
-    "Connexion / Accès": 24.2,
-    "Inscription / Activation": 5.0,
-    "Bugs / Plantages": 13.3,
-    "Mise à jour / Installation": 13.6,
-    "Transactions / Argent": 24.6,
-    "Carte bancaire": 1.1,
-    "Frais / Tarifs": 3.4,
-    "Service client": 5.2,
-    "Lenteur / Réseau": 3.2,
+    "Connexion / Accès": 26.3,
+    "Inscription / Activation": 5.4,
+    "Bugs / Plantages": 15.9,
+    "Mise à jour / Installation": 17.7,
+    "Transactions / Argent": 26.5,
+    "Carte bancaire": 1.8,
+    "Frais / Tarifs": 3.0,
+    "Service client": 12.9,
+    "Forfaits / Bonus": 0.0,
+    "Lenteur / Réseau": 3.8,
     "Sécurité / Fraude": 1.6
    }
   },
@@ -1531,16 +1657,17 @@
    "n_neg": 424,
    "cat": "Mobile Money",
    "values": {
-    "Connexion / Accès": 11.3,
-    "Inscription / Activation": 4.2,
-    "Bugs / Plantages": 6.6,
+    "Connexion / Accès": 9.2,
+    "Inscription / Activation": 2.6,
+    "Bugs / Plantages": 9.7,
     "Mise à jour / Installation": 11.8,
-    "Transactions / Argent": 16.0,
-    "Carte bancaire": 0.5,
-    "Frais / Tarifs": 4.2,
-    "Service client": 1.7,
-    "Lenteur / Réseau": 10.6,
-    "Sécurité / Fraude": 6.6
+    "Transactions / Argent": 18.6,
+    "Carte bancaire": 1.4,
+    "Frais / Tarifs": 2.1,
+    "Service client": 2.1,
+    "Forfaits / Bonus": 36.1,
+    "Lenteur / Réseau": 11.6,
+    "Sécurité / Fraude": 6.8
    }
   },
   {
@@ -1549,14 +1676,15 @@
    "cat": "Mobile Money",
    "values": {
     "Connexion / Accès": 27.1,
-    "Inscription / Activation": 6.4,
-    "Bugs / Plantages": 19.2,
-    "Mise à jour / Installation": 16.5,
-    "Transactions / Argent": 15.4,
+    "Inscription / Activation": 6.8,
+    "Bugs / Plantages": 23.3,
+    "Mise à jour / Installation": 16.9,
+    "Transactions / Argent": 15.8,
     "Carte bancaire": 0.0,
-    "Frais / Tarifs": 0.4,
-    "Service client": 2.3,
-    "Lenteur / Réseau": 3.4,
+    "Frais / Tarifs": 0.0,
+    "Service client": 4.9,
+    "Forfaits / Bonus": 0.0,
+    "Lenteur / Réseau": 3.8,
     "Sécurité / Fraude": 1.1
    }
   },
@@ -1565,16 +1693,17 @@
    "n_neg": 262,
    "cat": "Mobile Money",
    "values": {
-    "Connexion / Accès": 5.7,
-    "Inscription / Activation": 2.7,
-    "Bugs / Plantages": 2.7,
+    "Connexion / Accès": 6.1,
+    "Inscription / Activation": 3.1,
+    "Bugs / Plantages": 3.1,
     "Mise à jour / Installation": 7.6,
-    "Transactions / Argent": 17.2,
-    "Carte bancaire": 1.1,
-    "Frais / Tarifs": 1.1,
-    "Service client": 1.1,
+    "Transactions / Argent": 17.6,
+    "Carte bancaire": 2.7,
+    "Frais / Tarifs": 0.8,
+    "Service client": 1.5,
+    "Forfaits / Bonus": 3.8,
     "Lenteur / Réseau": 3.1,
-    "Sécurité / Fraude": 2.3
+    "Sécurité / Fraude": 3.1
    }
   },
   {
@@ -1582,15 +1711,16 @@
    "n_neg": 174,
    "cat": "Mobile Money",
    "values": {
-    "Connexion / Accès": 20.1,
+    "Connexion / Accès": 16.1,
     "Inscription / Activation": 4.6,
-    "Bugs / Plantages": 12.6,
+    "Bugs / Plantages": 13.8,
     "Mise à jour / Installation": 15.5,
-    "Transactions / Argent": 14.9,
+    "Transactions / Argent": 15.5,
     "Carte bancaire": 4.6,
-    "Frais / Tarifs": 2.9,
-    "Service client": 1.1,
-    "Lenteur / Réseau": 13.2,
+    "Frais / Tarifs": 2.3,
+    "Service client": 2.3,
+    "Forfaits / Bonus": 0.6,
+    "Lenteur / Réseau": 18.4,
     "Sécurité / Fraude": 2.3
    }
   },
@@ -1599,14 +1729,15 @@
    "n_neg": 136,
    "cat": "Banque",
    "values": {
-    "Connexion / Accès": 22.1,
+    "Connexion / Accès": 24.3,
     "Inscription / Activation": 25.7,
-    "Bugs / Plantages": 15.4,
+    "Bugs / Plantages": 17.6,
     "Mise à jour / Installation": 8.8,
     "Transactions / Argent": 7.4,
-    "Carte bancaire": 4.4,
+    "Carte bancaire": 5.1,
     "Frais / Tarifs": 0.0,
-    "Service client": 2.9,
+    "Service client": 7.4,
+    "Forfaits / Bonus": 0.0,
     "Lenteur / Réseau": 0.7,
     "Sécurité / Fraude": 2.2
    }
@@ -1618,13 +1749,14 @@
    "values": {
     "Connexion / Accès": 11.0,
     "Inscription / Activation": 2.2,
-    "Bugs / Plantages": 2.2,
-    "Mise à jour / Installation": 5.9,
+    "Bugs / Plantages": 2.9,
+    "Mise à jour / Installation": 7.4,
     "Transactions / Argent": 14.7,
-    "Carte bancaire": 0.0,
+    "Carte bancaire": 0.7,
     "Frais / Tarifs": 10.3,
-    "Service client": 2.2,
-    "Lenteur / Réseau": 4.4,
+    "Service client": 4.4,
+    "Forfaits / Bonus": 0.7,
+    "Lenteur / Réseau": 5.9,
     "Sécurité / Fraude": 2.9
    }
   },
@@ -1635,12 +1767,13 @@
    "values": {
     "Connexion / Accès": 45.5,
     "Inscription / Activation": 9.1,
-    "Bugs / Plantages": 18.2,
-    "Mise à jour / Installation": 16.4,
-    "Transactions / Argent": 18.2,
+    "Bugs / Plantages": 21.8,
+    "Mise à jour / Installation": 14.5,
+    "Transactions / Argent": 21.8,
     "Carte bancaire": 1.8,
     "Frais / Tarifs": 0.0,
     "Service client": 1.8,
+    "Forfaits / Bonus": 0.0,
     "Lenteur / Réseau": 0.0,
     "Sécurité / Fraude": 0.0
    }
@@ -2608,13 +2741,6 @@
   ],
   "Inscription / Activation": [
    {
-    "app": "Ecobank Mobile",
-    "score": 1,
-    "date": "2020-11-28",
-    "thumbs": 142,
-    "text": "L'application n'a jamais fonctionnée sur mon compte. Je ne sais pas pourquoi mais au moment de la création de mon profil, l'application continue d'afficher le message \"try again later\", ce depuis plusieurs mois. Pourtant, l'application a bien confirmé que mon identité ait été vérifiée. J'avais changé de téléphone…"
-   },
-   {
     "app": "My KEAZ (Orabank)",
     "score": 1,
     "date": "2019-06-24",
@@ -2627,6 +2753,13 @@
     "date": "2020-08-03",
     "thumbs": 128,
     "text": "Franchement cette application n'est peut-être pas faite pour gérer un grand nombre de personnes. Que la galère pour s'inscrire( recevoir le message contenant le code) et dès que l'on demande le renvoie de SMS l'ancien arrive et n'est plus valide. Cerise sur le gâteau, dès que je galère pour franchir cette étape on…"
+   },
+   {
+    "app": "My KEAZ (Orabank)",
+    "score": 1,
+    "date": "2022-05-29",
+    "thumbs": 64,
+    "text": "Impossible de s'enrôler. Si le premier pas sur cette application qui est l'enrôlement est presque impossible, je me demande si le contenu sera vraiment intéressant et flexible. Vous êtes une grande bank, cette appli ne vous donne pas une bonne image. Optez pour les bonnes choses svp. L'appli est nulle"
    }
   ],
   "Bugs / Plantages": [
@@ -2638,27 +2771,11 @@
     "text": "on attend depuis, pour pouvoir utiliser nos cartes virtuelles, on a même envie de supprimer l'application et de ne plus utiliser Amanata, c'est mal organisé, même si vous allez faire une maintenance, il faut bien l'organiser, mais c'est mal fait cette fois ci, s'il vous plaît, faite de votre mieux pour le réparer…"
    },
    {
-    "app": "Ecobank Mobile",
-    "score": 1,
-    "date": "2020-07-30",
-    "thumbs": 202,
-    "text": "Veritable galère dès que j'ai fait la MÀJ. L'application ne fonctionne plus. Après des passages à l'agence, rien non plus. Mon portable est : Samsung C7 pro. En fait, à l'étage : \" sélection le pays \" , aucune liste de pays n'apparaît ; donc, je ne peux plus continuer. Voilà, je suis malheureusement exclus de votre…"
-   },
-   {
     "app": "Coris Money V2",
     "score": 1,
     "date": "2022-12-28",
     "thumbs": 201,
     "text": "Cette application ne s'ouvre plus chez moi déjà plus de 04 à 05 mois, juste par ce que l'application même m'a demandé une mise à jour quand je l'ai ouverte, après la mise à jour qui a été bien faite, l'application ne s'ouvre plus. Je trouve cela bizarre et moi je ne peux en aucun cas qualifier cette application de…"
-   }
-  ],
-  "Mise à jour / Installation": [
-   {
-    "app": "My Airtel",
-    "score": 1,
-    "date": "2025-10-18",
-    "thumbs": 186,
-    "text": "bonjour je n'arrive plus à me connecter à l'application, impossible de recevoir un SMS. j'ai écrit à Airtel sur Messenger, ils m'ont dit de redémarrer mon téléphone et réinstaller l'application, j'ai fait et ça ne marche toujours pas. Merci de votre aide, je suis dans l'urgence."
    },
    {
     "app": "Atlantique Mobile",
@@ -2666,36 +2783,52 @@
     "date": "2022-07-30",
     "thumbs": 163,
     "text": "Depuis quelques jours,impossible d'exécuter l'appli. Ça dit toujours \"Erreur, réessayez \" même après réinstallation toujours pareil. Dommage pour une si grande banque qu'un problème technique dure autant de jours. Avant cet incident, c'était une appli super cool."
+   }
+  ],
+  "Mise à jour / Installation": [
+   {
+    "app": "Ecobank Mobile",
+    "score": 1,
+    "date": "2020-07-06",
+    "thumbs": 124,
+    "text": "Bonjour. Ça fait un moment que j'ai installé votre application. Lorsque je l'ouvre à chaque fois, un message apparait à l'ecran «Impossible de lire la vidéo». Après ça, je peux plus rien faire. Plus rien ne se passe. J'ai vidé le cache et effacé les données, puis j'ai relancé l'ouverture de l'application. Le même…"
    },
    {
-    "app": "MyBOA",
+    "app": "My Airtel",
     "score": 1,
-    "date": "2022-10-14",
-    "thumbs": 160,
-    "text": "Cette application est un échec. Dans un système où l´on cherche la performance, c´est décevant. Vous ne pouvez pas remplacer une application qui fonctionne contre une autre non fonctionnelle et inopérante. J'ai suivi tout le processus, au finish, l´application ne s´ouvre pas et te fait reprendre le processus. Et…"
+    "date": "2026-01-29",
+    "thumbs": 103,
+    "text": "Depuis vos mises à jour, l'application est devenue nulle, la version précédente, nous donne des bonus et on gagne au moins quelque chose avec roue de chance mais actuellement on ne gagne rien malgré nos efforts, alors on l'évite.😮‍💨😮‍💨"
+   },
+   {
+    "app": "Atlantique Mobile",
+    "score": 1,
+    "date": "2023-05-13",
+    "thumbs": 88,
+    "text": "Jusqu'à ce jour l'app fonctionnait parfaitement. J'ai reçu dans l'après midi un sms de la banque me laissant les instructions suivantes : Cher(e) Client(e), telechargez automatiquement la mise a jour de votre appli Atlantique mobile maintenant jusqu'au 14/05/23 à 23H59. Info:1320.) Cependant, depuis la mise à jour,…"
    }
   ],
   "Transactions / Argent": [
-   {
-    "app": "My Airtel",
-    "score": 2,
-    "date": "2026-01-29",
-    "thumbs": 1262,
-    "text": "L’application Airtel Money est très belle et facile à utiliser 👍. Cependant, je suggère de retirer ou améliorer la fonction « réessayer encore », car lorsqu’on paie le Mega, on ne bénéficie plus du bonus comme avant. À part cela, l’application reste très pratique et efficace. Merci de prendre en compte cette…"
-   },
-   {
-    "app": "Coris Money V2",
-    "score": 1,
-    "date": "2022-10-06",
-    "thumbs": 129,
-    "text": "On dirait une apk test avant lancement effectif...certains champs sont difficiles à remplir et pourtant vous dites que c'est obligatoire. Bah c'est pas faute d'avoir essayé. Je suis dégouté par les commerciaux qui nous ont poussé à faire un premier dépôt.l'apk s'ouvre même pas sur les téléphones de version…"
-   },
    {
     "app": "My Airtel",
     "score": 1,
     "date": "2025-12-14",
     "thumbs": 128,
     "text": "auparavant l'application était bonne mais actuellement non. car trouver les relevés des comptes on doit attendre 2 a 3 jours de fois je reçois l'argent mais quand je vérifie les révélé la transaction n'y figure pas. c'est qui est vraiment décevant"
+   },
+   {
+    "app": "My Airtel",
+    "score": 1,
+    "date": "2026-02-04",
+    "thumbs": 113,
+    "text": "les transferts gimac sont très longs lors des traitements de demandes et lorsque vous envoyez les messages pour notifier que le transfert est fait vous n'affichez pas le numéro du destinataire ce qui est compliqué lorsque le traitement de l'envoi est effectué la personne peut ne pas accepter d'avoir reçue de l'argent"
+   },
+   {
+    "app": "Ecobank Mobile",
+    "score": 2,
+    "date": "2020-11-29",
+    "thumbs": 109,
+    "text": "Bonne application ! Mais j'ai un problème, j'ai acheté du crédit expresso le 23 novembre à 13h45. Le compte a été débité et on m'a envoyé un message me disant dans quelques instants je recevrai le crédit. Mais jusqu'à ce jour, je n'ai toujours rien reçu. Donnez-moi mon crédit ou rendez-moi mon argent s'il vous plaît !"
    }
   ],
   "Carte bancaire": [
@@ -2709,9 +2842,9 @@
    {
     "app": "Ecobank Mobile",
     "score": 1,
-    "date": "2024-04-21",
-    "thumbs": 51,
-    "text": "L' application présente des difficulté lié au rechargement de la carte virtuelle. Par exemple dans certaines applications c'est le point recharge ne s'affiche pas. Et parfois échec rechargement."
+    "date": "2020-03-25",
+    "thumbs": 59,
+    "text": "Très mauvais système pour une banque d'une si grande envergure, impossible de joindre sa carte à son profil, service d'aide en ligne incapable d'aider, ça fait 2 ans que j'arrive pas à joindre ma carte à l'application et plus de 70 discussion avec le service en vain... Je ne le recommande à aucun individu !"
    },
    {
     "app": "Ecobank Mobile",
@@ -2723,13 +2856,6 @@
   ],
   "Frais / Tarifs": [
    {
-    "app": "Atlantique Mobile",
-    "score": 1,
-    "date": "2023-05-13",
-    "thumbs": 88,
-    "text": "Jusqu'à ce jour l'app fonctionnait parfaitement. J'ai reçu dans l'après midi un sms de la banque me laissant les instructions suivantes : Cher(e) Client(e), telechargez automatiquement la mise a jour de votre appli Atlantique mobile maintenant jusqu'au 14/05/23 à 23H59. Info:1320.) Cependant, depuis la mise à jour,…"
-   },
-   {
     "app": "Ecobank Mobile",
     "score": 1,
     "date": "2024-01-31",
@@ -2737,11 +2863,18 @@
     "text": "Application défaillante. Mauvaise et prélève de l'argent sans envoyer les quittances après paiement."
    },
    {
-    "app": "My Airtel",
+    "app": "Ecobank Mobile",
+    "score": 1,
+    "date": "2020-12-13",
+    "thumbs": 6,
+    "text": "Application handicapée je profite pour dire à ecobank que le tout ne consiste pas à sauter sur le moindre service pour prélever de l'argent c'est d'abord d'abord d'améliorer la qualité de ces services vous délivrez par exemple un relevé bancaire et prélevez 5000f mais ce dernier non seulement noir sur blanc, à…"
+   },
+   {
+    "app": "Ecobank Mobile",
     "score": 2,
-    "date": "2026-03-01",
-    "thumbs": 25,
-    "text": "tjr Va les pub mensongère que 1go gratuit c'est ou c'est pas la peine pareil que la seeg même si pour retirer l'argent c'est comme si tu donnes pas les frais d'envoi c'est moyen que s'en application"
+    "date": "2020-06-01",
+    "thumbs": 6,
+    "text": "L'application marche bien. Seulement je ne comprends pas pourquoi les transactions vers d'autres comptes et les transferts mobile money ne marchent pas ? Je suis déçu lorsque les opérations ne marchent pas mais le compte est débité avec des frais. Normalement, ces types d'opérations sont sans frais. Faites l'effort…"
    }
   ],
   "Service client": [
@@ -2755,16 +2888,39 @@
    {
     "app": "Ecobank Mobile",
     "score": 1,
-    "date": "2022-02-26",
+    "date": "2022-10-01",
     "thumbs": 115,
-    "text": "Franchement je suis très déçu de cette application je n'arrive même pas depuis plus de 1ans d'essai a ajouté mon compte courant à par le compte xpress déjà préinstallé. J'appelle même le service client qui m'envoie de ces mot OTP a n'en point finir mais qui au bout du compte ne change rien a ma situation. Même dans…"
+    "text": "Impossible de retrouver son compte sur un autre téléphone portable: «Vous n'avez pas répondu à un nombre suffisant de questions de sécurité. Veuillez terminer la définition des questions de sécurité pour continuer ANNULER D'ACCORD» C'est ce qu'on m'envoie. Je ne peux appuyer que sur ANNULER ou D'ACCORD. Dans les…"
    },
    {
     "app": "Ecobank Mobile",
     "score": 1,
-    "date": "2022-02-28",
-    "thumbs": 107,
-    "text": "Je suis déçu du service client de ecobank en ce qui concerne cette application. Depuis la semaine passée je demande à ce qu'on lie mon compte épargne à l'application mais ce que je reçois ce n'est que des promesses , jusqu'à présent ils ne font rien. Peut-être parceque je ne suis pas un gros client de la banque…"
+    "date": "2022-02-26",
+    "thumbs": 115,
+    "text": "Franchement je suis très déçu de cette application je n'arrive même pas depuis plus de 1ans d'essai a ajouté mon compte courant à par le compte xpress déjà préinstallé. J'appelle même le service client qui m'envoie de ces mot OTP a n'en point finir mais qui au bout du compte ne change rien a ma situation. Même dans…"
+   }
+  ],
+  "Forfaits / Bonus": [
+   {
+    "app": "My Airtel",
+    "score": 2,
+    "date": "2025-12-15",
+    "thumbs": 175,
+    "text": "C'est une bonne application, mais impossible de l'utiliser sans connexion internet, donc pour activer un forfait il faut avoir ce forfait 😁. Ça nous met mal à l'aise vraiment Ma plainte principale : veillez voir comment disponibiliser l'option d'obtention d'une eSIM via l'application en RDC. Chez certains c'est…"
+   },
+   {
+    "app": "My Airtel",
+    "score": 2,
+    "date": "2025-12-13",
+    "thumbs": 82,
+    "text": "l'application est très cool,mais il y a des problème que vous devez régler:quand on a du crédit et qu'on veut ouvrir l'application il est réduit de 100MGA,et la roue de la fortune doit être quand on veut mis pas quand on achète des forfaits"
+   },
+   {
+    "app": "My Airtel",
+    "score": 1,
+    "date": "2026-01-14",
+    "thumbs": 71,
+    "text": "Depuis peu votre roue de récompense ne renvoie que les échecs (pas de chance). ce système est trompeur et n'accorde rien d'exceptionnel si ce n'est qu'une malice de mauvais goût. mieux vaut ne pas proposer ce truc banale qui finit par nous gêner car c'est toujours la même chose à chaque fois, c'est-à-dire rien !…"
    }
   ],
   "Lenteur / Réseau": [
@@ -2783,43 +2939,43 @@
     "text": "Je suis au Bénin. Cette application n'a jamais fonctionné pour moi. Ça me dit toujours <> A chaque fois le même message alors que ma connexion internet est sans problème. Même à l'agence ils n'ont rien pu y faire et je n'étais pas le seul à avoir ce souci. C'est triste ce genre de choses peinent toujours à marcher…"
    },
    {
-    "app": "Ecobank Mobile",
+    "app": "Atlantique Mobile",
     "score": 1,
-    "date": "2019-12-21",
-    "thumbs": 66,
-    "text": "Ca fait 3 jours que j'ai l'application mais j'ai pas pu l'utiliser rien qu'une fois a chaque fois que je rentre dans l'application on me signale un problème de réseau pourtant ma 4G fonctionne correctement j'ai même désinstallé puis réinstallé mais toujours la même chose c'est vraiment décevant et frustrant pour…"
+    "date": "2020-10-28",
+    "thumbs": 26,
+    "text": "Le code de la confirmation ça prend beaucoup de temps ça devrait être automatiquement"
    }
   ],
   "Sécurité / Fraude": [
    {
-    "app": "Ecobank Mobile",
-    "score": 1,
-    "date": "2022-10-01",
-    "thumbs": 115,
-    "text": "Impossible de retrouver son compte sur un autre téléphone portable: «Vous n'avez pas répondu à un nombre suffisant de questions de sécurité. Veuillez terminer la définition des questions de sécurité pour continuer ANNULER D'ACCORD» C'est ce qu'on m'envoie. Je ne peux appuyer que sur ANNULER ou D'ACCORD. Dans les…"
-   },
-   {
-    "app": "Ecobank Mobile",
-    "score": 1,
-    "date": "2024-02-17",
-    "thumbs": 97,
-    "text": "Bonjour, A chaque fois que vous essayez de vous reconnecter sur un nouveau appareil on pose à nouveau les questions de sécurité et dès la réponse le compte est encore verrouillé. J'aime bien Ecobank mais ceci n'est pas sûr à mon avis. Pour cela, je donne une étoile. Je voudrais savoir à cet effet l'utilité du code PIN."
-   },
-   {
     "app": "My Airtel",
     "score": 1,
-    "date": "2026-01-14",
-    "thumbs": 71,
-    "text": "Depuis peu votre roue de récompense ne renvoie que les échecs (pas de chance). ce système est trompeur et n'accorde rien d'exceptionnel si ce n'est qu'une malice de mauvais goût. mieux vaut ne pas proposer ce truc banale qui finit par nous gêner car c'est toujours la même chose à chaque fois, c'est-à-dire rien !…"
+    "date": "2025-12-20",
+    "thumbs": 37,
+    "text": "Pourquoi autant pour le retrait par exemple dans mon compte j'avais 27000fc et je voulais retirer 26000fc, ça refusé j'ai essayé avec 25500, pareil et 25000 même chose, jusqu'à 24000fc vraiment. c'est vraiment du vole"
+   },
+   {
+    "app": "Ecobank Mobile",
+    "score": 2,
+    "date": "2020-11-06",
+    "thumbs": 28,
+    "text": "Une grosse déception, un outil doit être fonctionnel simple et facile d'utilisation surtout sécurisé. Mais c'est nulll. De quelles coordonnées avez vous besoins.Aussi pour aider....suis pas expert en dvpmt d'app. Par contre je vous suggère de faire une enquête satisfaction auprès des utilisateurs ,vous pourriez…"
+   },
+   {
+    "app": "My KEAZ (Orabank)",
+    "score": 1,
+    "date": "2020-06-20",
+    "thumbs": 28,
+    "text": "Une alerte de sécurité me signale que l'application ne peut être démarré car la banque a détecté une faille de sécurité sur mon téléphone.. Vous pouvez mexpliquer ?"
    }
   ],
   "Facilité / Rapidité": [
    {
     "app": "My Airtel",
     "score": 5,
-    "date": "2025-10-12",
-    "thumbs": 1875,
-    "text": "cette application mes permet de faire mes transactions très simplement, elle mes permet de tout faire en un clin d'œil, aucun problème de fonctionnement, c'est une application très au complet comme une robe blanche sans tache. je donne 5 étoiles parce qu'il n'y a pas moyen de donner plus."
+    "date": "2026-01-25",
+    "thumbs": 1066,
+    "text": "oui j'ai vraiment aimé l'application my airtel , mais j'ai un petit souci à vous faire part,: même sans la connexion internet , chez les autres dès qu'ils ouvrent les données internet l'application fonctionne facilement comme bonjour ., or chez moi c'est pas le cas ..."
    },
    {
     "app": "My Airtel",
@@ -2830,10 +2986,10 @@
    },
    {
     "app": "Amanata",
-    "score": 4,
-    "date": "2025-05-14",
-    "thumbs": 452,
-    "text": "Nous apprécions beaucoup votre prestation financière. Nous demandons une facilitation d'accès à nos différents comptes via un accès sans connexion en utilisant des codes d'accès que vous attribuez. Dans le cas échéant, on peut réduire la densité de connexion pour un accès facile et simple."
+    "score": 5,
+    "date": "2025-11-06",
+    "thumbs": 413,
+    "text": "L'application est tout simplement formidable surtout avec l'arrivée de la carte virtuelle, c'est un grand atout. Vous nous simplifier le quotidien qu'Allah vous guide à aller toujours de l'avant"
    }
   ]
  }

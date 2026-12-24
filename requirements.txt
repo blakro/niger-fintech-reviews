@@ -1,0 +1,6 @@
+# Analyse (analysis/analyze_reviews.py)
+pandas>=2.2
+# Collecte (notebooks/scrape_playstore_reviews.ipynb)
+google-play-scraper>=1.2.7
+# Vérifications (python -m pytest)
+pytest>=8
