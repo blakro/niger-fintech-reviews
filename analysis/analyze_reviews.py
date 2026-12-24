@@ -30,12 +30,15 @@ ROOT = Path(__file__).resolve().parent.parent
 # 1. PARAMÈTRES
 # ─────────────────────────────────────────────────────────────────────────────
 CAP_PER_APP = 5000          # plafond de collecte (cf. notebook) : une app à 5 000 avis est « tronquée »
+CAP_TOLERANCE = 0.99        # … ou à 99 % du plafond : quelques doublons ont pu être retirés après la collecte
 MIN_REVIEWS_RANKING = 100   # en dessous, l'app n'entre pas dans le classement principal
 PRIOR_WEIGHT = 50           # note ajustée : chaque app « démarre » avec 50 avis à la note moyenne du secteur
 MIN_REVIEWS_WINDOW = 30     # nb d'avis minimum pour publier une note sur une sous-période
 TREND_MONTHS = 6            # tendance : 6 derniers mois vs 6 mois précédents
+TREND_MIN_CHANGE = 0.05     # en dessous de 0,05 point, un écart est jugé trop petit pour compter
 MIN_VERSION_REVIEWS = 40    # une version d'app doit réunir ≥ 40 avis pour être analysée
 MIN_NEG_FOR_MATRIX = 50     # une app doit avoir ≥ 50 avis négatifs pour figurer dans la matrice app × thème
+QUOTES_MONTHS = 24          # fiche par app : on cite de préférence des avis des 24 derniers mois
 SHORT_REVIEW_WORDS = 3      # un avis de ≤ 3 mots (« top », « très bien ») est considéré comme « court »
 MONTHLY_SINCE = "2023-01-01"
 APP_TRENDS_SINCE = "2024-01-01"
@@ -55,25 +58,30 @@ THEMES: dict[str, list[str]] = {
     "Connexion / Accès": [
         r"connexion", r"(?:de)?connect\w*", r"log ?in", r"otp", r"mot de passe", r"password", r"mdp",
         r"codes?", r"pin", r"authentifi\w*", r"identifiants?", r"acceder", r"acces",
-        r"(?:de)?verrouill\w*", r"(?:de)?bloqu\w*", r"biometri\w*", r"empreinte\w*",
+        r"(?:de)?verr?ouill\w*", r"(?:de)?bloqu\w*", r"biometri\w*", r"empreinte\w*",
         r"change\w* (?:de |mon |d')?(?:telephone|portable|appareil|numero|sim|puce)",
-        r"(?:n'arrive|arrive) (?:pas|plus) a (?:me |m')?(?:connect\w*|acceder|entrer)",
+        r"arrive (?:meme |toujours )?(?:pas|plus) a (?:me |m'|y )?(?:connect\w*|acceder|r?entrer)",
+        r"r?entrer dans (?:mon|le|notre|son) compte",
     ],
     "Inscription / Activation": [
         r"inscri\w*", r"enregistr\w*", r"enrol\w*", r"enroul\w*",
         r"cre\w* (?:un |mon |de |le )?compte", r"creation (?:de |du )?compte", r"ouvr\w* (?:un )?compte",
-        r"activ(?:er|ation|e)", r"kyc", r"piece d'identite", r"carte d'identite", r"selfie", r"profil",
+        r"(?:re)?activ(?:er|ation|e)", r"kyc", r"piece d'identite", r"carte d'identite", r"selfie",
+        # « profil » seul désigne presque toujours un « profil verrouillé » (→ Connexion / Accès)
+        r"(?:cre|ajout|configur|enregistr)\w* (?:(?:un|le|mon|votre|de|du) ){0,2}profil",
     ],
     "Bugs / Plantages": [
         r"bug\w*", r"beug\w*", r"crash\w*", r"plant\w*", r"erreur\w*", r"error",
-        r"ne (?:marche|fonctionne|s'ouvre|repond) (?:pas|plus)", r"(?:marche|fonctionne|s'ouvre) (?:pas|plus)",
+        r"(?:marche\w*|mache|fonctionne\w*|s'ouvre|ouvre) (?:(?:meme|presque|toujours|vraiment|carrement) )?(?:pas|plus|jamais)",
+        r"ne repond (?:pas|plus)", r"refuse (?:de |d')(?:s')?(?:ouvrir|marcher|fonctionner|demarrer)",
+        r"impossible (?:de l'|d')ouvrir (?:l'|cette |votre )?appli\w*", r"(?:probleme|erreur) (?:est )?survenue?",
         r"(?:pas|plus|non) fonctionnel\w*", r"(?:dys|dis)fonction\w*",
-        r"(?:n'arrive|arrive) (?:pas|plus|jamais) a (?:l'|s')?ouvrir",
-        r"ferme (?:toute )?seule?", r"page blanche", r"ecran (?:blanc|noir)", r"panne\w*",
+        r"arrive (?:meme |toujours )?(?:pas|plus|jamais) a (?:l'|s')?ouvrir",
+        r"se (?:re)?ferme", r"ferme (?:toute )?seule?", r"page blanche", r"ecran (?:blanc|noir)", r"panne\w*",
         r"maintenance", r"reessayer plus tard",
     ],
     "Mise à jour / Installation": [
-        r"mises? a jour", r"mettre a jour", r"update\w*", r"(?:nouvelle|ancienne|derniere) version", r"version",
+        r"mises? a ?jours?", r"mett?re a jour", r"maj", r"update\w*", r"(?:nouvelle|ancienne|derniere) version", r"version",
         r"(?:re)?install\w*", r"desinstall\w*", r"telecharg\w*",
     ],
     "Transactions / Argent": [
@@ -81,11 +89,16 @@ THEMES: dict[str, list[str]] = {
         r"paiements?", r"payer", r"virements?", r"solde", r"argent", r"debit\w*", r"rembours\w*",
         r"credit\w*", r"recharg\w*", r"factur\w*", r"operations?", r"plafon\w*", r"deplafon\w*",
     ],
+    "Forfaits / Bonus": [
+        r"forfaits?", r"bonus", r"roue", r"megas?", r"gigas?", r"\d+ ?(?:go|gb)", r"unites?",
+        r"cadeaux?", r"recompenses?", r"tombola",
+    ],
     "Carte bancaire": [
         r"cartes? (?:virtuelles?|visa|bancaires?|prepayees?|gim|gab)", r"visa", r"mastercard",
     ],
     "Frais / Tarifs": [
-        r"frais", r"tarif\w*", r"commissions?", r"chers?", r"cheres?", r"couts?", r"couteu\w*",
+        # « cher » seulement au sens du prix : « Chers clients », « cher service » sont des formules de politesse
+        r"frais", r"tarif\w*", r"commissions?", r"(?:trop|tres|plus|moins|assez|si|coute\w*|est|sont|c'est) chere?s?", r"couts?", r"couteu\w*",
         r"preleve\w*", r"prelevements?", r"gratuit\w*", r"taxes?", r"ponctions?",
     ],
     "Service client": [
@@ -96,7 +109,8 @@ THEMES: dict[str, list[str]] = {
         r"hotline", r"numero vert",
     ],
     "Lenteur / Réseau": [
-        r"lente?s?", r"lenteurs?", r"lentement", r"slow", r"reseaux?", r"network", r"internet",
+        r"lente?s?", r"lenteurs?", r"lentement", r"slow", r"reseaux?", r"network",
+        r"(?<!forfait )(?<!forfaits )(?<!site )(?<!sites )(?<!achat sur )(?<!achats sur )internet",
         r"chargement", r"charge pas", r"ne charge", r"tourne en rond", r"attente", r"attendre",
         r"timeout", r"delais?",
     ],
@@ -129,12 +143,25 @@ LEXICON_TESTS = [
     ("Service client injoignable", {"Service client"}, set()),
     ("On m'a volé mon argent, c'est une arnaque", {"Sécurité / Fraude", "Transactions / Argent"}, set()),
     ("Simple, facile et rapide", {"Facilité / Rapidité"}, set()),
+    ("Mon profil est verrouillé", {"Connexion / Accès"}, {"Inscription / Activation"}),
+    ("Impossible de créer mon profil", {"Inscription / Activation"}, set()),
+    ("Chers responsables, merci pour ce travail", set(), {"Frais / Tarifs"}),
+    ("La roue de la chance ne donne plus de bonus", {"Forfaits / Bonus"}, set()),
+    ("Les forfaits internet disparaissent vite", {"Forfaits / Bonus"}, {"Lenteur / Réseau"}),
+    ("Je n arrive pas a me connecter", {"Connexion / Accès"}, set()),
+    ("L'application ne marche même pas", {"Bugs / Plantages"}, set()),
+    ("Ça refuse de s ouvrir", {"Bugs / Plantages"}, set()),
 ]
+
+
+APOSTROPHES = str.maketrans(dict.fromkeys("’‘`´ʼ′", "'"))
+# « je n arrive », « l application » : beaucoup d'avis sont écrits sans apostrophe
+MISSING_APOSTROPHE = re.compile(r"\b([cdjlmnst]|qu) (?=[aeiouy]\w)")
 
 
 def normalize(text: str) -> str:
     """minuscules, sans accents, apostrophes unifiées, espaces simples."""
-    text = unicodedata.normalize("NFKD", str(text).lower().replace("’", "'"))
+    text = unicodedata.normalize("NFKD", str(text).lower().translate(APOSTROPHES))
     text = "".join(c for c in text if not unicodedata.combining(c))
     return re.sub(r"\s+", " ", text).strip()
 
@@ -143,7 +170,7 @@ THEME_RE = {t: re.compile(r"\b(?:" + "|".join(alts) + r")\b") for t, alts in THE
 
 
 def themes_of(text: str) -> set[str]:
-    t = normalize(text)
+    t = MISSING_APOSTROPHE.sub(r"\1'", normalize(text))
     return {name for name, rx in THEME_RE.items() if rx.search(t)}
 
 
@@ -169,6 +196,16 @@ def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
     centre = (p + z**2 / (2 * n)) / den
     half = z * math.sqrt(p * (1 - p) / n + z**2 / (4 * n**2)) / den
     return (100 * max(0.0, centre - half), 100 * min(1.0, centre + half))
+
+
+def mean_diff(before: pd.Series, after: pd.Series, z: float = 1.96) -> tuple[float, float, float]:
+    """Écart entre deux notes moyennes (après − avant) et sa fourchette à 95 % (méthode de Welch).
+
+    Si la fourchette contient 0, l'écart peut n'être dû qu'au hasard des avis reçus.
+    """
+    d = after.mean() - before.mean()
+    half = z * math.sqrt(before.var() / len(before) + after.var() / len(after))
+    return (d, d - half, d + half)
 
 
 def r(x, nd: int = 2):
@@ -214,6 +251,28 @@ def reply_core(text: str) -> str:
     t = re.sub(r"^(?:hello|hi|bonjour|bonsoir|cher|chere|dear)[^,!.]{0,40}[,!.]", "", t)
     t = re.sub(r"[^a-z ]", " ", t)
     return " ".join(t.split()[:12])
+
+
+# Un avis cité sur le tableau de bord ne doit contenir ni téléphone, ni n° de compte, ni e-mail, ni lien
+CONTACT_RE = re.compile(r"(?:\d[ .-]?){8,}|\S+@\S+|https?://|www\.")
+
+
+def quote(x) -> dict:
+    """Un avis prêt à être cité (sans nom d'auteur, coupé à 320 caractères)."""
+    txt = re.sub(r"\s+", " ", str(x["content"])).strip()
+    return {"app": x["app_name"], "score": int(x["score"]), "date": str(x["at"].date()),
+            "thumbs": int(x["thumbsUpCount"]),
+            "text": txt if len(txt) <= 320 else txt[:317].rsplit(" ", 1)[0] + "…"}
+
+
+def capped_apps(raw: pd.DataFrame) -> set[str]:
+    """Applis dont la collecte a atteint le plafond (leurs avis plus anciens manquent).
+
+    On compte sur le fichier BRUT : après nettoyage, une appli à 5 000 avis dont un est vide
+    n'en a plus que 4 999 et passerait à tort pour une collecte complète.
+    """
+    n = raw.groupby("app_name").size()
+    return set(n.index[n >= CAP_TOLERANCE * CAP_PER_APP])
 
 
 def main() -> None:
@@ -262,12 +321,11 @@ def main() -> None:
 
     # 4.a Couverture : quelles périodes sont réellement comparables ?
     cov = df.groupby("app_name").agg(n=("reviewId", "size"), first=("at", "min"), last=("at", "max"))
-    cov["capped"] = cov["n"] >= CAP_PER_APP
+    cov["capped"] = cov.index.isin(capped_apps(raw))
     # Pour une app tronquée, on n'a que ses 5 000 avis les plus récents : sa période couverte
     # commence à son 1er avis collecté. La « fenêtre commune » commence quand TOUTES les apps
     # tronquées sont couvertes — à l'intérieur, toutes les apps sont comparées sur la même période.
     window_start = cov.loc[cov["capped"], "first"].max() if cov["capped"].any() else start
-    in_window = df["at"] >= window_start
     trend_mid = end - pd.DateOffset(months=TREND_MONTHS)
     trend_start = end - pd.DateOffset(months=2 * TREND_MONTHS)
 
@@ -304,7 +362,8 @@ def main() -> None:
     agg["params"] = {
         "cap_per_app": CAP_PER_APP, "min_reviews_ranking": MIN_REVIEWS_RANKING,
         "prior_weight": PRIOR_WEIGHT, "min_reviews_window": MIN_REVIEWS_WINDOW,
-        "trend_months": TREND_MONTHS, "min_version_reviews": MIN_VERSION_REVIEWS,
+        "trend_months": TREND_MONTHS, "trend_min_change": TREND_MIN_CHANGE,
+        "quotes_months": QUOTES_MONTHS, "min_version_reviews": MIN_VERSION_REVIEWS,
         "short_review_words": SHORT_REVIEW_WORDS, "min_neg_for_matrix": MIN_NEG_FOR_MATRIX,
     }
     agg["windows"] = {
@@ -326,6 +385,7 @@ def main() -> None:
         recent = g[g["at"] > trend_mid]
         prev_complete = (not c["capped"]) or c["first"] <= trend_start
         trend_ok = prev_complete and len(prev) >= MIN_REVIEWS_WINDOW and len(recent) >= MIN_REVIEWS_WINDOW
+        d, d_lo, d_hi = mean_diff(prev["score"], recent["score"]) if trend_ok else (None, None, None)
         top_pain = None
         if len(gn) >= 20:
             shares = gn[pain].mean().sort_values(ascending=False)
@@ -342,7 +402,10 @@ def main() -> None:
             "window_pct_neg": r(pct(w["is_neg"]), 1) if len(w) >= MIN_REVIEWS_WINDOW else None,
             "prev_avg": r(prev["score"].mean()) if trend_ok else None,
             "recent_avg": r(recent["score"].mean()) if trend_ok else None,
-            "trend": r(recent["score"].mean() - prev["score"].mean()) if trend_ok else None,
+            "trend": r(d), "trend_lo": r(d_lo), "trend_hi": r(d_hi),
+            "trend_n": [len(prev), len(recent)] if trend_ok else None,
+            # « net » = la fourchette exclut 0 ET l'écart est assez grand pour compter
+            "trend_clear": bool((d_lo > 0 or d_hi < 0) and abs(d) >= TREND_MIN_CHANGE) if trend_ok else None,
             "n_neg": len(gn), "top_pain": top_pain,
             "ranked": b["n"] >= MIN_REVIEWS_RANKING,
         })
@@ -440,23 +503,40 @@ def main() -> None:
     #     On privilégie les avis centrés sur 1 ou 2 thèmes (plus représentatifs du thème illustré).
     used: set[str] = set()
     verb = {}
-    pool = df[df["n_words"] >= 12].assign(focused=lambda d: d["n_themes"] <= 2)
+    pool = df[(df["n_words"] >= 12) & ~df["content"].str.contains(CONTACT_RE)]
+    pool = pool.assign(focused=lambda d: d["n_themes"] <= 2)
     pool = pool.sort_values(["focused", "thumbsUpCount", "at"], ascending=False)
     for t in THEMES:
         sel = pool[pool[t] & (pool["score"] >= 4 if t in POSITIVE_THEMES else pool["is_neg"])]
-        picks = []
-        for _, x in sel.iterrows():
-            if x["reviewId"] in used:
-                continue
-            used.add(x["reviewId"])
-            txt = re.sub(r"\s+", " ", str(x["content"])).strip()
-            picks.append({"app": x["app_name"], "score": int(x["score"]), "date": str(x["at"].date()),
-                          "thumbs": int(x["thumbsUpCount"]),
-                          "text": txt if len(txt) <= 320 else txt[:317].rsplit(" ", 1)[0] + "…"})
-            if len(picks) == 3:
-                break
-        verb[t] = picks
+        sel = sel[~sel["reviewId"].isin(used)].head(3)
+        used.update(sel["reviewId"])
+        verb[t] = [quote(x) for _, x in sel.iterrows()]
     agg["verbatims"] = verb
+
+    # 4.m Fiche par application : ce qu'on lui reproche, ce qui plaît. Avis récents en priorité,
+    #     sinon les plus votés datent souvent de 2019-2020 et décrivent une appli qui n'existe plus.
+    recent_from = end - pd.DateOffset(months=QUOTES_MONTHS)
+    by_votes = pool.assign(fresh=pool["at"] > recent_from).sort_values(
+        ["fresh", "thumbsUpCount", "at"], ascending=False)
+    agg["app_quotes"] = {
+        app: {"neg": [quote(x) for _, x in g[g["is_neg"] & g["any_pain"]].head(3).iterrows()],
+              "pos": [quote(x) for _, x in g[g["score"] >= 4].head(2).iterrows()]}
+        for app, g in by_votes.groupby("app_name")
+    }
+
+    # 4.n Chiffres cités dans le rapport et le README (vérifiés par tests/test_documents.py)
+    top_app = neg["app_name"].value_counts().index[0]
+    bk_wo = df[(df["category"] == "Banque") & (df["app_name"] != top_app)]
+    entry = ["Connexion / Accès", "Mise à jour / Installation", "Inscription / Activation"]
+    agg["facts"] = {
+        "most_complained_app": top_app,
+        "most_complained_share": r(100 * (neg["app_name"] == top_app).mean(), 1),
+        "banks_without_top_avg": r(bk_wo["score"].mean()),
+        "banks_without_top_window_avg": r(bk_wo.loc[bk_wo["at"] >= window_start, "score"].mean()),
+        "entry_share_bk": r(pct(neg.loc[neg["category"] == "Banque", entry].any(axis=1)), 1),
+        "no_theme_bk": r(pct(~neg.loc[neg["category"] == "Banque", "any_pain"]), 1),
+        "no_theme_mm": r(pct(~neg.loc[neg["category"] == "Mobile Money", "any_pain"]), 1),
+    }
 
     # ─────────────────────────────────────────────────────────────────────────
     # 5. EXPORT

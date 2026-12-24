@@ -9,8 +9,8 @@
   "reply_rate_neg": 64.3,
   "templated_reply_share": 96.3,
   "pct_short": 44.8,
-  "neg_with_theme": 68.7,
-  "neg_with_theme_long": 76.5,
+  "neg_with_theme": 71.2,
+  "neg_with_theme_long": 79.3,
   "period": "2019-01-16 → 2026-07-13",
   "period_start": "2019-01-16",
   "period_end": "2026-07-13"
@@ -24,6 +24,7 @@
    "Ecobank Mobile",
    "My Airtel",
    "My Nita",
+   "MyBOA",
    "Wave"
   ]
  },
@@ -33,6 +34,8 @@
   "prior_weight": 50,
   "min_reviews_window": 30,
   "trend_months": 6,
+  "trend_min_change": 0.05,
+  "quotes_months": 24,
   "min_version_reviews": 40,
   "short_review_words": 3,
   "min_neg_for_matrix": 50
@@ -66,10 +69,17 @@
    "prev_avg": 3.04,
    "recent_avg": 3.23,
    "trend": 0.19,
+   "trend_lo": -0.18,
+   "trend_hi": 0.55,
+   "trend_n": [
+    215,
+    158
+   ],
+   "trend_clear": false,
    "n_neg": 2560,
    "top_pain": {
     "theme": "Connexion / Accès",
-    "pct": 42.1
+    "pct": 42.5
    },
    "ranked": true
   },
@@ -95,10 +105,14 @@
    "prev_avg": null,
    "recent_avg": null,
    "trend": null,
+   "trend_lo": null,
+   "trend_hi": null,
+   "trend_n": null,
+   "trend_clear": null,
    "n_neg": 424,
    "top_pain": {
-    "theme": "Transactions / Argent",
-    "pct": 16.0
+    "theme": "Forfaits / Bonus",
+    "pct": 35.4
    },
    "ranked": true
   },
@@ -124,6 +138,13 @@
    "prev_avg": 4.69,
    "recent_avg": 4.74,
    "trend": 0.05,
+   "trend_lo": 0.01,
+   "trend_hi": 0.09,
+   "trend_n": [
+    2941,
+    1950
+   ],
+   "trend_clear": true,
    "n_neg": 136,
    "top_pain": {
     "theme": "Transactions / Argent",
@@ -153,6 +174,10 @@
    "prev_avg": null,
    "recent_avg": null,
    "trend": null,
+   "trend_lo": null,
+   "trend_hi": null,
+   "trend_n": null,
+   "trend_clear": null,
    "n_neg": 262,
    "top_pain": {
     "theme": "Transactions / Argent",
@@ -175,13 +200,20 @@
    "templated": 99.4,
    "first": "2022-08-24",
    "last": "2026-07-13",
-   "capped": false,
+   "capped": true,
    "window_n": 275,
    "window_avg": 4.35,
    "window_pct_neg": 7.6,
    "prev_avg": 4.35,
    "recent_avg": 4.34,
    "trend": -0.01,
+   "trend_lo": -0.14,
+   "trend_hi": 0.13,
+   "trend_n": [
+    547,
+    397
+   ],
+   "trend_clear": false,
    "n_neg": 558,
    "top_pain": {
     "theme": "Transactions / Argent",
@@ -211,10 +243,17 @@
    "prev_avg": 4.28,
    "recent_avg": 4.42,
    "trend": 0.14,
+   "trend_lo": -0.01,
+   "trend_hi": 0.29,
+   "trend_n": [
+    439,
+    424
+   ],
+   "trend_clear": false,
    "n_neg": 654,
    "top_pain": {
-    "theme": "Connexion / Accès",
-    "pct": 24.6
+    "theme": "Bugs / Plantages",
+    "pct": 26.9
    },
    "ranked": true
   },
@@ -240,6 +279,13 @@
    "prev_avg": 4.31,
    "recent_avg": 4.52,
    "trend": 0.22,
+   "trend_lo": 0.06,
+   "trend_hi": 0.37,
+   "trend_n": [
+    383,
+    466
+   ],
+   "trend_clear": true,
    "n_neg": 174,
    "top_pain": {
     "theme": "Connexion / Accès",
@@ -269,6 +315,13 @@
    "prev_avg": 3.33,
    "recent_avg": 4.21,
    "trend": 0.87,
+   "trend_lo": 0.2,
+   "trend_hi": 1.55,
+   "trend_n": [
+    45,
+    34
+   ],
+   "trend_clear": true,
    "n_neg": 266,
    "top_pain": {
     "theme": "Connexion / Accès",
@@ -298,6 +351,10 @@
    "prev_avg": null,
    "recent_avg": null,
    "trend": null,
+   "trend_lo": null,
+   "trend_hi": null,
+   "trend_n": null,
+   "trend_clear": null,
    "n_neg": 136,
    "top_pain": {
     "theme": "Inscription / Activation",
@@ -327,6 +384,10 @@
    "prev_avg": null,
    "recent_avg": null,
    "trend": null,
+   "trend_lo": null,
+   "trend_hi": null,
+   "trend_n": null,
+   "trend_clear": null,
    "n_neg": 19,
    "top_pain": null,
    "ranked": true
@@ -353,6 +414,10 @@
    "prev_avg": null,
    "recent_avg": null,
    "trend": null,
+   "trend_lo": null,
+   "trend_hi": null,
+   "trend_n": null,
+   "trend_clear": null,
    "n_neg": 55,
    "top_pain": {
     "theme": "Connexion / Accès",
@@ -382,6 +447,10 @@
    "prev_avg": null,
    "recent_avg": null,
    "trend": null,
+   "trend_lo": null,
+   "trend_hi": null,
+   "trend_n": null,
+   "trend_clear": null,
    "n_neg": 18,
    "top_pain": null,
    "ranked": true
@@ -408,6 +477,13 @@
    "prev_avg": 3.79,
    "recent_avg": 4.0,
    "trend": 0.21,
+   "trend_lo": -0.38,
+   "trend_hi": 0.8,
+   "trend_n": [
+    76,
+    49
+   ],
+   "trend_clear": false,
    "n_neg": 32,
    "top_pain": {
     "theme": "Transactions / Argent",
@@ -437,6 +513,10 @@
    "prev_avg": null,
    "recent_avg": null,
    "trend": null,
+   "trend_lo": null,
+   "trend_hi": null,
+   "trend_n": null,
+   "trend_clear": null,
    "n_neg": 14,
    "top_pain": null,
    "ranked": false
@@ -463,9 +543,13 @@
    "prev_avg": null,
    "recent_avg": null,
    "trend": null,
+   "trend_lo": null,
+   "trend_hi": null,
+   "trend_n": null,
+   "trend_clear": null,
    "n_neg": 20,
    "top_pain": {
-    "theme": "Transactions / Argent",
+    "theme": "Bugs / Plantages",
     "pct": 15.0
    },
    "ranked": false
@@ -492,6 +576,10 @@
    "prev_avg": null,
    "recent_avg": null,
    "trend": null,
+   "trend_lo": null,
+   "trend_hi": null,
+   "trend_n": null,
+   "trend_clear": null,
    "n_neg": 10,
    "top_pain": null,
    "ranked": false
@@ -518,6 +606,10 @@
    "prev_avg": null,
    "recent_avg": null,
    "trend": null,
+   "trend_lo": null,
+   "trend_hi": null,
+   "trend_n": null,
+   "trend_clear": null,
    "n_neg": 9,
    "top_pain": null,
    "ranked": false
@@ -544,6 +636,10 @@
    "prev_avg": null,
    "recent_avg": null,
    "trend": null,
+   "trend_lo": null,
+   "trend_hi": null,
+   "trend_n": null,
+   "trend_clear": null,
    "n_neg": 1,
    "top_pain": null,
    "ranked": false
@@ -570,6 +666,10 @@
    "prev_avg": null,
    "recent_avg": null,
    "trend": null,
+   "trend_lo": null,
+   "trend_hi": null,
+   "trend_n": null,
+   "trend_clear": null,
    "n_neg": 2,
    "top_pain": null,
    "ranked": false
@@ -596,6 +696,10 @@
    "prev_avg": null,
    "recent_avg": null,
    "trend": null,
+   "trend_lo": null,
+   "trend_hi": null,
+   "trend_n": null,
+   "trend_clear": null,
    "n_neg": 0,
    "top_pain": null,
    "ranked": false
@@ -1355,24 +1459,24 @@
   {
    "theme": "Connexion / Accès",
    "positive": false,
-   "n": 2556,
-   "avg": 2.26,
-   "pct_neg": 64.1,
-   "share_of_neg": 30.6,
-   "share_of_neg_bk": 36.0,
-   "share_of_neg_mm": 14.7,
-   "thumbs_neg": 16151
+   "n": 2570,
+   "avg": 2.25,
+   "pct_neg": 64.2,
+   "share_of_neg": 30.8,
+   "share_of_neg_bk": 36.3,
+   "share_of_neg_mm": 14.8,
+   "thumbs_neg": 16180
   },
   {
    "theme": "Mise à jour / Installation",
    "positive": false,
-   "n": 1621,
+   "n": 1655,
    "avg": 2.25,
    "pct_neg": 64.7,
-   "share_of_neg": 19.6,
-   "share_of_neg_bk": 22.2,
-   "share_of_neg_mm": 11.9,
-   "thumbs_neg": 11067
+   "share_of_neg": 20.0,
+   "share_of_neg_bk": 22.7,
+   "share_of_neg_mm": 12.0,
+   "thumbs_neg": 11310
   },
   {
    "theme": "Transactions / Argent",
@@ -1388,35 +1492,35 @@
   {
    "theme": "Bugs / Plantages",
    "positive": false,
-   "n": 1105,
-   "avg": 1.95,
-   "pct_neg": 72.1,
-   "share_of_neg": 14.9,
-   "share_of_neg_bk": 16.9,
-   "share_of_neg_mm": 8.8,
-   "thumbs_neg": 7461
+   "n": 1258,
+   "avg": 1.93,
+   "pct_neg": 73.1,
+   "share_of_neg": 17.2,
+   "share_of_neg_bk": 19.6,
+   "share_of_neg_mm": 10.2,
+   "thumbs_neg": 8543
   },
   {
    "theme": "Inscription / Activation",
    "positive": false,
-   "n": 761,
-   "avg": 1.94,
-   "pct_neg": 74.4,
-   "share_of_neg": 10.6,
-   "share_of_neg_bk": 12.6,
+   "n": 675,
+   "avg": 2.0,
+   "pct_neg": 72.9,
+   "share_of_neg": 9.2,
+   "share_of_neg_bk": 10.8,
    "share_of_neg_mm": 4.4,
-   "thumbs_neg": 5250
+   "thumbs_neg": 3962
   },
   {
    "theme": "Lenteur / Réseau",
    "positive": false,
-   "n": 822,
-   "avg": 3.32,
-   "pct_neg": 33.7,
-   "share_of_neg": 5.2,
+   "n": 797,
+   "avg": 3.3,
+   "pct_neg": 34.1,
+   "share_of_neg": 5.1,
    "share_of_neg_bk": 4.6,
-   "share_of_neg_mm": 6.8,
-   "thumbs_neg": 3634
+   "share_of_neg_mm": 6.6,
+   "thumbs_neg": 3568
   },
   {
    "theme": "Service client",
@@ -1428,6 +1532,17 @@
    "share_of_neg_bk": 5.8,
    "share_of_neg_mm": 1.9,
    "thumbs_neg": 3958
+  },
+  {
+   "theme": "Forfaits / Bonus",
+   "positive": false,
+   "n": 596,
+   "avg": 3.48,
+   "pct_neg": 30.2,
+   "share_of_neg": 3.4,
+   "share_of_neg_bk": 0.4,
+   "share_of_neg_mm": 12.2,
+   "thumbs_neg": 3346
   },
   {
    "theme": "Carte bancaire",
@@ -1454,13 +1569,13 @@
   {
    "theme": "Frais / Tarifs",
    "positive": false,
-   "n": 513,
-   "avg": 3.73,
-   "pct_neg": 22.8,
-   "share_of_neg": 2.2,
-   "share_of_neg_bk": 1.9,
-   "share_of_neg_mm": 3.0,
-   "thumbs_neg": 920
+   "n": 469,
+   "avg": 3.78,
+   "pct_neg": 21.1,
+   "share_of_neg": 1.9,
+   "share_of_neg_bk": 1.6,
+   "share_of_neg_mm": 2.6,
+   "thumbs_neg": 736
   },
   {
    "theme": "Facilité / Rapidité",
@@ -1480,15 +1595,16 @@
    "n_neg": 2560,
    "cat": "Banque",
    "values": {
-    "Connexion / Accès": 42.1,
-    "Inscription / Activation": 14.7,
-    "Bugs / Plantages": 16.5,
-    "Mise à jour / Installation": 26.6,
+    "Connexion / Accès": 42.5,
+    "Inscription / Activation": 11.7,
+    "Bugs / Plantages": 18.8,
+    "Mise à jour / Installation": 27.1,
     "Transactions / Argent": 20.8,
+    "Forfaits / Bonus": 0.5,
     "Carte bancaire": 5.4,
-    "Frais / Tarifs": 1.9,
+    "Frais / Tarifs": 1.6,
     "Service client": 6.6,
-    "Lenteur / Réseau": 4.8,
+    "Lenteur / Réseau": 4.7,
     "Sécurité / Fraude": 3.0
    }
   },
@@ -1499,13 +1615,14 @@
    "values": {
     "Connexion / Accès": 24.6,
     "Inscription / Activation": 8.6,
-    "Bugs / Plantages": 21.7,
-    "Mise à jour / Installation": 16.8,
+    "Bugs / Plantages": 26.9,
+    "Mise à jour / Installation": 17.1,
     "Transactions / Argent": 14.1,
+    "Forfaits / Bonus": 0.3,
     "Carte bancaire": 0.8,
-    "Frais / Tarifs": 1.4,
+    "Frais / Tarifs": 1.2,
     "Service client": 4.3,
-    "Lenteur / Réseau": 6.6,
+    "Lenteur / Réseau": 6.4,
     "Sécurité / Fraude": 0.2
    }
   },
@@ -1515,12 +1632,13 @@
    "cat": "Banque",
    "values": {
     "Connexion / Accès": 24.2,
-    "Inscription / Activation": 5.0,
-    "Bugs / Plantages": 13.3,
-    "Mise à jour / Installation": 13.6,
+    "Inscription / Activation": 5.4,
+    "Bugs / Plantages": 14.5,
+    "Mise à jour / Installation": 14.0,
     "Transactions / Argent": 24.6,
+    "Forfaits / Bonus": 0.0,
     "Carte bancaire": 1.1,
-    "Frais / Tarifs": 3.4,
+    "Frais / Tarifs": 2.9,
     "Service client": 5.2,
     "Lenteur / Réseau": 3.2,
     "Sécurité / Fraude": 1.6
@@ -1531,15 +1649,16 @@
    "n_neg": 424,
    "cat": "Mobile Money",
    "values": {
-    "Connexion / Accès": 11.3,
+    "Connexion / Accès": 11.6,
     "Inscription / Activation": 4.2,
-    "Bugs / Plantages": 6.6,
-    "Mise à jour / Installation": 11.8,
+    "Bugs / Plantages": 8.0,
+    "Mise à jour / Installation": 12.0,
     "Transactions / Argent": 16.0,
+    "Forfaits / Bonus": 35.4,
     "Carte bancaire": 0.5,
-    "Frais / Tarifs": 4.2,
+    "Frais / Tarifs": 3.5,
     "Service client": 1.7,
-    "Lenteur / Réseau": 10.6,
+    "Lenteur / Réseau": 9.9,
     "Sécurité / Fraude": 6.6
    }
   },
@@ -1550,11 +1669,12 @@
    "values": {
     "Connexion / Accès": 27.1,
     "Inscription / Activation": 6.4,
-    "Bugs / Plantages": 19.2,
-    "Mise à jour / Installation": 16.5,
+    "Bugs / Plantages": 21.4,
+    "Mise à jour / Installation": 16.9,
     "Transactions / Argent": 15.4,
+    "Forfaits / Bonus": 0.8,
     "Carte bancaire": 0.0,
-    "Frais / Tarifs": 0.4,
+    "Frais / Tarifs": 0.0,
     "Service client": 2.3,
     "Lenteur / Réseau": 3.4,
     "Sécurité / Fraude": 1.1
@@ -1570,8 +1690,9 @@
     "Bugs / Plantages": 2.7,
     "Mise à jour / Installation": 7.6,
     "Transactions / Argent": 17.2,
+    "Forfaits / Bonus": 4.2,
     "Carte bancaire": 1.1,
-    "Frais / Tarifs": 1.1,
+    "Frais / Tarifs": 0.8,
     "Service client": 1.1,
     "Lenteur / Réseau": 3.1,
     "Sécurité / Fraude": 2.3
@@ -1584,11 +1705,12 @@
    "values": {
     "Connexion / Accès": 20.1,
     "Inscription / Activation": 4.6,
-    "Bugs / Plantages": 12.6,
+    "Bugs / Plantages": 13.2,
     "Mise à jour / Installation": 15.5,
     "Transactions / Argent": 14.9,
+    "Forfaits / Bonus": 0.6,
     "Carte bancaire": 4.6,
-    "Frais / Tarifs": 2.9,
+    "Frais / Tarifs": 2.3,
     "Service client": 1.1,
     "Lenteur / Réseau": 13.2,
     "Sécurité / Fraude": 2.3
@@ -1601,9 +1723,10 @@
    "values": {
     "Connexion / Accès": 22.1,
     "Inscription / Activation": 25.7,
-    "Bugs / Plantages": 15.4,
-    "Mise à jour / Installation": 8.8,
+    "Bugs / Plantages": 17.6,
+    "Mise à jour / Installation": 9.6,
     "Transactions / Argent": 7.4,
+    "Forfaits / Bonus": 0.0,
     "Carte bancaire": 4.4,
     "Frais / Tarifs": 0.0,
     "Service client": 2.9,
@@ -1621,6 +1744,7 @@
     "Bugs / Plantages": 2.2,
     "Mise à jour / Installation": 5.9,
     "Transactions / Argent": 14.7,
+    "Forfaits / Bonus": 0.7,
     "Carte bancaire": 0.0,
     "Frais / Tarifs": 10.3,
     "Service client": 2.2,
@@ -1635,9 +1759,10 @@
    "values": {
     "Connexion / Accès": 45.5,
     "Inscription / Activation": 9.1,
-    "Bugs / Plantages": 18.2,
+    "Bugs / Plantages": 21.8,
     "Mise à jour / Installation": 16.4,
     "Transactions / Argent": 18.2,
+    "Forfaits / Bonus": 0.0,
     "Carte bancaire": 1.8,
     "Frais / Tarifs": 0.0,
     "Service client": 1.8,
@@ -2654,13 +2779,6 @@
   ],
   "Mise à jour / Installation": [
    {
-    "app": "My Airtel",
-    "score": 1,
-    "date": "2025-10-18",
-    "thumbs": 186,
-    "text": "bonjour je n'arrive plus à me connecter à l'application, impossible de recevoir un SMS. j'ai écrit à Airtel sur Messenger, ils m'ont dit de redémarrer mon téléphone et réinstaller l'application, j'ai fait et ça ne marche toujours pas. Merci de votre aide, je suis dans l'urgence."
-   },
-   {
     "app": "Atlantique Mobile",
     "score": 2,
     "date": "2022-07-30",
@@ -2673,29 +2791,59 @@
     "date": "2022-10-14",
     "thumbs": 160,
     "text": "Cette application est un échec. Dans un système où l´on cherche la performance, c´est décevant. Vous ne pouvez pas remplacer une application qui fonctionne contre une autre non fonctionnelle et inopérante. J'ai suivi tout le processus, au finish, l´application ne s´ouvre pas et te fait reprendre le processus. Et…"
-   }
-  ],
-  "Transactions / Argent": [
+   },
    {
     "app": "My Airtel",
     "score": 2,
-    "date": "2026-01-29",
-    "thumbs": 1262,
-    "text": "L’application Airtel Money est très belle et facile à utiliser 👍. Cependant, je suggère de retirer ou améliorer la fonction « réessayer encore », car lorsqu’on paie le Mega, on ne bénéficie plus du bonus comme avant. À part cela, l’application reste très pratique et efficace. Merci de prendre en compte cette…"
-   },
-   {
-    "app": "Coris Money V2",
-    "score": 1,
-    "date": "2022-10-06",
-    "thumbs": 129,
-    "text": "On dirait une apk test avant lancement effectif...certains champs sont difficiles à remplir et pourtant vous dites que c'est obligatoire. Bah c'est pas faute d'avoir essayé. Je suis dégouté par les commerciaux qui nous ont poussé à faire un premier dépôt.l'apk s'ouvre même pas sur les téléphones de version…"
-   },
+    "date": "2026-01-08",
+    "thumbs": 135,
+    "text": "j'aimais particulièrement l'application avant la mise a jour, sur la roue de la fortune ils ont ajouté une case supplémentaire sans prix et depuis que je paye mes unités ça retombe maintenant toujours sur la case '' réessayer encore ''. je pensais que j'étais le seul, mais c'est partout. c'est pourquoi je met deux…"
+   }
+  ],
+  "Transactions / Argent": [
    {
     "app": "My Airtel",
     "score": 1,
     "date": "2025-12-14",
     "thumbs": 128,
     "text": "auparavant l'application était bonne mais actuellement non. car trouver les relevés des comptes on doit attendre 2 a 3 jours de fois je reçois l'argent mais quand je vérifie les révélé la transaction n'y figure pas. c'est qui est vraiment décevant"
+   },
+   {
+    "app": "Ecobank Mobile",
+    "score": 1,
+    "date": "2020-07-06",
+    "thumbs": 124,
+    "text": "Bonjour. Ça fait un moment que j'ai installé votre application. Lorsque je l'ouvre à chaque fois, un message apparait à l'ecran «Impossible de lire la vidéo». Après ça, je peux plus rien faire. Plus rien ne se passe. J'ai vidé le cache et effacé les données, puis j'ai relancé l'ouverture de l'application. Le même…"
+   },
+   {
+    "app": "My Airtel",
+    "score": 1,
+    "date": "2026-02-04",
+    "thumbs": 113,
+    "text": "les transferts gimac sont très longs lors des traitements de demandes et lorsque vous envoyez les messages pour notifier que le transfert est fait vous n'affichez pas le numéro du destinataire ce qui est compliqué lorsque le traitement de l'envoi est effectué la personne peut ne pas accepter d'avoir reçue de l'argent"
+   }
+  ],
+  "Forfaits / Bonus": [
+   {
+    "app": "My Airtel",
+    "score": 1,
+    "date": "2026-01-29",
+    "thumbs": 103,
+    "text": "Depuis vos mises à jour, l'application est devenue nulle, la version précédente, nous donne des bonus et on gagne au moins quelque chose avec roue de chance mais actuellement on ne gagne rien malgré nos efforts, alors on l'évite.😮‍💨😮‍💨"
+   },
+   {
+    "app": "My Airtel",
+    "score": 2,
+    "date": "2025-12-13",
+    "thumbs": 82,
+    "text": "l'application est très cool,mais il y a des problème que vous devez régler:quand on a du crédit et qu'on veut ouvrir l'application il est réduit de 100MGA,et la roue de la fortune doit être quand on veut mis pas quand on achète des forfaits"
+   },
+   {
+    "app": "My Airtel",
+    "score": 1,
+    "date": "2025-11-07",
+    "thumbs": 73,
+    "text": "Très mauvaise expérience, je ne recommande pas cette application ! j'avais 233 Unités j'ai voulu activé 4Go à 200u que propose l'application mais ça passe pas ça me dit unsifficient balance alors que j'ai plus qu'assez d'unités. avant ça marchait bien mais cette release c'est du n'importe quoi !"
    }
   ],
   "Carte bancaire": [
@@ -2723,11 +2871,11 @@
   ],
   "Frais / Tarifs": [
    {
-    "app": "Atlantique Mobile",
+    "app": "Ecobank Mobile",
     "score": 1,
-    "date": "2023-05-13",
-    "thumbs": 88,
-    "text": "Jusqu'à ce jour l'app fonctionnait parfaitement. J'ai reçu dans l'après midi un sms de la banque me laissant les instructions suivantes : Cher(e) Client(e), telechargez automatiquement la mise a jour de votre appli Atlantique mobile maintenant jusqu'au 14/05/23 à 23H59. Info:1320.) Cependant, depuis la mise à jour,…"
+    "date": "2020-05-17",
+    "thumbs": 31,
+    "text": "Mes identifiants obtenus sont rejetés par l'application \"could not find record with details provided\". Par contre, je reçois par mail que le profil vient de se loguer loguer avec succès. J'ai mis 3 semaines à obtenir mes nouveaux identifiants sans notification aucune de ce changement. Et là je crois être parti pour…"
    },
    {
     "app": "Ecobank Mobile",
@@ -2738,10 +2886,10 @@
    },
    {
     "app": "My Airtel",
-    "score": 2,
-    "date": "2026-03-01",
-    "thumbs": 25,
-    "text": "tjr Va les pub mensongère que 1go gratuit c'est ou c'est pas la peine pareil que la seeg même si pour retirer l'argent c'est comme si tu donnes pas les frais d'envoi c'est moyen que s'en application"
+    "score": 1,
+    "date": "2025-10-24",
+    "thumbs": 16,
+    "text": "Airtel devrait faire tout pour que cette application soit utilisable sans forfait internet comme Facebook avec le mode gratuit sans photos"
    }
   ],
   "Service client": [
@@ -2836,5 +2984,724 @@
     "text": "Nous apprécions beaucoup votre prestation financière. Nous demandons une facilitation d'accès à nos différents comptes via un accès sans connexion en utilisant des codes d'accès que vous attribuez. Dans le cas échéant, on peut réduire la densité de connexion pour un accès facile et simple."
    }
   ]
+ },
+ "app_quotes": {
+  "Al Izza Business Pay": {
+   "neg": [
+    {
+     "app": "Al Izza Business Pay",
+     "score": 1,
+     "date": "2024-10-21",
+     "thumbs": 47,
+     "text": "Je suis heureux de ça, ça m'aide à faire mes transactions d'argent sans au tant que je déplace.Mais veillez recevoir l'accusé d'un envoi du rechargement du crédit. Il faut ajouter le numéro de la personne à qui,il à reçu de l'envoie qu'il soit rechargement du crédit par Chap Chap ou même d'un envoi."
+    },
+    {
+     "app": "Al Izza Business Pay",
+     "score": 2,
+     "date": "2024-10-25",
+     "thumbs": 4,
+     "text": "C'est super l'application je l'utilise pendant 6 mois je n'ai jamais rencontré des problèmes mais maintenant je ne sais pas qu'est-ce qu'il a je ne peux plus faire retrait à chaque fois je trouve un message( nul )je sais pas ce qui le fait ."
+    },
+    {
+     "app": "Al Izza Business Pay",
+     "score": 1,
+     "date": "2024-07-31",
+     "thumbs": 4,
+     "text": "Moi mon problème sur cette Application je deux comptes même si je déconnecte le premier 1er compte et je viens encore connecté ça me montre que cette compte est déjà connecté sur une autre téléphone Moi je sais bien que avant de quitter l'application je déconnecte mon compte 😡😓 Stp trouvé moi la solution"
+    }
+   ],
+   "pos": [
+    {
+     "app": "Al Izza Business Pay",
+     "score": 5,
+     "date": "2024-08-12",
+     "thumbs": 74,
+     "text": "C'est une très bonne application. Mais il faut que les développeurs vérifient le côté de paiement de facture (NIGELEC & SEEN). C'est très important pour nous."
+    },
+    {
+     "app": "Al Izza Business Pay",
+     "score": 5,
+     "date": "2024-08-09",
+     "thumbs": 47,
+     "text": "Super bonne! Pour ceux qui parlent de la mise en forme de l'application, le réglage c'est dans le paramètre de votre téléphone et non l'application. Pour une suggestion il ne reste que liée l'application à des banques. Merci"
+    }
+   ]
+  },
+  "Amanata": {
+   "neg": [
+    {
+     "app": "Amanata",
+     "score": 1,
+     "date": "2025-04-08",
+     "thumbs": 462,
+     "text": "Je suis très déçu par cette application. Malgré une bonne connexion internet, elle affiche souvent \"vous n'êtes pas connecté à internet\". De plus, lors de certaines opérations, le chargement s'interrompt brusquement, ce qui m'oblige à fermer puis rouvrir l'application pour recommencer… mais malheureusement, le même…"
+    },
+    {
+     "app": "Amanata",
+     "score": 1,
+     "date": "2025-11-18",
+     "thumbs": 232,
+     "text": "on attend depuis, pour pouvoir utiliser nos cartes virtuelles, on a même envie de supprimer l'application et de ne plus utiliser Amanata, c'est mal organisé, même si vous allez faire une maintenance, il faut bien l'organiser, mais c'est mal fait cette fois ci, s'il vous plaît, faite de votre mieux pour le réparer…"
+    },
+    {
+     "app": "Amanata",
+     "score": 1,
+     "date": "2024-11-27",
+     "thumbs": 131,
+     "text": "J'ai trouvé ça très nulle. J'essaie plus d'une semaine de créer un compte ça ne marche pas. Au niveau de région c'est quasiment impossible l'accès. Puis après un essai on me dit que le numéro a été déjà utilisé. C'est vraiment agaçant. Amana est plus nulle par rapport aux autres services que j'utilise…"
+    }
+   ],
+   "pos": [
+    {
+     "app": "Amanata",
+     "score": 5,
+     "date": "2025-04-20",
+     "thumbs": 898,
+     "text": "très bonne application, pour épargner de l'argent,ou acheter du crédit et Bien d'autres,si les développeurs arrivent à lire ça,je propose d'ajouter un programme d'affiliation qui va pousser les utilisateurs à amener des nouveaux avec des récompenses pour les parrainages. Améliorez l'application en donnant à chaque…"
+    },
+    {
+     "app": "Amanata",
+     "score": 5,
+     "date": "2025-06-22",
+     "thumbs": 815,
+     "text": "après la dernière mise à jour j'ai donné une étoile car l'application ne marchait pas dans mon téléphone malgré les autorisations accordées. mais après l'avoir désinstallée et réinstallée. ça a marché après les autorisations accordées. formidable application"
+    }
+   ]
+  },
+  "Atlantique Mobile": {
+   "neg": [
+    {
+     "app": "Atlantique Mobile",
+     "score": 2,
+     "date": "2026-04-02",
+     "thumbs": 44,
+     "text": "L'application fonctionne très bien et réponds à mes attentes. Il serait plus pratique d'intégrer les push notifications, pour nous éviter de toujours entrer dans l'applications avant de savoir si nous avons reçu un virement."
+    },
+    {
+     "app": "Atlantique Mobile",
+     "score": 1,
+     "date": "2026-01-02",
+     "thumbs": 27,
+     "text": "Bonjour. Depuis 3 jours, toute tentative d accès à mon compte par l application me comme réponse < serveur indisponible > Merci de m'aider à résoudre ce problème Eric Patric TETEGAN"
+    },
+    {
+     "app": "Atlantique Mobile",
+     "score": 1,
+     "date": "2024-12-04",
+     "thumbs": 26,
+     "text": "Appli d'un autre temps... Quand elle marche (occasionnellement donc), elle est plus que simpliste, la navigation est laborieuse, le graphisme hors du temps. L'appli n'est accessible que depuis un seul et même téléphone; si l'on change d'appareil, il y a toute une procédure avec deux formulaires à renseigner et…"
+    }
+   ],
+   "pos": [
+    {
+     "app": "Atlantique Mobile",
+     "score": 4,
+     "date": "2025-12-29",
+     "thumbs": 136,
+     "text": "Avec cette application, j'ai toutes les informations que je veux sur les opérations qui ont lieu sur mon compte et cela m'évite les déplacements et les appels. Bonne application, je la recommande vivement. Je pourrai donner 5 étoiles lorsque j'arriverai à télécharger rapidement les relevés bancaires. Merci."
+    },
+    {
+     "app": "Atlantique Mobile",
+     "score": 5,
+     "date": "2025-02-05",
+     "thumbs": 132,
+     "text": "Application très sûre et très fiable. Avec elle on suit en direct toutes les transactions. Aussi plus besoin de faire les longues fils d'attente en agence. Cependant, force est de constater de gros soucis de connexion surtout en début de mois, or c'est à cette période que l'on a réellement besoin de l'application…"
+    }
+   ]
+  },
+  "BAGRINET": {
+   "neg": [
+    {
+     "app": "BAGRINET",
+     "score": 1,
+     "date": "2020-12-02",
+     "thumbs": 32,
+     "text": "Svp comment se connecter ?? Merci.. Aussi si vous mettez un produit sur le marché, donnez vous la peine d'expliquer comment y accéder au produit. Je pense que c'est la moindre des choses à faire.."
+    },
+    {
+     "app": "BAGRINET",
+     "score": 1,
+     "date": "2024-03-01",
+     "thumbs": 3,
+     "text": "Application nulle, qu'on peut pas se connecter ! On comprend rien rien rien rien .............."
+    }
+   ],
+   "pos": [
+    {
+     "app": "BAGRINET",
+     "score": 5,
+     "date": "2021-09-16",
+     "thumbs": 28,
+     "text": "Bagrinet est super sympa pour accéder à ses comptes à tout moment et à tout temps"
+    },
+    {
+     "app": "BAGRINET",
+     "score": 5,
+     "date": "2023-08-24",
+     "thumbs": 6,
+     "text": "Vos opérations sont lentes , dans les autres banques nous apprenons que les demandes de crédits et leurs aboutissements ne dépassent pas une semaine mais avec vous on ne comprend rien"
+    }
+   ]
+  },
+  "BHN Mobile": {
+   "neg": [
+    {
+     "app": "BHN Mobile",
+     "score": 1,
+     "date": "2025-11-06",
+     "thumbs": 1,
+     "text": "je saisis bien mon identifiant, mais ça ne passe pas alors que c'est correct"
+    }
+   ],
+   "pos": [
+    {
+     "app": "BHN Mobile",
+     "score": 5,
+     "date": "2025-04-30",
+     "thumbs": 2,
+     "text": "facile a manipuler malheureusement j'ai changé de téléphone j'ai oublié le mot de passe on fait comment pour restorer"
+    }
+   ]
+  },
+  "BIA Niger Mobile": {
+   "neg": [
+    {
+     "app": "BIA Niger Mobile",
+     "score": 1,
+     "date": "2024-10-06",
+     "thumbs": 3,
+     "text": "Je rencontre des difficultés à configurer mon compte, car je reçois systématiquement le message suivant : \"ERREUR! Un problème est survenu\". Malgré une visite dans l'une de vos agences, le problème persiste toujours. Je vous remercie de bien vouloir m'assister dans la configuration de mon compte, qui a été créé je…"
+    },
+    {
+     "app": "BIA Niger Mobile",
+     "score": 1,
+     "date": "2026-04-03",
+     "thumbs": 0,
+     "text": "ça fait déjà deux mois,d'ouvertures de mon compte à nos jours, mai l'application et vraiment nul voir très nul même parce que je n'arrive pas à ouvrir mon compte pour l'application mobile, toujours ça montre un problème et survenu ressayer ressayer donc donc l'application là et obsolète"
+    },
+    {
+     "app": "BIA Niger Mobile",
+     "score": 1,
+     "date": "2026-01-02",
+     "thumbs": 0,
+     "text": "depuis deux ou trois jours, l'application ne fonctionne pas avec comme affichage (serveur momentanément indisponible)"
+    }
+   ],
+   "pos": [
+    {
+     "app": "BIA Niger Mobile",
+     "score": 5,
+     "date": "2025-11-24",
+     "thumbs": 5,
+     "text": "La meilleure cette application ça facilite la vie, je vous la conseille, la banque BIA est la meilleure des banques en Afrique de l'ouest."
+    },
+    {
+     "app": "BIA Niger Mobile",
+     "score": 5,
+     "date": "2026-02-20",
+     "thumbs": 3,
+     "text": "c'est pratique comme application et permet de s'informer à n'importe quel moment des mouvements sur votre compte"
+    }
+   ]
+  },
+  "BIN MOBILE": {
+   "neg": [
+    {
+     "app": "BIN MOBILE",
+     "score": 1,
+     "date": "2025-05-05",
+     "thumbs": 9,
+     "text": "ne fonctionne pas pour le moment. est ce que c'est un soucis technique ou l'application est en maintenance ?"
+    },
+    {
+     "app": "BIN MOBILE",
+     "score": 1,
+     "date": "2025-03-31",
+     "thumbs": 2,
+     "text": "je n'arrive pas à accéder à mon compte et puis si j'essaie de m'inscrire ils disent région invalide."
+    }
+   ],
+   "pos": [
+    {
+     "app": "BIN MOBILE",
+     "score": 5,
+     "date": "2025-07-31",
+     "thumbs": 7,
+     "text": "Bonjour, bravo pour cette belle initiative. vivement le fonctionnement de cette application. merci"
+    }
+   ]
+  },
+  "BSIC NET": {
+   "neg": [
+    {
+     "app": "BSIC NET",
+     "score": 1,
+     "date": "2025-02-26",
+     "thumbs": 58,
+     "text": "Bonjour BSIC, je n'arrive pas à m'inscrire sur l'application. Je ne sais pas quoi mettre au niveau d'identifiant. Et de quel mot de passe s'agit il ? Je mets en attendant une étoile."
+    },
+    {
+     "app": "BSIC NET",
+     "score": 1,
+     "date": "2025-01-16",
+     "thumbs": 31,
+     "text": "Inutile très inutile, je ne fais que désinstaller et réinstaller croyant que c'était seulement à mon niveau mais vu l'intervention des uns et des autres, ça prouve à suffisance qu'elle est à revoir, sinon je vais sauf que fermer mon compte et ouvrir dans une autre banque, parce que là je suis en brousse et c'est…"
+    },
+    {
+     "app": "BSIC NET",
+     "score": 1,
+     "date": "2024-08-22",
+     "thumbs": 24,
+     "text": "Quel est l'identifiant et le mote de pass, pour accéder à l'application?"
+    }
+   ],
+   "pos": [
+    {
+     "app": "BSIC NET",
+     "score": 5,
+     "date": "2024-10-07",
+     "thumbs": 41,
+     "text": "Problème résolu avec cette nouvelle version, toutes les différentes options fonctionnent maintenant. Mais je tiens à noter que les codes de confirmation envoyé par mail ne viennent pas à temps, parfois même après des heures"
+    },
+    {
+     "app": "BSIC NET",
+     "score": 5,
+     "date": "2025-09-28",
+     "thumbs": 14,
+     "text": "Très bonne application, simple à utiliser et rapide pour mes opérations bancaires. L’interface est claire, sécurisée et pratique. Je peux facilement consulter mon solde, faire des virements et suivre mes transactions sans stress. Franchement, une belle avancée digitale de la BSIC ! 👏"
+    }
+   ]
+  },
+  "CCP Mobile": {
+   "neg": [
+    {
+     "app": "CCP Mobile",
+     "score": 1,
+     "date": "2025-10-07",
+     "thumbs": 117,
+     "text": "Niger Poste souvent ne permet pas de répondre aux attentes. Ce que l'on constate après le virement, elle coupe la connexion, ce qui rend impossible l'envoi de fonds vers Airtel, Moov ou certains services de votre choix.Elle nous laisse partiellement avec l'unique service possible de transfert de fonds vers NITA(un…"
+    },
+    {
+     "app": "CCP Mobile",
+     "score": 1,
+     "date": "2025-07-24",
+     "thumbs": 60,
+     "text": "vraiment votre application me fatigue pour avoir le code de confirmation plus de 7 mn..ces derniers temps ça ne fonctionne même pas."
+    },
+    {
+     "app": "CCP Mobile",
+     "score": 1,
+     "date": "2025-09-22",
+     "thumbs": 46,
+     "text": "c'est pas la peine vraiment, on parle d'évolution, mais,vous,vous avez fait des applications qui nous complique la vie au lieu de nous soulager. c'est honteux. on ne peut l'utiliser qu'à la fin du mois et même à la fin du mois ça ne fonctionne pas maintenant. je suis vraiment désolé. si vous avez failli, ramener…"
+    }
+   ],
+   "pos": [
+    {
+     "app": "CCP Mobile",
+     "score": 5,
+     "date": "2025-08-11",
+     "thumbs": 198,
+     "text": "Je ne sais pas si vous le faîtes volontairement ou pas, mais vous nous faites souffrire s'agissant des transactions. C'est-à-dire qu'après le peu de temps(un ou deux jours de transaction pendant le virement pour le contractuels) de transaction que vous nous donnez, quand la personne laisse une part de sa somme dans…"
+    },
+    {
+     "app": "CCP Mobile",
+     "score": 5,
+     "date": "2025-08-14",
+     "thumbs": 105,
+     "text": "C'est une application que j'apprécie beaucoup mais : 1. masquer le numéro de compte 2. permettre la transaction directement vers mynita ou amanaTa pour ceux qui le désirent 3. sécuriser davantage l'application 4. introduire une option de verrouillage de l'application 5. éviter de retirer le restant d'argent dans le…"
+    }
+   ]
+  },
+  "Coris Money V2": {
+   "neg": [
+    {
+     "app": "Coris Money V2",
+     "score": 1,
+     "date": "2025-04-19",
+     "thumbs": 47,
+     "text": "l'application n'est pas simple et cool comme vous l'avez mentionné. Un code de validation qui n'arrive jamais. Tu patiente et refait mais pareil. Revoyez ça s'il vous plaît."
+    },
+    {
+     "app": "Coris Money V2",
+     "score": 1,
+     "date": "2024-10-20",
+     "thumbs": 45,
+     "text": "Cette application n'est pas crédible : j'ai acheté le crédit téléphonique 3 fois avec (l'application coris money), j'ai reçu la confirmation de l'effectivité de l'achat, mais je n'ai rien vu dans mon compte. Il nous faut une nouvelle version plus fiable et simple si possible une synchronisation avec Orange money et…"
+    },
+    {
+     "app": "Coris Money V2",
+     "score": 1,
+     "date": "2025-07-08",
+     "thumbs": 18,
+     "text": "Moi par contre j'ai réussi à installer l'appli mais après avoir enregistré mes données je me rends compte avec stupéfaction que j'ai un nouveau compte avec 0f qui n'a rien à voir avec mon réel compte. je suis perdue."
+    }
+   ],
+   "pos": [
+    {
+     "app": "Coris Money V2",
+     "score": 5,
+     "date": "2024-10-05",
+     "thumbs": 64,
+     "text": "L'application est très cool. Paiement des différentes factures sans frais. Je l'apprécie encore plus pour le Service Bank to Wallet. Plus besoin d'aller en banque pour avoir accès à mes ressources."
+    },
+    {
+     "app": "Coris Money V2",
+     "score": 4,
+     "date": "2025-06-03",
+     "thumbs": 36,
+     "text": "oui l'application fonctionne très bien mais le service traiteur des virements n'est pas efficace et l'argent vient quelques semaines après. à part cela ça va"
+    }
+   ]
+  },
+  "Ecobank Mobile": {
+   "neg": [
+    {
+     "app": "Ecobank Mobile",
+     "score": 1,
+     "date": "2025-09-05",
+     "thumbs": 151,
+     "text": "franchement vous nous fatigue. vous proposer le service de carte virtuelle. on achète puis le montant est débité. la carte n'est pas disponible, elle n'est même pas visible. Le pire on se rend en agence. puis sans solution. aucun retour. vraiment nage et décevant. si vous savez que le service n'est pas disponible…"
+    },
+    {
+     "app": "Ecobank Mobile",
+     "score": 1,
+     "date": "2024-10-26",
+     "thumbs": 110,
+     "text": "Aucune solution n'a été déployée depuis que j'ai installé l'application en deux ans. En deux ans la suppression des cartes virtuelles ne marche toujours pas, j'ai une carte virtuelle expirée que je ne peux pas supprimer. Lorsqu'on se fait débiter son compte Xpress et qu'une erreur survient durant l'opération, aucun…"
+    },
+    {
+     "app": "Ecobank Mobile",
+     "score": 1,
+     "date": "2026-01-07",
+     "thumbs": 101,
+     "text": "Nous rencontrons des difficultés pour nous connecter à nos comptes via l’apps Ecobank. Veuillez revoir vos méthodes de vérification. Nous voulons la mise en place de codes de confirmation (OTP), comme le font de nombreuses applications. Sinon, l’application est parfaite. Merci d'avance pour le changement"
+    }
+   ],
+   "pos": [
+    {
+     "app": "Ecobank Mobile",
+     "score": 5,
+     "date": "2025-10-23",
+     "thumbs": 149,
+     "text": "Entre temps la mise à jour de l'application à fait que ça a cessé de fonctionner dans mon portable de marque Huawei, j'ai désinstaller et réinstaller . Présentement l'application fonctionne correctement et je veux me reconnecter ,mais ça me demande de répondre aux questions de sécurité que moi j'ai oublié . Comment…"
+    },
+    {
+     "app": "Ecobank Mobile",
+     "score": 4,
+     "date": "2024-07-13",
+     "thumbs": 85,
+     "text": "Application de transfert d'argent exceptionnelle ! Interface intuitive, transfert sécurisé. Les frais sont transparents et compétitifs. Mais le service client est difficile joindre et les questions de sécurité sont vrmt nulle à cause d'eux je suis obligé d'aller à l'agence pour débloquer mon compte à chaque fois…"
+    }
+   ]
+  },
+  "My Airtel": {
+   "neg": [
+    {
+     "app": "My Airtel",
+     "score": 2,
+     "date": "2026-01-29",
+     "thumbs": 1262,
+     "text": "L’application Airtel Money est très belle et facile à utiliser 👍. Cependant, je suggère de retirer ou améliorer la fonction « réessayer encore », car lorsqu’on paie le Mega, on ne bénéficie plus du bonus comme avant. À part cela, l’application reste très pratique et efficace. Merci de prendre en compte cette…"
+    },
+    {
+     "app": "My Airtel",
+     "score": 1,
+     "date": "2025-10-15",
+     "thumbs": 400,
+     "text": "l'application est bien, très pratique mais il y a deux problèmes majeurs le premier c'est qu'il y a certains forfaits qui apparaissent quand on utilise les codes mais ne sont pas dans l'appli le second, cette appli risque de me rendre aveugle quand je l'utilise la nuit donc essayer de mettre un mode sombre dans la…"
+    },
+    {
+     "app": "My Airtel",
+     "score": 1,
+     "date": "2025-10-18",
+     "thumbs": 186,
+     "text": "bonjour je n'arrive plus à me connecter à l'application, impossible de recevoir un SMS. j'ai écrit à Airtel sur Messenger, ils m'ont dit de redémarrer mon téléphone et réinstaller l'application, j'ai fait et ça ne marche toujours pas. Merci de votre aide, je suis dans l'urgence."
+    }
+   ],
+   "pos": [
+    {
+     "app": "My Airtel",
+     "score": 4,
+     "date": "2025-09-24",
+     "thumbs": 2138,
+     "text": "assez bonne, mais beaucoup de numéro ne passent pas sur l'application , et pourtant ces mêmes numéro passent avec la méthode classique pour l'envoie d'argent. c'est gênant lorsque nous sommes habitués à la facilité d'emploi de l'application."
+    },
+    {
+     "app": "My Airtel",
+     "score": 5,
+     "date": "2025-10-12",
+     "thumbs": 1875,
+     "text": "cette application mes permet de faire mes transactions très simplement, elle mes permet de tout faire en un clin d'œil, aucun problème de fonctionnement, c'est une application très au complet comme une robe blanche sans tache. je donne 5 étoiles parce qu'il n'y a pas moyen de donner plus."
+    }
+   ]
+  },
+  "My KEAZ (Orabank)": {
+   "neg": [
+    {
+     "app": "My KEAZ (Orabank)",
+     "score": 1,
+     "date": "2026-03-28",
+     "thumbs": 9,
+     "text": "C'est pitoyable cette application au TOGO avec des techniciens incapable, l'accueil à l'agence aussi est irrespectueux vis à vis des clients, avec mon compte épargne je n'arrive pas à associer la carte prépayée,je vais à l'agence rien il n'arrive pas et me laisse la charge, déplacer des techniciens de l'extérieur…"
+    },
+    {
+     "app": "My KEAZ (Orabank)",
+     "score": 1,
+     "date": "2024-08-02",
+     "thumbs": 4,
+     "text": "Suis dans la famille Orabank, j'aime bien Orabank,je ne Suis pas fière de l'application,on arrive même pas à s'inscrire, hier j'étais en banque et on m'a dit que l'application est utilisable, aujourd'hui j'ai essayé et ressayé encore, jusqu'à la c'est impossible,si le système était bon on allait vraiment être très…"
+    },
+    {
+     "app": "My KEAZ (Orabank)",
+     "score": 1,
+     "date": "2025-02-14",
+     "thumbs": 3,
+     "text": "La maintenance et le suivi des clients n'est pas du tout bonne. Je ne peux faire aucune transaction avec l'application malgré mes démarches multiples. Le suivi est NUL"
+    }
+   ],
+   "pos": [
+    {
+     "app": "My KEAZ (Orabank)",
+     "score": 4,
+     "date": "2026-03-27",
+     "thumbs": 7,
+     "text": "Je suis désolé de constater que l'utilisation de keaz est devenue un parcours de combatants."
+    },
+    {
+     "app": "My KEAZ (Orabank)",
+     "score": 4,
+     "date": "2025-12-29",
+     "thumbs": 2,
+     "text": "Une bonne application. je l'utilise au quotidien. Mais depuis sa récente mise à jour, l'interface n'est plus comme avant. Revoyez. Merci"
+    }
+   ]
+  },
+  "My Nita": {
+   "neg": [
+    {
+     "app": "My Nita",
+     "score": 1,
+     "date": "2025-07-04",
+     "thumbs": 190,
+     "text": "Je me 1 🌟 parce que votre opérateur est quasi nul on veux faire des transactions mais l'application notifie qu'on est hors ligne alors qu'on est connecté, et s'ouvre pas dans la plupart des cas. Optimisez la performance de votre application comment une connexion Internet peut avoir accès à la technologie…"
+    },
+    {
+     "app": "My Nita",
+     "score": 2,
+     "date": "2026-03-06",
+     "thumbs": 37,
+     "text": "l'application est très superbe et très pratique, mais il y'a un problème qui vient d'être né, l'arrêt brusque de la fonctionnalité coffre fort, alors que les gens ont commencé à stocker leur argent dedans. s'il y'a un problème relatif à cette fonctionnalité, il faut d'abord tenir les clients au courant avant de…"
+    },
+    {
+     "app": "My Nita",
+     "score": 1,
+     "date": "2025-06-08",
+     "thumbs": 15,
+     "text": "je vais modifier mon avis si vous rétablissez toute les fonctionnalités d'avant y'en a mar d'attendre une mis à jour ne doit pas être moins fonctionnelle que la version ancienne pendant plusieurs semaines !"
+    }
+   ],
+   "pos": [
+    {
+     "app": "My Nita",
+     "score": 5,
+     "date": "2025-08-06",
+     "thumbs": 539,
+     "text": "L'application est impeccable. Mon argent je l'envoie, je l'encaisse, je le dépose et je paie des services à partir de mon téléphone. Je suggère que l'accès à l'application par la connexion internet haut débit soit revu. Au Niger nous avons un sérieux problème de connexion et pour ça l'application doit être légère."
+    },
+    {
+     "app": "My Nita",
+     "score": 5,
+     "date": "2025-12-12",
+     "thumbs": 436,
+     "text": "De façon générale, l'application est cool avec les nouvelles mise à jour très intéressante, surtout la possibilité de se connecter avec les données biometrics. Mais pour ma part, je trouve que c'est pas très cool pour des raisons de sécurité. En effet, quelqu'un qui connaît le mot de passe de déverrouillage de…"
+    }
+   ]
+  },
+  "MyBOA": {
+   "neg": [
+    {
+     "app": "MyBOA",
+     "score": 2,
+     "date": "2026-01-01",
+     "thumbs": 27,
+     "text": "Bonsoir, pourquoi l'application n'est pas fonctionnelle durant les jours fériés ? Aujourd'hui j'ai galéré à faire des transferts sans succès.L'appli affichait un message d'erreur à chaque fois. Serait-il possible d'améliorer ?"
+    },
+    {
+     "app": "MyBOA",
+     "score": 1,
+     "date": "2024-12-19",
+     "thumbs": 8,
+     "text": "Application peu pratique. La fonctionnalité boa express ne fonctionne jamais. Il est impossible de réaliser des opérations de virements. Le système de réclamation ne prend en compte aucune réclamation. À part pour visualiser le solde elle ne Sert pas vraiment à grand chose. L'initiative est salutaire mais le…"
+    },
+    {
+     "app": "MyBOA",
+     "score": 1,
+     "date": "2024-12-13",
+     "thumbs": 6,
+     "text": "Nul nul et nul.. Je parle ici de la banque en général. Service client nul. Depuis que j'ai ouvert mon compte chez eux Je n'ai JAMAIS reçu de mail ni de SMS de notification concernant une éventuelle transaction sur mon compte. Donc mon compte pourrait être vidé par un voleur, je ne serais jamais informé si je…"
+    }
+   ],
+   "pos": [
+    {
+     "app": "MyBOA",
+     "score": 4,
+     "date": "2025-05-31",
+     "thumbs": 45,
+     "text": "J'aime la fluidité des Informations véhiculées. Cette application simplifie la vie bancaire. plus besoin de se déplacer pour opérations simples comme : - des informations sur les mouvements sur le compte, même sur les cartes bancaires (plafonds périodiques) - les virements peu importe le type, - le détails des…"
+    },
+    {
+     "app": "MyBOA",
+     "score": 4,
+     "date": "2025-08-04",
+     "thumbs": 32,
+     "text": "Bonjour, J'ai deux comptes BOA, un d'épargne, et un autre courant de chèque. À partir de mon téléphone je suis le compte d'épargne. Mais je n'arrive pas à réinstaller l'application myBoa pour le compte courant de chèque, or avant s'était possible d'installer et d'avoir l'application autant de fois pour ces genres…"
+    }
+   ]
+  },
+  "MyMoovNiger": {
+   "neg": [
+    {
+     "app": "MyMoovNiger",
+     "score": 2,
+     "date": "2025-05-01",
+     "thumbs": 0,
+     "text": "l'application es nulle les mots de passe qui contient 5 chiffre ne sont autorisés et on peut par effectuer effectuer des transactions a l'international faut revoir"
+    },
+    {
+     "app": "MyMoovNiger",
+     "score": 1,
+     "date": "2023-07-04",
+     "thumbs": 50,
+     "text": "L'application est tout simplement médiocre. Pour mon compte flooz, j'ai un mot de passe à 5 caractères mais l'application ne supporte pas cela. Aussi elle est connectée à la sim au lieu du serveur.👎👎👎"
+    },
+    {
+     "app": "MyMoovNiger",
+     "score": 2,
+     "date": "2021-07-09",
+     "thumbs": 50,
+     "text": "Le paiement de facture (prépaiement) doit être compatible avec la connexion et non via la carte sim , nous voulions accèder (avec l'application sur nos smartphones comme WhatsApp), avec la confirmation de notre numéro Flooz et un code de confirmation"
+    }
+   ],
+   "pos": [
+    {
+     "app": "MyMoovNiger",
+     "score": 4,
+     "date": "2026-04-08",
+     "thumbs": 0,
+     "text": "quand j'essaie de m'enregistrer ça me donne me nom de quelqu'un et même quand je met ma carte d'identité sa refuse de s'enregistrer il faut revoir ça sinon c'est vraiment cool"
+    },
+    {
+     "app": "MyMoovNiger",
+     "score": 5,
+     "date": "2021-06-07",
+     "thumbs": 29,
+     "text": "Trop cool plus détail que l'app d'Airtel Niger et plus facile a utilisé... Mais mes 100Mo je les ai pas reçu Moov Africa"
+    }
+   ]
+  },
+  "Wave": {
+   "neg": [
+    {
+     "app": "Wave",
+     "score": 1,
+     "date": "2026-03-11",
+     "thumbs": 23,
+     "text": "le service n'est pas totalement sécurisé. des individus ont effectivement accès aux comptes ( coffre fort, carte bancaire et compte Wave) malgré toutes les précautions prises."
+    },
+    {
+     "app": "Wave",
+     "score": 2,
+     "date": "2026-03-14",
+     "thumbs": 17,
+     "text": "Depuis la mise à jour du 9 mars, l'application ne fonctionne plus sur mon téléphone et refuse de s'ouvrir.."
+    },
+    {
+     "app": "Wave",
+     "score": 1,
+     "date": "2026-05-13",
+     "thumbs": 13,
+     "text": "ne mettez jamais une somme dépassant 5000 ou 10000FCFA, sinon le jour où votre compte est bloqué ou que le téléphone soit perdu vous n'avez pas assez de chance de pouvoir récupérer votre argent, à depuis le 10 mai wave à bloqué mon compte et quand je rentre dans l'application ils me demandent de composer un numéro…"
+    }
+   ],
+   "pos": [
+    {
+     "app": "Wave",
+     "score": 5,
+     "date": "2026-03-19",
+     "thumbs": 736,
+     "text": "très bonne application, mais je suggère qu'il y aie une possibilité de désactiver ou d'activer l'affichage du solde au lancement de l'application. je suis satisfait à 99%. mais ce serait encore plus intéressant si on pouvait sécuriser nos coffres forts et nos carte visa avec un code d'au moins 5 chiffres qui peut…"
+    },
+    {
+     "app": "Wave",
+     "score": 5,
+     "date": "2026-03-11",
+     "thumbs": 634,
+     "text": "Franchement l'annulation de transfert doit nécessiter l'intervention du service client. c'est tellement dangereux pour des personnes mal intentionnées 😒 Revoyez ce côté là svp."
+    }
+   ]
+  },
+  "ZeynaCash": {
+   "neg": [
+    {
+     "app": "ZeynaCash",
+     "score": 1,
+     "date": "2024-08-06",
+     "thumbs": 2,
+     "text": "Depuis que j'ai installé l'application ça refuse de fonctionner Ça écrit compte n'est pas activé et comment utiliser une application nulle comme ça"
+    },
+    {
+     "app": "ZeynaCash",
+     "score": 2,
+     "date": "2025-05-30",
+     "thumbs": 0,
+     "text": "bonjour zeyna j'aime votre service mais mon problème ce l'achat crédit qui lent!"
+    },
+    {
+     "app": "ZeynaCash",
+     "score": 1,
+     "date": "2023-05-13",
+     "thumbs": 14,
+     "text": "J'ai téléchargé l'application mais malheureusement si je veux m'inscrire one dit \" authentification échouée \""
+    }
+   ],
+   "pos": [
+    {
+     "app": "ZeynaCash",
+     "score": 5,
+     "date": "2024-10-15",
+     "thumbs": 41,
+     "text": "Deux factures que j'ai payer déjà avec l'appli. Facile à utiliser, j'espère ne pas avoir des problèmes. Mes encouragements aux développeurs, je trouve l'interface très cool, mais pour le bouton s'inscrire veuillez corriger de sorte que dès que la personne accède à l'application il peut cliquer la dessus et non pas…"
+    },
+    {
+     "app": "ZeynaCash",
+     "score": 5,
+     "date": "2025-03-02",
+     "thumbs": 1,
+     "text": "bonjour j arriv pas a utilisé l application c'est installé mai je fini de inscrire je reçois code de validation mai l'application quitte sur l écran"
+    }
+   ]
+  },
+  "iMoney Finance": {
+   "neg": [],
+   "pos": [
+    {
+     "app": "iMoney Finance",
+     "score": 5,
+     "date": "2026-05-30",
+     "thumbs": 1,
+     "text": "C'est vraiment top. je vous exhorte à utiliser la carte. sécurité garantie"
+    }
+   ]
+  }
+ },
+ "facts": {
+  "most_complained_app": "Ecobank Mobile",
+  "most_complained_share": 47.9,
+  "banks_without_top_avg": 4.05,
+  "banks_without_top_window_avg": 4.31,
+  "entry_share_bk": 54.1,
+  "no_theme_bk": 23.9,
+  "no_theme_mm": 43.1
  }
 }

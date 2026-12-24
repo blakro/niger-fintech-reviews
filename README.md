@@ -15,6 +15,7 @@ Ce projet lit **32 586 avis** laissés sur Google Play pour **20 applications** 
 - **Les mieux notées** : My Nita (4,7) et Wave (4,6). **Les moins bien notées** : My KEAZ d'Orabank (2,4, sur seulement 222 avis) et Ecobank Mobile (2,8).
 - **Ecobank Mobile reçoit à elle seule près de la moitié (48 %) de toutes les plaintes.**
 - **Plainte n° 1 : « je n'arrive pas à entrer dans mon compte »** (code qui n'arrive pas, compte bloqué, nouveau téléphone). Elle revient dans près d'1 avis négatif sur 3 (31 %).
+- **My Airtel fait exception** : ses utilisateurs se plaignent d'abord des forfaits et des bonus (« roue de la chance ») : 35 % de ses avis négatifs.
 - **Répondre ne suffit pas** : les entreprises répondent à 64 % des avis négatifs, mais 96 % de leurs réponses sont des messages copiés-collés, et l'appli la mieux notée ne répond jamais.
 
 ---
@@ -61,13 +62,14 @@ C'est le cœur de l'analyse. Pour chaque sujet, on a établi une **liste de mots
 
 | Sujet | Exemples de mots-clés |
 |---|---|
-| Connexion / Accès | connexion, code, OTP (code reçu par SMS), mot de passe, compte bloqué, changer de téléphone |
+| Connexion / Accès | connexion, code, OTP (code reçu par SMS), mot de passe, compte bloqué, profil verrouillé, changer de téléphone |
 | Inscription / Activation | inscription, créer un compte, enrôlement, activer, pièce d'identité |
 | Mise à jour / Installation | mise à jour, nouvelle version, installer, télécharger |
 | Bugs / Plantages | bug, plante, erreur, ne marche pas, ne s'ouvre pas |
 | Transactions / Argent | transfert, retrait, dépôt, paiement, solde, argent |
+| Forfaits / Bonus | forfait, méga, bonus, roue (de la chance), cadeau |
 | Carte bancaire | carte virtuelle, carte Visa |
-| Frais / Tarifs | frais, tarif, commission, cher |
+| Frais / Tarifs | frais, tarif, commission, trop cher |
 | Service client | service client, injoignable, réclamation, aucune réponse |
 | Lenteur / Réseau | lent, lenteur, réseau, internet, chargement |
 | Sécurité / Fraude | sécurité, arnaque, fraude, vol, piratage |
@@ -84,7 +86,7 @@ C'est le cœur de l'analyse. Pour chaque sujet, on a établi une **liste de mots
 | **Note ajustée** | Une note qui se méfie des applis qui ont peu d'avis. Un restaurant avec 2 avis à 5/5 n'est pas forcément meilleur qu'un restaurant avec 2 000 avis à 4,7/5. On fait donc « démarrer » chaque appli comme si elle avait déjà 50 avis moyens. Plus l'appli a d'avis, moins ce coup de pouce compte. |
 | **Fourchette** | La marge d'erreur d'un pourcentage. « 15 % d'avis négatifs (9 à 22 %) » veut dire : avec si peu d'avis, la vraie valeur est probablement entre 9 et 22 %. Plus l'appli a d'avis, plus la fourchette est étroite. |
 | **Période commune** | Une comparaison sur les **mêmes mois** pour tout le monde. Comme on ne garde que les 5 000 derniers avis, ceux de Wave ne couvrent que 4 mois alors que ceux d'une banque peuvent remonter à 2019. C'est comme comparer deux équipes de foot : il faut regarder la même saison. |
-| **Tendance** | La note des 6 derniers mois comparée aux 6 mois précédents. ▲ = ça monte, ▼ = ça baisse. « Pas assez de recul » = la période précédente est incomplète ou compte trop peu d'avis. |
+| **Tendance** | La note des 6 derniers mois comparée aux 6 mois précédents. ▲ = ça monte, ▼ = ça baisse. « Pas de changement net » = l'écart est trop petit, ou les avis trop peu nombreux, pour exclure le hasard (comme 6 « pile » sur 10 lancers ne prouvent pas que la pièce est truquée). « Pas assez de recul » = la période précédente est incomplète ou compte trop peu d'avis. |
 | **Principal motif de plainte** | Le sujet le plus cité dans les avis négatifs d'une appli. |
 | **Note par version** | La satisfaction pour chaque version de l'appli, pour voir si une mise à jour a amélioré ou abîmé l'expérience. |
 | **Messages types** | Les réponses de l'entreprise qui commencent par exactement la même phrase que d'autres réponses (copier-coller). |
@@ -103,15 +105,16 @@ Le tableau de bord est mis à jour **automatiquement** dès qu'on relance l'anal
 
 Tout en haut, **« À retenir »** donne les 4 messages clés : commencez par là. Juste en dessous, **« Les mots utilisés sur cette page »** explique le vocabulaire (note ajustée, fourchette, période commune…).
 
-Viennent ensuite 7 parties, numérotées comme sur la page :
+Viennent ensuite 8 parties, numérotées comme sur la page :
 
 1. **Classement des applications** : choisissez une catégorie (banque ou mobile money) et un nombre minimum d'avis. Cliquez sur les titres du tableau pour le trier.
-2. **Banques ou mobile money** : pourquoi l'écart est plus petit qu'il n'y paraît.
-3. **Pourquoi les utilisateurs se plaignent** : les sujets de plainte, puis un tableau « application × sujet ». Plus la case est foncée, plus le sujet pèse.
-4. **Évolution des principales applications** : la note mois par mois des 6 applis qui ont le plus d'avis.
-5. **L'effet des mises à jour** : choisissez une appli pour voir sa note version par version.
-6. **Les entreprises répondent-elles aux avis ?** : qui répond, et avec quels messages.
-7. **Ce que disent les utilisateurs** : les avis les plus approuvés par les autres utilisateurs, sujet par sujet. Les noms des auteurs ne sont jamais affichés.
+2. **Fiche d'une application** : tout sur une seule appli (place, motifs de plainte comparés aux autres, avis marquants). L'adresse de la page change avec votre choix : copiez-la pour partager la fiche, par exemple [celle de My Airtel](https://blakro.github.io/niger-fintech-reviews/#appli=my-airtel).
+3. **Banques ou mobile money** : pourquoi l'écart est plus petit qu'il n'y paraît.
+4. **Pourquoi les utilisateurs se plaignent** : les sujets de plainte, puis un tableau « application × sujet ». Plus la case est foncée, plus le sujet pèse.
+5. **Évolution des principales applications** : la note mois par mois des 6 applis qui ont le plus d'avis.
+6. **L'effet des mises à jour** : choisissez une appli pour voir sa note version par version.
+7. **Les entreprises répondent-elles aux avis ?** : qui répond, et avec quels messages.
+8. **Ce que disent les utilisateurs** : les avis les plus approuvés par les autres utilisateurs, sujet par sujet. Les noms des auteurs ne sont jamais affichés.
 
 Sous la plupart des graphiques, **« Voir les données »** affiche les chiffres exacts sous forme de tableau.
 
@@ -139,6 +142,7 @@ Sous la plupart des graphiques, **« Voir les données »** affiche les chiffres
 | `analysis/aggregates.json` | Tous les chiffres calculés |
 | `docs/index.html` + `docs/data.js` | **Étape 5** : le tableau de bord (`docs/chart.umd.min.js` est l'outil qui dessine les graphiques) |
 | `report/rapport_business.md` | **Étape 5** : le rapport écrit |
+| `tests/` | Les vérifications automatiques : calculs, classement par sujet, chiffres cités dans les textes |
 
 ---
 
@@ -147,10 +151,10 @@ Sous la plupart des graphiques, **« Voir les données »** affiche les chiffres
 Prérequis : Python 3.10 ou plus récent.
 
 ```bash
-pip install pandas google-play-scraper
+pip install -r requirements.txt
 ```
 
-**1. Collecter** : exécuter `notebooks/scrape_playstore_reviews.ipynb` (Colab ou Jupyter). Le dossier `checkpoints/` permet de reprendre après une coupure. Placer le fichier produit, `all_playstore_reviews.csv`, dans `data/`.
+**1. Collecter** : exécuter `notebooks/scrape_playstore_reviews.ipynb` (Colab ou Jupyter). Le dossier `checkpoints/` permet de reprendre après une coupure ; au bout de 2 jours, son contenu est ignoré et tout est collecté à nouveau. Placer le fichier produit, `all_playstore_reviews.csv`, dans `data/`.
 
 **2. Analyser** : cette commande régénère `data/reviews_clean.csv`, `analysis/aggregates.json` et `docs/data.js`.
 
@@ -158,7 +162,15 @@ pip install pandas google-play-scraper
 python analysis/analyze_reviews.py
 ```
 
-**3. Voir le résultat** : ouvrir `docs/index.html` dans un navigateur. Aucune connexion internet n'est nécessaire : la bibliothèque de graphiques (Chart.js 4.5.1, licence MIT) est incluse dans `docs/`.
+**3. Vérifier** : les tests contrôlent les calculs, mais aussi que **les chiffres écrits à la main** dans ce README, dans le rapport et dans la note « Trois exemples à retenir » du tableau de bord correspondent toujours aux données. Après une nouvelle collecte, ils indiquent donc quelles phrases mettre à jour.
+
+```bash
+python -m pytest
+```
+
+Ces mêmes vérifications tournent sur GitHub à chaque envoi (`.github/workflows/verifications.yml`).
+
+**4. Voir le résultat** : ouvrir `docs/index.html` dans un navigateur. Aucune connexion internet n'est nécessaire : la bibliothèque de graphiques (Chart.js 4.5.1, licence MIT) est incluse dans `docs/`.
 
 **Modifier un réglage** : tous les paramètres (plafond, seuils, poids de la note ajustée, fenêtre de tendance) sont regroupés en haut de `analysis/analyze_reviews.py`, section « 1. PARAMÈTRES ». Pour corriger un classement par sujet, modifier le dictionnaire `THEMES` et ajouter une phrase témoin dans `LEXICON_TESTS`.
 

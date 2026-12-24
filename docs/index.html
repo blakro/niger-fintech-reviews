@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Avis Fintech Niger</title>
 <meta name="description" content="Ce que disent les avis Google Play sur les applications de mobile money et de banque au Niger : classement, motifs de plainte, effet des mises à jour, réponses des entreprises.">
+<meta property="og:title" content="Mobile money et banques au Niger : ce que disent les avis Google Play">
+<meta property="og:description" content="Classement de 20 applications, motifs de plainte, effet des mises à jour et réponses des entreprises.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://blakro.github.io/niger-fintech-reviews/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230f2a43'/><text x='50' y='72' font-size='62' text-anchor='middle' fill='%23eda100'>★</text></svg>">
 <!-- Chart.js 4.5.1 (licence MIT) est copié dans ce dossier : le tableau de bord fonctionne aussi sans connexion internet -->
 <script src="chart.umd.min.js"></script>
 <!-- data.js est généré par analysis/analyze_reviews.py : il contient tous les chiffres affichés ici -->
@@ -74,7 +79,10 @@ td.num,th.num{text-align:right}
 .up{color:var(--good-text);font-weight:600}.down{color:var(--bad-text);font-weight:600}
 .badge{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11.5px;border:1px solid var(--border);white-space:nowrap}
 .dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:baseline}
-.heat td.cell{text-align:center;min-width:64px}
+.heat td.cell{text-align:center;min-width:64px;vertical-align:middle}
+h2{scroll-margin-top:12px}
+.quotes-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:var(--gap)}
+.quotes-2 .q+.q{border-top:1px solid var(--grid);margin-top:14px;padding-top:14px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:var(--gap)}
 .tile .v{font-size:30px;font-weight:700}
 .tile .l{font-size:13px;color:var(--ink2)}
@@ -121,7 +129,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
     <div><dt>Note ajustée</dt><dd>La note moyenne, corrigée pour ne pas surclasser une appli qui n'a que quelques avis.</dd></div>
     <div><dt>Fourchette</dt><dd>La marge d'erreur d'un pourcentage. Peu d'avis = fourchette large = résultat fragile.</dd></div>
     <div><dt>Période commune</dt><dd>Les mêmes mois pour toutes les applis (<span id="glossWin"></span>), pour comparer ce qui est comparable.</dd></div>
-    <div><dt>Tendance</dt><dd>La note des <span id="glossTrend"></span> derniers mois comparée aux <span id="glossTrend2"></span> mois d'avant. ▲ ça monte, ▼ ça baisse.</dd></div>
+    <div><dt>Tendance</dt><dd>La note des <span id="glossTrend"></span> derniers mois comparée aux <span id="glossTrend2"></span> mois d'avant. ▲ ça monte, ▼ ça baisse. « Pas de changement net » : l'écart est trop petit, ou les avis trop peu nombreux, pour exclure le hasard.</dd></div>
     <div><dt>Sujet</dt><dd>Ce dont parle un avis (connexion, frais, bugs…), repéré grâce à une liste de mots-clés.</dd></div>
     <div><dt>Message type</dt><dd>Une réponse d'entreprise copiée-collée : son début est identique à celui d'autres réponses.</dd></div>
   </dl>
@@ -146,13 +154,30 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
 </section>
 <section class="card">
   <h3>Détail par application</h3>
-  <p class="how">Cliquez sur un titre de colonne pour trier. La « fourchette » est la marge d'erreur du pourcentage d'avis négatifs : plus l'appli a d'avis, plus elle est étroite. « Pas assez de recul » : la période précédente n'est pas complète, ou compte trop peu d'avis, pour calculer une tendance.</p>
+  <p class="how">Cliquez sur un titre de colonne pour trier, sur le nom d'une appli pour ouvrir sa fiche. La « fourchette » est la marge d'erreur du pourcentage d'avis négatifs : plus l'appli a d'avis, plus elle est étroite. « Pas assez de recul » : la période précédente n'est pas complète, ou compte trop peu d'avis, pour calculer une tendance. « Pas de changement net » : l'écart observé peut n'être dû qu'au hasard.</p>
   <p class="swipe">↔ Sur téléphone, faites glisser le tableau vers la gauche pour voir toutes les colonnes.</p>
   <div class="tbl"><table id="tblApps"></table></div>
 </section>
 
-<!-- ───────────── 2. Banques vs Mobile Money ───────────── -->
-<h2>2. Banques ou mobile money : un écart à nuancer</h2>
+<!-- ───────────── 2. Fiche par application ───────────── -->
+<h2 id="fiche">2. Fiche d'une application</h2>
+<p class="lead">Tout ce que les avis disent d'une seule appli : sa place, ses points faibles comparés aux autres, et les mots de ses utilisateurs.
+L'adresse de la page change avec votre choix : copiez-la pour partager la fiche.</p>
+<div class="controls"><label for="fApp">Application</label><select id="fApp"></select></div>
+<section class="kpis" id="appKpis"></section>
+<section class="grid" id="appThemesBox">
+  <div class="card" style="grid-column:1/-1">
+    <h3 id="appThemesTitle"></h3>
+    <p class="how" id="appThemesHow"></p>
+    <div class="chart" style="height:400px"><canvas id="cApp" role="img" aria-label="Sujets de plainte de l'application comparés aux autres applications de sa catégorie"></canvas></div>
+    <details><summary>Voir les données</summary><div class="tbl" id="tApp"></div></details>
+  </div>
+</section>
+<p class="note" id="appThemesNone" hidden></p>
+<section class="quotes-2" id="appQuotes"></section>
+
+<!-- ───────────── 3. Banques vs Mobile Money ───────────── -->
+<h2>3. Banques ou mobile money : un écart à nuancer</h2>
 <p class="lead" id="gapLead"></p>
 <section class="tiles" id="gapTiles" style="margin-bottom:var(--gap)"></section>
 <section class="grid">
@@ -177,8 +202,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
   </div>
 </section>
 
-<!-- ───────────── 3. Motifs de plainte ───────────── -->
-<h2>3. Pourquoi les utilisateurs se plaignent</h2>
+<!-- ───────────── 4. Motifs de plainte ───────────── -->
+<h2>4. Pourquoi les utilisateurs se plaignent</h2>
 <p class="lead" id="themesLead"></p>
 <section class="grid">
   <div class="card" style="grid-column:1/-1">
@@ -199,16 +224,16 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
   <div class="tbl heat"><table id="tblHeat"></table></div>
 </section>
 
-<!-- ───────────── 4. Évolution ───────────── -->
-<h2>4. Évolution des principales applications</h2>
+<!-- ───────────── 5. Évolution ───────────── -->
+<h2>5. Évolution des principales applications</h2>
 <p class="lead">Note moyenne mensuelle des 6 applis qui ont le plus d'avis. Les mois avec moins de 10 avis ne sont pas tracés ; une ligne qui démarre tard signifie que la collecte (plafonnée à 5 000 avis) ne remonte pas plus loin.</p>
 <section class="card" style="margin-bottom:var(--gap)">
   <div class="chart" style="height:340px"><canvas id="cAppMonthly" role="img" aria-label="Note moyenne mensuelle des 6 principales applications"></canvas></div>
   <details><summary>Voir les données</summary><div class="tbl" id="tAppMonthly"></div></details>
 </section>
 
-<!-- ───────────── 5. Versions ───────────── -->
-<h2>5. L'effet des mises à jour</h2>
+<!-- ───────────── 6. Versions ───────────── -->
+<h2>6. L'effet des mises à jour</h2>
 <p class="lead">Chaque avis indique la version de l'appli utilisée. On peut donc voir quelles versions ont fait monter ou chuter la satisfaction
 (versions avec au moins <span id="minVer"></span> avis).</p>
 <div class="controls"><label for="fVer">Application</label><select id="fVer"></select></div>
@@ -227,8 +252,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
 </section>
 <div class="note" id="verNote"></div>
 
-<!-- ───────────── 6. Réponses ───────────── -->
-<h2>6. Les entreprises répondent-elles aux avis ?</h2>
+<!-- ───────────── 7. Réponses ───────────── -->
+<h2>7. Les entreprises répondent-elles aux avis ?</h2>
 <p class="lead" id="replyLead"></p>
 <section class="grid">
   <div class="card">
@@ -244,8 +269,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
   </div>
 </section>
 
-<!-- ───────────── 7. Verbatims ───────────── -->
-<h2>7. Ce que disent les utilisateurs</h2>
+<!-- ───────────── 8. Verbatims ───────────── -->
+<h2>8. Ce que disent les utilisateurs</h2>
 <p class="lead">Les avis les plus approuvés par les autres utilisateurs (votes « utile »), pour chaque sujet. Les noms des auteurs ne sont pas affichés.</p>
 <div class="controls"><label for="fQuote">Sujet</label><select id="fQuote"></select></div>
 <section class="quotes" id="quotes"></section>
@@ -268,7 +293,7 @@ if (!D) { document.body.prepend('Données introuvables : lancez python analysis/
 const $ = s => document.querySelector(s);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const nf = (x, d = 0) => x == null ? '—' : Number(x).toLocaleString('fr-FR', {minimumFractionDigits: d, maximumFractionDigits: d});
-const pc = (x, d = 1) => x == null ? '—' : nf(x, d) + ' %';
+const pc = (x, d = 1) => x == null ? '—' : nf(x, d) + '\u00a0%';
 const dt = s => s ? new Date(s + 'T00:00:00').toLocaleDateString('fr-FR', {day: 'numeric', month: 'long', year: 'numeric'}) : '—';
 const mo = s => { const [y, m] = s.split('-'); return new Date(+y, +m - 1, 1).toLocaleDateString('fr-FR', {month: 'short', year: 'numeric'}); };
 function h(tag, props, ...kids) {
@@ -285,9 +310,12 @@ function h(tag, props, ...kids) {
   return e;
 }
 function table(headers, rows, numCols = []) {
-  return h('table', {}, h('thead', {}, h('tr', {}, headers.map((t, i) => h('th', {class: numCols.includes(i) ? 'num' : null, text: t})))),
+  return h('table', {}, h('thead', {}, h('tr', {}, headers.map((t, i) => h('th', {scope: 'col', class: numCols.includes(i) ? 'num' : null, text: t})))),
     h('tbody', {}, rows.map(r => h('tr', {}, r.map((c, i) => h('td', {class: numCols.includes(i) ? 'num' : null}, c))))));
 }
+const signed = (x, d = 2) => (x > 0 ? '+' : x < 0 ? '−' : '') + nf(Math.abs(x), d);
+const slug = s => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const ordinal = n => n === 1 ? '1re' : n + 'e';
 const stars = n => '★'.repeat(n) + '☆'.repeat(5 - n);
 
 const K = D.kpis, P = D.params, W = D.windows;
@@ -297,7 +325,10 @@ const BK = cat['Banque'], MM = cat['Mobile Money'];
 const totalNeg = D.by_app.reduce((s, a) => s + a.n_neg, 0);
 const worst = [...D.by_app].sort((a, b) => b.n_neg - a.n_neg)[0];
 const ranked = D.by_app.filter(a => a.ranked);
-const best = [...ranked].sort((a, b) => b.adj - a.adj)[0];
+const byRank = [...ranked].sort((a, b) => b.adj - a.adj);
+const best = byRank[0];
+// L'appli dont le premier motif de plainte est le plus marqué, parmi celles qui échappent au problème n° 1
+const odd = D.by_app.filter(a => a.n_neg >= P.min_neg_for_matrix && a.top_pain && a.top_pain.theme !== pain[0].theme).sort((a, b) => b.top_pain.pct - a.top_pain.pct)[0];
 
 // ── Textes ──────────────────────────────────────────────────────────────
 $('#subtitle').textContent = `${nf(K.total_reviews)} avis · ${K.n_apps} applications · du ${dt(K.period_start)} au ${dt(K.period_end)}`;
@@ -312,7 +343,8 @@ const take = [
   ['Le mobile money devance les banques… de moins en moins',
    `Sur toute la période : ${nf(MM.avg, 2)}/5 contre ${nf(BK.avg, 2)}/5. Mais en comparant la même période récente (depuis le ${dt(W.common_start)}), l'écart tombe de ${nf(gapFull, 2)} à ${nf(gapWin, 2)} point : les applis bancaires ont progressé.`],
   [`Problème n° 1 : ${pain[0].theme.toLowerCase()}`,
-   `Cité dans ${pc(pain[0].share_of_neg, 0)} des avis négatifs (${pc(pain[0].share_of_neg_bk, 0)} côté banques).` + (pain[0].theme === 'Connexion / Accès' ? ` Codes qui n'arrivent pas, comptes bloqués, changement de téléphone impossible.` : '')],
+   `Cité dans ${pc(pain[0].share_of_neg, 0)} des avis négatifs (${pc(pain[0].share_of_neg_bk, 0)} côté banques).` + (pain[0].theme === 'Connexion / Accès' ? ` Codes qui n'arrivent pas, comptes bloqués, changement de téléphone impossible.` : '')
+     + (odd ? ` Exception : ${odd.app_name}, où ${pc(odd.top_pain.pct, 0)} des plaintes portent sur «\u00a0${odd.top_pain.theme}\u00a0».` : '')],
   [`${worst.app_name} concentre ${pc(100 * worst.n_neg / totalNeg, 0)} des plaintes`,
    `${nf(worst.n_neg)} des ${nf(totalNeg)} avis négatifs de l'échantillon visent cette seule application.`],
   ['Répondre ne suffit pas',
@@ -324,7 +356,7 @@ const kpis = [
   ['Avis analysés', nf(K.total_reviews), `${K.n_apps} applications`],
   ['Note moyenne', nf(K.avg_score, 2) + ' / 5', 'tous avis confondus'],
   ['Avis négatifs (1–2★)', pc(K.pct_negative), `${nf(totalNeg)} avis`],
-  ['Avis négatifs avec un motif identifiable', pc(K.neg_with_theme, 0), 'les autres disent seulement « nul », « décevant »…'],
+  ['Avis négatifs avec un motif identifiable', pc(K.neg_with_theme, 0), 'les autres disent seulement «\u00a0nul\u00a0», «\u00a0décevant\u00a0»…'],
   ['Avis négatifs ayant reçu une réponse', pc(K.reply_rate_neg, 0), `dont ${pc(K.templated_reply_share, 0)} de messages types`],
 ];
 $('#kpis').append(...kpis.map(([l, v, s]) => h('div', {class: 'card kpi'}, h('div', {class: 'l', text: l}), h('div', {class: 'v', text: v}), h('div', {class: 's', text: s}))));
@@ -361,6 +393,11 @@ function make(id, cfg) { if (charts[id]) charts[id].destroy(); charts[id] = new 
 const bar = (extra = {}) => ({borderRadius: 4, borderSkipped: 'start', maxBarThickness: 22, ...extra});
 const line = (label, data, color) => ({type: 'line', label, data, borderColor: color, backgroundColor: color, borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, tension: .25, spanGaps: false});
 const scale15 = {min: 1, max: 5, ticks: {stepSize: 1}};
+// Mélange de deux couleurs #rrggbb, et encre (sombre ou claire) la plus lisible sur le résultat
+const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+const mix = (a, b, k) => rgb(a).map((v, i) => Math.round(v * k + rgb(b)[i] * (1 - k)));
+const lum = c => { const [r, g, b] = c.map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+const inkOn = c => (lum(c) + .05) / .05 > 1.05 / (lum(c) + .05) ? '#000' : '#fff';
 const STAR_KEYS = ['star1', 'star2', 'star3', 'star4', 'star5'];
 
 // 1. Classement
@@ -392,15 +429,15 @@ function renderTable() {
     return (typeof x === 'string' ? x.localeCompare(y, 'fr') : x - y) * (sortAsc ? 1 : -1);
   });
   const t = $('#tblApps'); t.replaceChildren();
-  t.append(h('thead', {}, h('tr', {}, COLS.map(([k, label, num]) => h('th', {class: num ? 'num' : null, 'aria-sort': k === sortK ? (sortAsc ? 'ascending' : 'descending') : null},
+  t.append(h('thead', {}, h('tr', {}, COLS.map(([k, label, num]) => h('th', {scope: 'col', class: num ? 'num' : null, 'aria-sort': k === sortK ? (sortAsc ? 'ascending' : 'descending') : null},
     h('button', {type: 'button', onclick: () => { sortAsc = k === sortK ? !sortAsc : false; sortK = k; renderTable(); }}, label + (k === sortK ? (sortAsc ? ' ▲' : ' ▼') : '')))))));
   const tb = h('tbody');
   for (const r of rows) {
     const tr = r.trend == null ? h('span', {class: 'sub-v', text: 'pas assez de recul'})
-      : Math.abs(r.trend) < 0.05 ? h('span', {text: '≈ stable'})
-      : h('span', {class: r.trend > 0 ? 'up' : 'down', text: (r.trend > 0 ? '▲ +' : '▼ ') + nf(r.trend, 2)});
+      : !r.trend_clear ? h('span', {class: 'sub-v', text: 'pas de changement net'})
+      : h('span', {class: r.trend > 0 ? 'up' : 'down', text: (r.trend > 0 ? '▲ ' : '▼ ') + signed(r.trend)});
     tb.append(h('tr', {},
-      h('td', {}, h('b', {text: r.app_name}), r.capped ? h('div', {class: 'sub-v', text: `avis depuis ${mo(r.first.slice(0, 7))} (plafond atteint)`}) : null),
+      h('td', {}, h('a', {href: '#appli=' + slug(r.app_name), style: 'font-weight:600', text: r.app_name}), r.capped ? h('div', {class: 'sub-v', text: `avis depuis ${mo(r.first.slice(0, 7))} (plafond atteint)`}) : null),
       h('td', {}, h('span', {class: 'badge'}, h('span', {class: 'dot', style: `background:${C.cat[r.cat]}`}), r.cat)),
       h('td', {class: 'num', text: nf(r.reviews)}),
       h('td', {class: 'num', text: nf(r.avg, 2)}),
@@ -415,7 +452,56 @@ function renderTable() {
 }
 $('#fCat').onchange = $('#fMin').onchange = () => { renderRank(); renderTable(); };
 
-// 2. Catégories
+// 2. Fiche par application
+const quoteBody = (q, withApp) => [h('blockquote', {text: `«\u00a0${q.text}\u00a0»`}),
+  h('div', {class: 'quote-meta', text: `${withApp ? q.app + ' · ' : ''}${stars(q.score)} · ${dt(q.date)} · ${nf(q.thumbs)} vote${q.thumbs > 1 ? 's' : ''} « utile »`})];
+$('#fApp').append(...['Mobile Money', 'Banque'].map(c => h('optgroup', {label: c}, D.by_app.filter(a => a.cat === c).map(a => h('option', {value: slug(a.app_name), text: a.app_name})))));
+function renderApp() {
+  const a = D.by_app.find(x => slug(x.app_name) === $('#fApp').value);
+  const rank = byRank.indexOf(a) + 1;
+  const trend = a.trend == null ? ['—', 'pas assez de recul pour la calculer']
+    : a.trend_clear ? [(a.trend > 0 ? '▲ ' : '▼ ') + signed(a.trend), `de ${nf(a.prev_avg, 2)} à ${nf(a.recent_avg, 2)}`]
+    : ['Pas de changement net', `écart mesuré : ${signed(a.trend)}, mais il peut aller de ${signed(a.trend_lo)} à ${signed(a.trend_hi)}`];
+  $('#appKpis').replaceChildren(...[
+    ['Note moyenne', nf(a.avg, 2) + ' / 5', `${nf(a.reviews)} avis depuis ${mo(a.first.slice(0, 7))}` + (a.capped ? ' (plafond atteint)' : '')],
+    ['Place au classement', rank ? `${ordinal(rank)} sur ${byRank.length}` : 'Non classée', rank ? `note ajustée : ${nf(a.adj, 2)}` : `moins de ${P.min_reviews_ranking} avis : résultats fragiles`],
+    ['Avis négatifs (1–2★)', pc(a.pct_neg), `fourchette : ${nf(a.neg_lo, 0)} à ${nf(a.neg_hi, 0)} %`],
+    [`Tendance ${P.trend_months} mois`, ...trend],
+    ['Avis négatifs ayant reçu une réponse', pc(a.reply_neg, 0), a.templated == null ? (a.reply ? `${pc(a.reply)} en comptant tous les avis` : 'aucune réponse, même aux avis positifs') : `${pc(a.templated, 0)} de ses réponses sont des messages types`],
+  ].map(([l, v, sub]) => h('div', {class: 'card kpi'}, h('div', {class: 'l', text: l}), h('div', {class: 'v', style: v.length > 14 ? 'font-size:18px;line-height:1.3;margin-top:6px' : null, text: v}), h('div', {class: 's', text: sub}))));
+
+  // Comparaison : moyenne simple des autres applis de la catégorie, pour que la plus commentée n'écrase pas les autres
+  const row = D.theme_matrix.find(r => r.app === a.app_name);
+  $('#appThemesBox').hidden = !row; $('#appThemesNone').hidden = !!row;
+  if (row) {
+    const others = D.theme_matrix.filter(r => r.cat === a.cat && r.app !== a.app_name);
+    const oLabel = a.cat === 'Banque' ? 'Moyenne des autres banques' : 'Moyenne des autres applis de mobile money';
+    const T = pain.map(t => ({t: t.theme, v: row.values[t.theme], o: others.reduce((sum, r) => sum + r.values[t.theme], 0) / others.length})).sort((x, y) => y.v - x.v);
+    $('#appThemesTitle').textContent = `De quoi se plaignent les utilisateurs de ${a.app_name} ?`;
+    $('#appThemesHow').textContent = `Part de ses ${nf(a.n_neg)} avis négatifs qui citent chaque sujet. En gris, la moyenne de : ${others.map(r => r.app).join(', ')}.`;
+    make('cApp', {type: 'bar', data: {labels: T.map(x => x.t), datasets: [
+        {label: a.app_name, data: T.map(x => x.v), backgroundColor: C.cat[a.cat], ...bar({maxBarThickness: 12})},
+        {label: oLabel, data: T.map(x => x.o), backgroundColor: C.star3, ...bar({maxBarThickness: 12})}]},
+      options: {indexAxis: 'y', interaction: {mode: 'index', axis: 'y', intersect: false}, scales: {x: {beginAtZero: true, ticks: {callback: v => v + ' %'}, title: {display: true, text: '% des avis négatifs'}}, y: {grid: {display: false}}},
+        plugins: {legend: {position: 'top', align: 'start'}, tooltip: {callbacks: {label: i => `${i.dataset.label} : ${pc(i.raw)}`}}}}});
+    $('#tApp').replaceChildren(table(['Sujet', a.app_name, oLabel], T.map(x => [x.t, pc(x.v), pc(x.o)]), [1, 2]));
+  } else $('#appThemesNone').textContent = `${a.app_name} ${a.n_neg ? `n'a que ${nf(a.n_neg)} avis négatif${a.n_neg > 1 ? 's' : ''}` : "n'a aucun avis négatif"} : il en faut au moins ${P.min_neg_for_matrix} pour répartir les plaintes par sujet sans trop se tromper.`;
+
+  const Q = D.app_quotes[a.app_name] || {neg: [], pos: []};
+  $('#appQuotes').replaceChildren(...[['Plaintes les plus approuvées', Q.neg], ['Avis positifs les plus approuvés', Q.pos]].filter(([, l]) => l.length)
+    .map(([title, l]) => h('div', {class: 'card'}, h('h3', {style: 'margin-bottom:12px', text: title}), l.map(q => h('div', {class: 'q'}, quoteBody(q))))));
+}
+function appFromHash() {
+  const m = location.hash.match(/^#appli=(.+)$/);
+  if (!m || ![...$('#fApp').options].some(o => o.value === m[1])) return false;
+  $('#fApp').value = m[1];
+  return true;
+}
+appFromHash();
+$('#fApp').onchange = () => { history.replaceState(null, '', '#appli=' + $('#fApp').value); renderApp(); };
+addEventListener('hashchange', () => { if (appFromHash()) { renderApp(); $('#fiche').scrollIntoView(); } });
+
+// 3. Catégories
 function renderCategories() {
   const cats = ['Mobile Money', 'Banque'];
   make('cDist', {type: 'bar', data: {labels: cats, datasets: [1, 2, 3, 4, 5].map(s => ({
@@ -440,27 +526,27 @@ function renderCategories() {
       plugins: {legend: {position: 'top', align: 'start'}, tooltip: {callbacks: {label: i => `${i.dataset.label} : ${nf(i.raw)} avis`}}}}});
 }
 
-// 3. Thèmes
+// 4. Thèmes
 function renderThemes() {
   make('cThemes', {type: 'bar', data: {labels: pain.map(t => t.theme), datasets: [
       {label: 'Banques', data: pain.map(t => t.share_of_neg_bk), backgroundColor: C.s2, ...bar({maxBarThickness: 12})},
       {label: 'Mobile Money', data: pain.map(t => t.share_of_neg_mm), backgroundColor: C.s1, ...bar({maxBarThickness: 12})}]},
     options: {indexAxis: 'y', scales: {x: {beginAtZero: true, ticks: {callback: v => v + ' %'}, title: {display: true, text: '% des avis négatifs de la catégorie'}}, y: {grid: {display: false}}},
       plugins: {legend: {position: 'top', align: 'start'}, tooltip: {callbacks: {label: i => `${i.dataset.label} : ${pc(i.raw)} des avis négatifs`}}}}});
-  $('#tblThemes').replaceChildren(table(['Sujet', '% des plaintes', 'Note quand cité', '% négatifs quand cité', 'Votes « utile »'],
+  $('#tblThemes').replaceChildren(table(['Sujet', '% des plaintes', 'Banques', 'Mobile Money', 'Note quand cité', '% négatifs quand cité', 'Votes « utile »'],
     D.themes.map(t => [t.positive ? h('span', {}, t.theme, h('div', {class: 'sub-v', text: 'sujet surtout cité en compliment'})) : t.theme,
-      pc(t.share_of_neg), nf(t.avg, 2), pc(t.pct_neg, 0), nf(t.thumbs_neg)]), [1, 2, 3, 4]));
+      pc(t.share_of_neg), pc(t.share_of_neg_bk), pc(t.share_of_neg_mm), nf(t.avg, 2), pc(t.pct_neg, 0), nf(t.thumbs_neg)]), [1, 2, 3, 4, 5, 6]));
 
   const themesH = pain.map(t => t.theme);
   const max = Math.max(...D.theme_matrix.flatMap(r => themesH.map(t => r.values[t] || 0)));
   const head = h('tr', {}, h('th', {text: 'Application'}), h('th', {class: 'num', text: 'Avis nég.'}), themesH.map(t => h('th', {class: 'num', style: 'white-space:normal;min-width:70px', text: t})));
   const body = D.theme_matrix.map(r => h('tr', {}, h('td', {}, h('b', {text: r.app}), h('div', {class: 'sub-v', text: r.cat})), h('td', {class: 'num', text: nf(r.n_neg)}),
-    themesH.map(t => { const v = r.values[t] || 0, k = Math.round(100 * Math.sqrt(v / max));
-      return h('td', {class: 'cell', title: `${r.app} — ${t} : ${pc(v)} des avis négatifs`, style: `background:color-mix(in oklab, var(--s1) ${k}%, var(--surface));color:${k > 55 ? '#fff' : 'var(--ink)'}`, text: nf(v, 0)}); })));
+    themesH.map(t => { const v = r.values[t] || 0, bg = mix(C.s1, C.surface, Math.sqrt(v / max));
+      return h('td', {class: 'cell', title: `${r.app} — ${t} : ${pc(v)} des avis négatifs`, style: `background:rgb(${bg});color:${inkOn(bg)}`, text: nf(v, 0)}); })));
   $('#tblHeat').replaceChildren(h('thead', {}, head), h('tbody', {}, body));
 }
 
-// 4. Apps par mois
+// 5. Apps par mois
 const APP_COLORS = ['s1', 's2', 's3', 's4', 's5', 's6'];
 function renderAppMonthly() {
   const M = D.monthly_by_app, apps = D.by_app.slice(0, 6).map(a => a.app_name);
@@ -470,7 +556,7 @@ function renderAppMonthly() {
   $('#tAppMonthly').replaceChildren(table(['Mois', ...apps], M.map(m => [mo(m.month), ...apps.map(a => nf(m[a], 2))]), apps.map((_, i) => i + 1)));
 }
 
-// 5. Versions
+// 6. Versions
 const verApps = Object.keys(D.versions).sort((a, b) => D.by_app.find(x => x.app_name === b).reviews - D.by_app.find(x => x.app_name === a).reviews);
 $('#fVer').append(...verApps.map(a => h('option', {value: a, text: a})));
 if (verApps.includes('Atlantique Mobile')) $('#fVer').value = 'Atlantique Mobile';
@@ -491,12 +577,12 @@ function renderVersions() {
 }
 $('#fVer').onchange = renderVersions;
 $('#verNote').append(h('b', {text: 'Trois exemples à retenir (données collectées en juillet 2026)'}), h('ul', {}, [
-  'Atlantique Mobile : avec la version 1.9.0 (janvier 2024), la note bondit de 3,1 à 4,4. Mais le nombre d\'avis négatifs ne baisse pas (10 à 40 par trimestre, avant comme après). Ce sont les avis positifs qui explosent : de 13 à 51 par trimestre en 2023, à plus de 250 en 2024. C\'est typique d\'une appli qui se met à demander « Notez-nous ! » à ses utilisateurs. Une partie de la remontée vient donc de la façon de mesurer, pas de l\'appli elle-même.',
-  'MyBOA : avec la version 2.6.0 (décembre 2022), la note passe de 2,3 à 4,2. Là aussi les avis positifs affluent, mais les plaintes reculent vraiment : d\'environ 100 par trimestre fin 2022 à une trentaine mi-2023, puis une vingtaine depuis 2024.',
+  'Atlantique Mobile : avec la version 1.9.0 (janvier 2024), la note bondit de 3,1 à 4,4. Mais le nombre d\'avis négatifs ne baisse pas (de 8 à 37 par trimestre en 2023, de 17 à 36 en 2024). Ce sont les avis positifs qui explosent : de 13 à 51 par trimestre en 2023, à plus de 250 en 2024. C\'est typique d\'une appli qui se met à demander « Notez-nous ! » à ses utilisateurs. Une partie de la remontée vient donc de la façon de mesurer, pas de l\'appli elle-même.',
+  'MyBOA : avec la version 2.6.0 (décembre 2022), la note passe de 2,3 à 4,2. Là aussi les avis positifs affluent, mais les plaintes reculent vraiment : de 97 au dernier trimestre 2022 à une quarantaine par trimestre à partir du printemps 2023, puis une vingtaine depuis 2024.',
   'Ecobank Mobile : le passage à la version 4 (fin 2019) fait chuter la note de 3,3 à 2,4. Aucune version n\'a atteint 3,2 depuis.',
 ].map(t => h('li', {text: t}))));
 
-// 6. Réponses
+// 7. Réponses
 function renderReplies() {
   const S = D.replies.by_score;
   $('#replyLead').textContent = `Les entreprises répondent davantage aux avis négatifs (${pc(S[1], 0)} des avis 1★) qu'aux avis positifs (${pc(S[5], 0)} des avis 5★). Mais ${pc(K.templated_reply_share, 0)} des réponses sont des messages types, et les applis qui répondent le plus ne sont pas les mieux notées.`;
@@ -508,14 +594,12 @@ function renderReplies() {
     rows.map(a => [a.app_name, nf(a.n_neg), pc(a.reply_neg, 0), a.templated == null ? '—' : pc(a.templated, 0), nf(a.avg, 2)]), [1, 2, 3, 4]));
 }
 
-// 7. Verbatims
+// 8. Verbatims
 const qThemes = Object.keys(D.verbatims).filter(t => D.verbatims[t].length);
 $('#fQuote').append(...qThemes.map(t => h('option', {value: t, text: t})));
 function renderQuotes() {
   const t = $('#fQuote').value;
-  $('#quotes').replaceChildren(...D.verbatims[t].map(q => h('div', {class: 'card'},
-    h('blockquote', {text: `« ${q.text} »`}),
-    h('div', {class: 'quote-meta', text: `${q.app} · ${stars(q.score)} · ${dt(q.date)} · ${nf(q.thumbs)} vote${q.thumbs > 1 ? 's' : ''} « utile »`}))));
+  $('#quotes').replaceChildren(...D.verbatims[t].map(q => h('div', {class: 'card'}, quoteBody(q, true))));
 }
 $('#fQuote').onchange = renderQuotes;
 
@@ -526,15 +610,16 @@ $('#method').append(...[
   `Nettoyage : ${nf(dq.empty_or_undated_removed)} avis vide(s) retiré(s), ${nf(dq.duplicate_ids_removed)} doublon(s). ${pc(K.pct_short, 0)} des avis font ${P.short_review_words} mots ou moins (« top », « très bien ») : ils comptent dans les notes mais ne peuvent pas être classés par sujet.`,
   'Sujets : détectés par mots-clés, en ignorant majuscules et accents et en cherchant des mots entiers (« lent » ne correspond pas à « excellent »). Méthode simple et vérifiable, mais qui ne comprend ni l\'ironie ni les avis en haoussa ou en zarma.',
   `Note ajustée : (somme des notes + ${P.prior_weight} × moyenne du secteur) ÷ (nombre d'avis + ${P.prior_weight}). Fourchettes : marge d'erreur à 95 % (méthode dite de Wilson).`,
-  `Tendance : note des ${P.trend_months} derniers mois (${W.trend_recent.split(' → ').map(dt).join(' → ')}) comparée aux ${P.trend_months} mois précédents (${W.trend_prev.split(' → ').map(dt).join(' → ')}), seulement si les deux périodes sont complètes et ont au moins ${P.min_reviews_window} avis chacune. En dessous de 0,05 point d'écart, la note est dite stable.`,
+  `Tendance : note des ${P.trend_months} derniers mois (${W.trend_recent.split(' → ').map(dt).join(' → ')}) comparée aux ${P.trend_months} mois précédents (${W.trend_prev.split(' → ').map(dt).join(' → ')}), seulement si les deux périodes sont complètes et ont au moins ${P.min_reviews_window} avis chacune. Un écart est dit « net » si sa marge d'erreur à 95 % exclut zéro et s'il atteint ${nf(P.trend_min_change, 2)} point.`,
   'Limites : les avis Play Store ne sont pas un sondage représentatif (les très contents et les très mécontents s\'expriment plus). Les applis présentes dans plusieurs pays (Wave, Airtel, Ecobank, BOA…) incluent des avis d\'autres pays : Google ne dit pas d\'où vient l\'auteur.',
 ].map(t => h('li', {text: t})));
 
 function renderAll() {
   readColors();
-  renderRank(); renderTable(); renderCategories(); renderThemes(); renderAppMonthly(); renderVersions(); renderReplies();
+  renderRank(); renderTable(); renderApp(); renderCategories(); renderThemes(); renderAppMonthly(); renderVersions(); renderReplies();
 }
 renderAll(); renderQuotes();
+if (location.hash.startsWith('#appli=')) $('#fiche').scrollIntoView();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderAll);
 })();
 </script>
