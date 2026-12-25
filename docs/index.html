@@ -42,6 +42,7 @@
   --good-text:#0ca30c;--bad-text:#f07575;--tip-bg:#f0efec;--tip-ink:#0b0b0b;
 }
 *{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--page);color:var(--ink);padding:20px 16px;line-height:1.45}
 a{color:var(--s1)}
 .wrap{max-width:1200px;margin:0 auto}
@@ -81,6 +82,9 @@ td.num,th.num{text-align:right}
 .up{color:var(--good-text);font-weight:600}.down{color:var(--bad-text);font-weight:600}
 .badge{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11.5px;border:1px solid var(--border);white-space:nowrap}
 .dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:baseline}
+.quotes-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:var(--gap)}
+.quotes-2 h3{margin-bottom:12px}
+.quotes-2 .q+.q{border-top:1px solid var(--grid);margin-top:14px;padding-top:14px}
 .heat td.cell{text-align:center;min-width:64px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:var(--gap)}
 .tile .v{font-size:30px;font-weight:700}
@@ -116,7 +120,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
 </header>
 
 <nav class="toc" aria-label="Aller à une partie">
-  <a href="#classement">1. Classement</a><a href="#ecart">2. Banques ou mobile money</a><a href="#plaintes">3. Plaintes</a><a href="#evolution">4. Évolution</a><a href="#versions">5. Mises à jour</a><a href="#reponses">6. Réponses</a><a href="#citations">7. Citations</a><a href="#methode">Méthode</a>
+  <a href="#classement">1. Classement</a><a href="#fiche">2. Fiche d'une appli</a><a href="#ecart">3. Banques ou mobile money</a><a href="#plaintes">4. Plaintes</a><a href="#evolution">5. Évolution</a><a href="#versions">6. Mises à jour</a><a href="#reponses">7. Réponses</a><a href="#citations">8. Citations</a><a href="#methode">Méthode</a>
 </nav>
 
 <h2>À retenir</h2>
@@ -157,13 +161,30 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
 </section>
 <section class="card">
   <h3>Détail par application</h3>
-  <p class="how">Cliquez sur un titre de colonne pour trier. La « fourchette » est la marge d'erreur du pourcentage d'avis négatifs : plus l'appli a d'avis, plus elle est étroite. « À égalité » : l'écart entre deux sujets est trop faible pour les départager. « Pas assez de recul » : la période précédente n'est pas complète, ou compte trop peu d'avis, pour calculer une tendance.</p>
+  <p class="how">Cliquez sur un titre de colonne pour trier, sur le nom d'une appli pour ouvrir sa fiche. La « fourchette » est la marge d'erreur du pourcentage d'avis négatifs : plus l'appli a d'avis, plus elle est étroite. « À égalité » : l'écart entre deux sujets est trop faible pour les départager. « Pas assez de recul » : la période précédente n'est pas complète, ou compte trop peu d'avis, pour calculer une tendance.</p>
   <p class="swipe">↔ Sur téléphone, faites glisser le tableau vers la gauche pour voir toutes les colonnes.</p>
   <div class="tbl"><table id="tblApps"></table></div>
 </section>
 
-<!-- ───────────── 2. Banques vs Mobile Money ───────────── -->
-<h2 id="ecart">2. Banques ou mobile money : un écart à nuancer</h2>
+<!-- ───────────── 2. Fiche par application ───────────── -->
+<h2 id="fiche">2. Fiche d'une application</h2>
+<p class="lead">Tout ce que les avis disent d'une seule appli : sa place, ses points faibles comparés aux autres, et les mots de ses utilisateurs.
+L'adresse de la page change avec votre choix : copiez-la pour partager la fiche.</p>
+<div class="controls"><label for="fApp">Application</label><select id="fApp"></select></div>
+<section class="kpis" id="appKpis"></section>
+<section class="grid" id="appThemesBox">
+  <div class="card" style="grid-column:1/-1">
+    <h3 id="appThemesTitle"></h3>
+    <p class="how" id="appThemesHow"></p>
+    <div class="chart" style="height:400px"><canvas id="cApp" role="img" aria-label="Sujets de plainte de l'application comparés aux autres applications de sa catégorie"></canvas></div>
+    <details><summary>Voir les données</summary><div class="tbl" id="tApp"></div></details>
+  </div>
+</section>
+<p class="note" id="appThemesNone" hidden></p>
+<section class="quotes-2" id="appQuotes"></section>
+
+<!-- ───────────── 3. Banques vs Mobile Money ───────────── -->
+<h2 id="ecart">3. Banques ou mobile money : un écart à nuancer</h2>
 <p class="lead" id="gapLead"></p>
 <section class="tiles" id="gapTiles" style="margin-bottom:var(--gap)"></section>
 <section class="grid">
@@ -188,8 +209,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
   </div>
 </section>
 
-<!-- ───────────── 3. Motifs de plainte ───────────── -->
-<h2 id="plaintes">3. Pourquoi les utilisateurs se plaignent</h2>
+<!-- ───────────── 4. Motifs de plainte ───────────── -->
+<h2 id="plaintes">4. Pourquoi les utilisateurs se plaignent</h2>
 <p class="lead" id="themesLead"></p>
 <section class="grid">
   <div class="card" style="grid-column:1/-1">
@@ -210,16 +231,16 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
   <div class="tbl heat"><table id="tblHeat"></table></div>
 </section>
 
-<!-- ───────────── 4. Évolution ───────────── -->
-<h2 id="evolution">4. Évolution des principales applications</h2>
+<!-- ───────────── 5. Évolution ───────────── -->
+<h2 id="evolution">5. Évolution des principales applications</h2>
 <p class="lead">Note moyenne mensuelle des 6 applis qui ont le plus d'avis. Les mois avec moins de 10 avis ne sont pas tracés ; une ligne qui démarre tard signifie que la collecte (plafonnée à 5 000 avis) ne remonte pas plus loin.</p>
 <section class="card" style="margin-bottom:var(--gap)">
   <div class="chart" style="height:340px"><canvas id="cAppMonthly" role="img" aria-label="Note moyenne mensuelle des 6 principales applications"></canvas></div>
   <details><summary>Voir les données</summary><div class="tbl" id="tAppMonthly"></div></details>
 </section>
 
-<!-- ───────────── 5. Versions ───────────── -->
-<h2 id="versions">5. L'effet des mises à jour</h2>
+<!-- ───────────── 6. Versions ───────────── -->
+<h2 id="versions">6. L'effet des mises à jour</h2>
 <p class="lead">Chaque avis indique la version de l'appli utilisée. On peut donc voir quelles versions ont fait monter ou chuter la satisfaction
 (versions avec au moins <span id="minVer"></span> avis).</p>
 <div class="controls"><label for="fVer">Application</label><select id="fVer"></select></div>
@@ -238,8 +259,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
 </section>
 <div class="note" id="verNote"></div>
 
-<!-- ───────────── 6. Réponses ───────────── -->
-<h2 id="reponses">6. Les entreprises répondent-elles aux avis ?</h2>
+<!-- ───────────── 7. Réponses ───────────── -->
+<h2 id="reponses">7. Les entreprises répondent-elles aux avis ?</h2>
 <p class="lead" id="replyLead"></p>
 <section class="grid">
   <div class="card">
@@ -255,8 +276,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
   </div>
 </section>
 
-<!-- ───────────── 7. Verbatims ───────────── -->
-<h2 id="citations">7. Ce que disent les utilisateurs</h2>
+<!-- ───────────── 8. Verbatims ───────────── -->
+<h2 id="citations">8. Ce que disent les utilisateurs</h2>
 <p class="lead">Les avis les plus approuvés par les autres utilisateurs (votes « utile »), pour chaque sujet. Les noms des auteurs ne sont pas affichés.</p>
 <div class="controls"><label for="fQuote">Sujet</label><select id="fQuote"></select></div>
 <section class="quotes" id="quotes"></section>
@@ -301,6 +322,7 @@ function table(headers, rows, numCols = []) {
   return h('table', {}, h('thead', {}, h('tr', {}, headers.map((t, i) => h('th', {class: numCols.includes(i) ? 'num' : null, text: t})))),
     h('tbody', {}, rows.map(r => h('tr', {}, r.map((c, i) => h('td', {class: numCols.includes(i) ? 'num' : null}, c))))));
 }
+const slug = s => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const stars = n => '★'.repeat(n) + '☆'.repeat(5 - n);
 
 const walk = document.createTreeWalker($('.wrap'), NodeFilter.SHOW_TEXT);
@@ -313,7 +335,8 @@ const BK = cat['Banque'], MM = cat['Mobile Money'];
 const totalNeg = D.by_app.reduce((s, a) => s + a.n_neg, 0);
 const worst = [...D.by_app].sort((a, b) => b.n_neg - a.n_neg)[0];
 const ranked = D.by_app.filter(a => a.ranked);
-const best = [...ranked].sort((a, b) => b.adj - a.adj)[0];
+const byRank = [...ranked].sort((a, b) => b.adj - a.adj);
+const best = byRank[0];
 
 // ── Textes ──────────────────────────────────────────────────────────────
 $('#subtitle').textContent = `${nf(K.total_reviews)} avis · ${K.n_apps} applications · du ${dt(K.period_start)} au ${dt(K.period_end)}`;
@@ -401,6 +424,10 @@ const COLS = [
   ['window_avg', 'Note période commune', 1],
 ];
 const ties = t => !t.length ? '' : t.length > 2 ? `, à égalité avec ${t.length} autres sujets` : `, à égalité avec ${t.join(' et ')}`;
+function trendText(r) {
+  return r.trend == null ? ['pas assez de recul', 'sub-v'] : Math.abs(r.trend) < 0.05 ? ['≈ stable', null]
+    : [(r.trend > 0 ? '▲ +' : '▼ ') + nf(r.trend, 2), r.trend > 0 ? 'up' : 'down'];
+}
 function renderTable() {
   const rows = filteredApps().sort((a, b) => {
     let x = a[sortK], y = b[sortK];
@@ -413,11 +440,9 @@ function renderTable() {
     h('button', {type: 'button', onclick: () => { sortAsc = k === sortK ? !sortAsc : false; sortK = k; renderTable(); }}, label + (k === sortK ? (sortAsc ? ' ▲' : ' ▼') : '')))))));
   const tb = h('tbody');
   for (const r of rows) {
-    const tr = r.trend == null ? h('span', {class: 'sub-v', text: 'pas assez de recul'})
-      : Math.abs(r.trend) < 0.05 ? h('span', {text: '≈ stable'})
-      : h('span', {class: r.trend > 0 ? 'up' : 'down', text: (r.trend > 0 ? '▲ +' : '▼ ') + nf(r.trend, 2)});
+    const [trText, trClass] = trendText(r), tr = h('span', {class: trClass, text: trText});
     tb.append(h('tr', {},
-      h('td', {}, h('b', {text: r.app_name}), r.capped ? h('div', {class: 'sub-v', text: `avis depuis ${mo(r.first.slice(0, 7))} (plafond atteint)`}) : null),
+      h('td', {}, h('a', {href: '#appli=' + slug(r.app_name), style: 'font-weight:600', text: r.app_name}), r.capped ? h('div', {class: 'sub-v', text: `avis depuis ${mo(r.first.slice(0, 7))} (plafond atteint)`}) : null),
       h('td', {}, h('span', {class: 'badge'}, h('span', {class: 'dot', style: `background:${C.cat[r.cat]}`}), r.cat)),
       h('td', {class: 'num', text: nf(r.reviews)}),
       h('td', {class: 'num', text: nf(r.avg, 2)}),
@@ -432,7 +457,53 @@ function renderTable() {
 }
 $('#fCat').onchange = $('#fMin').onchange = () => { renderRank(); renderTable(); };
 
-// 2. Catégories
+// 2. Fiche par application
+const quoteBody = (q, withApp) => [h('blockquote', {text: `« ${q.text} »`}),
+  h('div', {class: 'quote-meta', text: `${withApp ? q.app + ' · ' : ''}${stars(q.score)} · ${dt(q.date)} · ${nf(q.thumbs)} vote${q.thumbs > 1 ? 's' : ''} « utile »`})];
+$('#fApp').append(...['Mobile Money', 'Banque'].map(c => h('optgroup', {label: c}, D.by_app.filter(a => a.cat === c).map(a => h('option', {value: slug(a.app_name), text: a.app_name})))));
+function renderApp() {
+  const a = D.by_app.find(x => slug(x.app_name) === $('#fApp').value);
+  const rank = byRank.indexOf(a) + 1, noTrend = a.trend == null;
+  $('#appKpis').replaceChildren(...[
+    ['Note moyenne', nf(a.avg, 2) + ' / 5', `${nf(a.reviews)} avis depuis ${mo(a.first.slice(0, 7))}` + (a.capped ? ' (plafond atteint)' : '')],
+    ['Place au classement', rank ? `${rank === 1 ? '1re' : rank + 'e'} sur ${byRank.length}` : 'Non classée', rank ? `note ajustée : ${nf(a.adj, 2)}` : `moins de ${P.min_reviews_ranking} avis : résultats fragiles`],
+    ['Avis négatifs (1–2★)', pc(a.pct_neg), `fourchette : ${nf(a.neg_lo, 0)} à ${nf(a.neg_hi, 0)} %`],
+    [`Tendance ${P.trend_months} mois`, noTrend ? '—' : trendText(a)[0], noTrend ? 'pas assez de recul pour la calculer' : `de ${nf(a.prev_avg, 2)} à ${nf(a.recent_avg, 2)}`],
+    ['Avis négatifs ayant reçu une réponse', pc(a.reply_neg, 0), a.templated == null ? (a.reply ? `${pc(a.reply)} en comptant tous les avis` : 'aucune réponse, même aux avis positifs') : `${pc(a.templated, 0)} de ses réponses sont des messages types`],
+  ].map(([l, v, s]) => h('div', {class: 'card kpi'}, h('div', {class: 'l', text: l}), h('div', {class: 'v', text: v}), h('div', {class: 's', text: s}))));
+
+  // Comparaison : moyenne simple des autres applis de la catégorie, pour que la plus commentée n'écrase pas les autres
+  const row = D.theme_matrix.find(r => r.app === a.app_name);
+  $('#appThemesBox').hidden = !row; $('#appThemesNone').hidden = !!row;
+  if (row) {
+    const others = D.theme_matrix.filter(r => r.cat === a.cat && r.app !== a.app_name);
+    const oLabel = a.cat === 'Banque' ? 'Moyenne des autres banques' : 'Moyenne des autres applis de mobile money';
+    const T = pain.map(t => ({t: t.theme, v: row.values[t.theme], o: others.reduce((sum, r) => sum + r.values[t.theme], 0) / others.length})).sort((x, y) => y.v - x.v);
+    $('#appThemesTitle').textContent = typo(`${a.app_name} : de quoi se plaignent ses utilisateurs ?`);
+    $('#appThemesHow').textContent = typo(`Part de ses ${nf(a.n_neg)} avis négatifs qui citent chaque sujet. En gris, la moyenne de : ${others.map(r => r.app).join(', ')}.`);
+    make('cApp', {type: 'bar', data: {labels: T.map(x => x.t), datasets: [
+        {label: a.app_name, data: T.map(x => x.v), backgroundColor: C.cat[a.cat], ...bar({maxBarThickness: 12})},
+        {label: oLabel, data: T.map(x => x.o), backgroundColor: C.star3, ...bar({maxBarThickness: 12})}]},
+      options: {indexAxis: 'y', interaction: {mode: 'index', axis: 'y', intersect: false}, scales: {x: {beginAtZero: true, ticks: {callback: v => v + ' %'}, title: {display: true, text: '% des avis négatifs'}}, y: {grid: {display: false}}},
+        plugins: {legend: {position: 'top', align: 'start'}, tooltip: {callbacks: {label: i => `${i.dataset.label} : ${pc(i.raw)}`}}}}});
+    $('#tApp').replaceChildren(table(['Sujet', a.app_name, oLabel], T.map(x => [x.t, pc(x.v), pc(x.o)]), [1, 2]));
+  } else $('#appThemesNone').textContent = typo(`${a.app_name} ${a.n_neg > 1 ? `n'a que ${nf(a.n_neg)} avis négatifs` : a.n_neg ? "n'a qu'un seul avis négatif" : "n'a aucun avis négatif"} : il en faut au moins ${P.min_neg_for_matrix} pour répartir les plaintes par sujet sans trop se tromper.`);
+
+  const quotes = D.app_quotes[a.app_name] || {neg: [], pos: []};
+  $('#appQuotes').replaceChildren(...[['Plaintes les plus approuvées', quotes.neg], ['Avis positifs les plus approuvés', quotes.pos]].filter(([, l]) => l.length)
+    .map(([title, l]) => h('div', {class: 'card'}, h('h3', {text: title}), l.map(q => h('div', {class: 'q'}, quoteBody(q))))));
+}
+function appFromHash() {
+  const m = location.hash.match(/^#appli=(.+)$/);
+  if (!m || ![...$('#fApp').options].some(o => o.value === m[1])) return false;
+  $('#fApp').value = m[1];
+  return true;
+}
+appFromHash();
+$('#fApp').onchange = () => { history.replaceState(null, '', '#appli=' + $('#fApp').value); renderApp(); };
+addEventListener('hashchange', () => { if (appFromHash()) { renderApp(); $('#fiche').scrollIntoView(); } });
+
+// 3. Catégories
 function renderCategories() {
   const cats = ['Mobile Money', 'Banque'];
   make('cDist', {type: 'bar', data: {labels: cats, datasets: [1, 2, 3, 4, 5].map(s => ({
@@ -457,7 +528,7 @@ function renderCategories() {
       plugins: {legend: {position: 'top', align: 'start'}, tooltip: {callbacks: {label: i => `${i.dataset.label} : ${nf(i.raw)} avis`}}}}});
 }
 
-// 3. Thèmes
+// 4. Thèmes
 function renderThemes() {
   make('cThemes', {type: 'bar', data: {labels: pain.map(t => t.theme), datasets: [
       {label: 'Banques', data: pain.map(t => t.share_of_neg_bk), backgroundColor: C.s2, ...bar({maxBarThickness: 12})},
@@ -482,7 +553,7 @@ function renderThemes() {
   $('#tblHeat').replaceChildren(h('thead', {}, head), h('tbody', {}, body));
 }
 
-// 4. Apps par mois
+// 5. Apps par mois
 const APP_COLORS = ['s1', 's2', 's3', 's4', 's5', 's6'];
 function renderAppMonthly() {
   const M = D.monthly_by_app, apps = D.by_app.slice(0, 6).map(a => a.app_name);
@@ -492,7 +563,7 @@ function renderAppMonthly() {
   $('#tAppMonthly').replaceChildren(table(['Mois', ...apps], M.map(m => [mo(m.month), ...apps.map(a => nf(m[a], 2))]), apps.map((_, i) => i + 1)));
 }
 
-// 5. Versions
+// 6. Versions
 const verApps = Object.keys(D.versions).sort((a, b) => D.by_app.find(x => x.app_name === b).reviews - D.by_app.find(x => x.app_name === a).reviews);
 $('#fVer').append(...verApps.map(a => h('option', {value: a, text: a})));
 if (verApps.includes('Atlantique Mobile')) $('#fVer').value = 'Atlantique Mobile';
@@ -518,7 +589,7 @@ $('#verNote').append(h('b', {text: 'Trois exemples à retenir (données collect�
   'Ecobank Mobile : le passage à la version 4 (fin 2019) fait chuter la note de 3,3 à 2,4. Aucune version n\'a atteint 3,2 depuis.',
 ].map(t => h('li', {text: t}))));
 
-// 6. Réponses
+// 7. Réponses
 function renderReplies() {
   const S = D.replies.by_score;
   $('#replyLead').textContent = `Les entreprises répondent davantage aux avis négatifs (${pc(S[1], 0)} des avis 1★) qu'aux avis positifs (${pc(S[5], 0)} des avis 5★). Mais ${pc(K.templated_reply_share, 0)} des réponses sont des messages types, et les applis qui répondent le plus ne sont pas les mieux notées.`;
@@ -530,14 +601,12 @@ function renderReplies() {
     rows.map(a => [a.app_name, nf(a.n_neg), pc(a.reply_neg, 0), a.templated == null ? '—' : pc(a.templated, 0), nf(a.avg, 2)]), [1, 2, 3, 4]));
 }
 
-// 7. Verbatims
+// 8. Verbatims
 const qThemes = Object.keys(D.verbatims).filter(t => D.verbatims[t].length);
 $('#fQuote').append(...qThemes.map(t => h('option', {value: t, text: t})));
 function renderQuotes() {
   const t = $('#fQuote').value;
-  $('#quotes').replaceChildren(...D.verbatims[t].map(q => h('div', {class: 'card'},
-    h('blockquote', {text: `« ${q.text} »`}),
-    h('div', {class: 'quote-meta', text: `${q.app} · ${stars(q.score)} · ${dt(q.date)} · ${nf(q.thumbs)} vote${q.thumbs > 1 ? 's' : ''} « utile »`}))));
+  $('#quotes').replaceChildren(...D.verbatims[t].map(q => h('div', {class: 'card'}, quoteBody(q, true))));
 }
 $('#fQuote').onchange = renderQuotes;
 
@@ -555,9 +624,10 @@ $('#method').append(...[
 
 function renderAll() {
   readColors();
-  renderRank(); renderTable(); renderCategories(); renderThemes(); renderAppMonthly(); renderVersions(); renderReplies();
+  renderRank(); renderTable(); renderApp(); renderCategories(); renderThemes(); renderAppMonthly(); renderVersions(); renderReplies();
 }
 renderAll(); renderQuotes();
+if (location.hash.startsWith('#appli=')) $('#fiche').scrollIntoView();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderAll);
 })();
 </script>

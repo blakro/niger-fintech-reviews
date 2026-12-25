@@ -113,15 +113,16 @@ Le tableau de bord est mis à jour **automatiquement** dès qu'on relance l'anal
 
 Tout en haut, des boutons mènent directement à chaque partie. **« À retenir »** donne les 4 messages clés : commencez par là. Juste en dessous, **« Les mots utilisés sur cette page »** explique le vocabulaire (note ajustée, fourchette, période commune…).
 
-Viennent ensuite 7 parties, numérotées comme sur la page :
+Viennent ensuite 8 parties, numérotées comme sur la page :
 
 1. **Classement des applications** : choisissez une catégorie (banque ou mobile money) et un nombre minimum d'avis. Cliquez sur les titres du tableau pour le trier.
-2. **Banques ou mobile money** : pourquoi l'écart est plus petit qu'il n'y paraît.
-3. **Pourquoi les utilisateurs se plaignent** : les sujets de plainte, puis un tableau « application × sujet ». Plus la case est foncée, plus le sujet pèse.
-4. **Évolution des principales applications** : la note mois par mois des 6 applis qui ont le plus d'avis.
-5. **L'effet des mises à jour** : choisissez une appli pour voir sa note version par version.
-6. **Les entreprises répondent-elles aux avis ?** : qui répond, et avec quels messages.
-7. **Ce que disent les utilisateurs** : les avis les plus approuvés par les autres utilisateurs, sujet par sujet. Les noms des auteurs ne sont jamais affichés.
+2. **Fiche d'une application** : tout sur une seule appli (place, motifs de plainte comparés aux autres, avis marquants). L'adresse de la page change avec votre choix : copiez-la pour partager la fiche, par exemple [celle de My Airtel](https://blakro.github.io/niger-fintech-reviews/#appli=my-airtel).
+3. **Banques ou mobile money** : pourquoi l'écart est plus petit qu'il n'y paraît.
+4. **Pourquoi les utilisateurs se plaignent** : les sujets de plainte, puis un tableau « application × sujet ». Plus la case est foncée, plus le sujet pèse.
+5. **Évolution des principales applications** : la note mois par mois des 6 applis qui ont le plus d'avis.
+6. **L'effet des mises à jour** : choisissez une appli pour voir sa note version par version.
+7. **Les entreprises répondent-elles aux avis ?** : qui répond, et avec quels messages.
+8. **Ce que disent les utilisateurs** : les avis les plus approuvés par les autres utilisateurs, sujet par sujet. Les noms des auteurs ne sont jamais affichés.
 
 Sous la plupart des graphiques, **« Voir les données »** affiche les chiffres exacts sous forme de tableau.
 

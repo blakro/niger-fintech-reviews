@@ -96,6 +96,22 @@ def test_fichiers_publies_a_jour(tmp_path, monkeypatch):
         assert same, f"{name} n'est plus à jour : relancez python analysis/analyze_reviews.py"
 
 
+# ── Avis cités sur le tableau de bord ──
+def test_reperage_des_coordonnees():
+    for text in ("appelez-moi au 90 12 34 56", "écrivez à moi@exemple.com", "voir https://exemple.com"):
+        assert A.CONTACT_RE.search(text), text
+    assert not A.CONTACT_RE.search("Depuis 2024 on me prélève 5000 FCFA, 3 fois en 2 jours")
+
+
+def test_aucune_citation_publiee_ne_contient_de_coordonnees(agg):
+    assert set(agg["app_quotes"]) <= {a["app_name"] for a in agg["by_app"]}
+    quotes = [q for qs in agg["verbatims"].values() for q in qs]
+    quotes += [q for a in agg["app_quotes"].values() for q in a["neg"] + a["pos"]]
+    assert len(quotes) > 50
+    for q in quotes:
+        assert not A.CONTACT_RE.search(q["text"]), q["text"]
+
+
 # ── Noms des auteurs ──
 @pytest.fixture(scope="module")
 def mask_names():

@@ -37,6 +37,7 @@ MIN_REVIEWS_WINDOW = 30     # nb d'avis minimum pour publier une note sur une so
 TREND_MONTHS = 6            # tendance : 6 derniers mois vs 6 mois précédents
 MIN_VERSION_REVIEWS = 40    # une version d'app doit réunir ≥ 40 avis pour être analysée
 MIN_NEG_FOR_MATRIX = 50     # une app doit avoir ≥ 50 avis négatifs pour figurer dans la matrice app × thème
+QUOTES_MONTHS = 24          # fiche par application : on cite d'abord les avis des 24 derniers mois
 SHORT_REVIEW_WORDS = 3      # un avis de ≤ 3 mots (« top », « très bien ») est considéré comme « court »
 MONTHLY_SINCE = "2023-01-01"
 APP_TRENDS_SINCE = "2024-01-01"
@@ -317,6 +318,18 @@ def reply_core(text: str) -> str:
     return " ".join(t.split()[:12])
 
 
+# Un avis cité sur le tableau de bord ne doit contenir ni téléphone, ni n° de compte, ni e-mail, ni lien
+CONTACT_RE = re.compile(r"(?:\d[ .-]?){8,}|\S+@\S+|https?://|www\.")
+
+
+def quote(x) -> dict:
+    """Un avis prêt à être cité (sans nom d'auteur, coupé à 320 caractères)."""
+    txt = re.sub(r"\s+", " ", str(x["content"])).strip()
+    txt = txt if len(txt) <= 320 else txt[:317].rsplit(" ", 1)[0] + "…"
+    return {"app": x["app_name"], "score": int(x["score"]), "date": str(x["at"].date()),
+            "thumbs": int(x["thumbsUpCount"]), "text": txt}
+
+
 def load_raw(path: Path) -> pd.DataFrame:
     """Lit les avis bruts et s'arrête avec un message clair si le fichier n'est pas exploitable."""
     if not path.exists():
@@ -559,24 +572,34 @@ def main() -> None:
     #     On privilégie les avis centrés sur 1 ou 2 thèmes (plus représentatifs du thème illustré).
     used: set[str] = set()
     verb = {}
-    pool = df[df["n_words"] >= 12].assign(focused=lambda d: d["n_themes"] <= 2)
+    pool = df[(df["n_words"] >= 12) & ~df["content"].str.contains(CONTACT_RE)]
+    pool = pool.assign(focused=lambda d: d["n_themes"] <= 2)
     pool = pool.sort_values(["focused", "thumbsUpCount", "at"], ascending=False)
     for t in THEMES:
         sel = pool[pool[t] & (pool["score"] >= 4 if t in POSITIVE_THEMES else pool["is_neg"])]
         picks = []
         for _, x in sel.iterrows():
-            txt = re.sub(r"\s+", " ", str(x["content"])).strip()
-            txt = txt if len(txt) <= 320 else txt[:317].rsplit(" ", 1)[0] + "…"
+            q = quote(x)
             # l'extrait affiché doit lui-même parler du sujet (pas seulement la partie coupée)
-            if x["reviewId"] in used or t not in themes_of(txt):
+            if x["reviewId"] in used or t not in themes_of(q["text"]):
                 continue
             used.add(x["reviewId"])
-            picks.append({"app": x["app_name"], "score": int(x["score"]), "date": str(x["at"].date()),
-                          "thumbs": int(x["thumbsUpCount"]), "text": txt})
+            picks.append(q)
             if len(picks) == 3:
                 break
         verb[t] = picks
     agg["verbatims"] = verb
+
+    # 4.m Fiche par application : ce qu'on lui reproche, ce qui plaît. Avis récents en priorité,
+    #     sinon les plus votés datent souvent de 2019-2020 et décrivent une appli qui n'existe plus.
+    recent_from = end - pd.DateOffset(months=QUOTES_MONTHS)
+    by_votes = (pool.assign(fresh=pool["at"] > recent_from)
+                .sort_values(["fresh", "thumbsUpCount", "at"], ascending=False))
+    agg["app_quotes"] = {
+        app: {"neg": [quote(x) for _, x in g[g["is_neg"] & g["any_pain"]].head(3).iterrows()],
+              "pos": [quote(x) for _, x in g[g["score"] >= 4].head(2).iterrows()]}
+        for app, g in by_votes.groupby("app_name")
+    }
 
     # ─────────────────────────────────────────────────────────────────────────
     # 5. EXPORT
