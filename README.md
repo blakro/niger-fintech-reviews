@@ -16,7 +16,7 @@ Ce projet lit **32 586 avis** laissés sur Google Play pour **20 applications** 
 - **Ecobank Mobile reçoit à elle seule près de la moitié (48 %) de toutes les plaintes.**
 - **Plainte n° 1 : « je n'arrive pas à entrer dans mon compte »** (code qui n'arrive pas, compte bloqué, nouveau téléphone). Elle revient dans près d'1 avis négatif sur 3 (31 %).
 - **Chez My Airtel, le sujet qui fâche, ce sont les forfaits et les bonus** promis mais non reçus (36 % de ses avis négatifs).
-- **Répondre ne suffit pas** : les entreprises répondent à 64 % des avis négatifs, mais 96 % de leurs réponses sont des messages copiés-collés, et l'appli la mieux notée ne répond jamais.
+- **Répondre ne suffit pas** : les entreprises répondent à 64 % des avis négatifs, mais 97 % de leurs réponses sont des messages copiés-collés, et l'appli la mieux notée ne répond jamais.
 
 ---
 
@@ -42,6 +42,8 @@ Pour chaque avis, on garde :
 - la **date** ;
 - la **version de l'appli** utilisée (utile pour repérer les mises à jour ratées) ;
 - la **réponse de l'entreprise**, s'il y en a une.
+
+Le **nom de l'auteur n'est pas conservé**. Quand l'entreprise le cite (« Hello Aïcha, … ») ou que l'auteur signe son avis, il est remplacé par « [nom] ».
 
 Trois règles encadrent la collecte :
 - uniquement les avis **en français**, sur le **Google Play du Niger** ;
@@ -141,9 +143,9 @@ Sous la plupart des graphiques, **« Voir les données »** affiche les chiffres
 | Dossier / fichier | Contenu |
 |---|---|
 | `notebooks/scrape_playstore_reviews.ipynb` | **Étape 1** : le programme qui collecte les avis |
-| `data/all_playstore_reviews.csv` | Les avis bruts, tels que collectés (noms publics des auteurs compris) |
+| `data/all_playstore_reviews.csv` | Les avis bruts, tels que collectés, sans les noms des auteurs |
 | `analysis/analyze_reviews.py` | **Étapes 2 à 4** : nettoyage, classement par sujet, calculs. La liste des mots-clés se trouve en haut de ce fichier. |
-| `data/reviews_clean.csv` | Les avis nettoyés, avec leurs sujets, sans les noms des auteurs |
+| `data/reviews_clean.csv` | Les avis nettoyés, avec leurs sujets |
 | `analysis/avis_temoins.csv` | 300 avis annotés un par un, pour mesurer la fiabilité du tri par sujet |
 | `analysis/aggregates.json` | Tous les chiffres calculés |
 | `docs/index.html` + `docs/data.js` | **Étape 5** : le tableau de bord (`docs/chart.umd.min.js` est l'outil qui dessine les graphiques) |

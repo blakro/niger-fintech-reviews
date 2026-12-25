@@ -364,7 +364,6 @@ def main() -> None:
     pain = [t for t in THEMES if t not in POSITIVE_THEMES]
     df["any_pain"] = df[pain].any(axis=1)
 
-    # Les noms des auteurs (userName) ne servent pas à l'analyse : ils ne sont pas recopiés.
     out_cols = ["reviewId", "score", "content", "at", "replyContent", "appVersion",
                 "thumbsUpCount", "app_id", "app_name", "month", "category", "n_words", "is_short",
                 "has_reply", "sentiment", *THEMES, "n_themes"]

@@ -16,7 +16,7 @@
 3. **Le problème n° 1 est l'accès au compte**, pas le design ni les frais. Codes de confirmation par SMS (« OTP ») qui n'arrivent pas, comptes bloqués, changement de téléphone impossible : ce sujet apparaît dans 31 % des avis négatifs (37 % côté banques). Viennent ensuite, presque à égalité, les mises à jour et installations (21 %), les transactions (20 %) et les bugs (19 %).
 4. **Chez My Airtel, on se plaint d'abord des forfaits et des bonus.** 36 % de ses avis négatifs parlent de bonus promis mais non reçus, de forfaits épuisés trop vite ou de la « roue de la chance » qui ne donne plus rien. C'est deux fois plus que les transactions (19 %).
 5. **Les mises à jour sont des moments de vérité.** Le passage d'Ecobank à sa version 4 (fin 2019) a fait chuter la note de 3,3 à 2,4, et aucune version n'a atteint 3,2 depuis. À l'inverse, les fortes hausses observées chez Atlantique Mobile et MyBOA s'expliquent en partie par un afflux d'avis positifs plutôt que par une baisse des plaintes : il faut les lire avec prudence.
-6. **Répondre aux avis ne suffit pas.** Les entreprises répondent à 64 % des avis négatifs, mais 96 % des réponses sont des messages types. Les trois applis qui répondent le plus (My Airtel, Ecobank, MyBOA) ont des notes très différentes (4,42, 2,78, 4,14), et le n° 1 du classement, My Nita, ne répond à aucun avis.
+6. **Répondre aux avis ne suffit pas.** Les entreprises répondent à 64 % des avis négatifs, mais 97 % des réponses sont des messages types. Les trois applis qui répondent le plus (My Airtel, Ecobank, MyBOA) ont des notes très différentes (4,42, 2,78, 4,14), et le n° 1 du classement, My Nita, ne répond à aucun avis.
 
 ## Chiffres clés
 
@@ -29,7 +29,7 @@
 | Avis très courts (≤ 3 mots : « top », « très bien ») | 45 % |
 | Avis négatifs qui citent un motif précis | 74 % (82 % si l'on exclut les avis très courts) |
 | Avis négatifs ayant reçu une réponse de l'entreprise | 64 % |
-| … dont messages types (copier-coller) | 96 % |
+| … dont messages types (copier-coller) | 97 % |
 | Note Mobile Money vs Banque, toute la période | 4,51 vs 3,62 |
 | Note Mobile Money vs Banque, période commune (mars → juillet 2026) | 4,61 vs 4,15 |
 
@@ -127,7 +127,7 @@ Chaque avis indique la version de l'application utilisée, ce qui permet de suiv
 | Application | Avis négatifs | Avec réponse de l'entreprise | Dont messages types | Note |
 |---|---|---|---|---|
 | My Airtel | 424 | 100 % | près de 100 % (seul le prénom change) | 4,42 |
-| Ecobank Mobile | 2 560 | 97 % | 91 % | 2,78 |
+| Ecobank Mobile | 2 560 | 97 % | 92 % | 2,78 |
 | MyBOA | 558 | 92 % | 99 % | 4,14 |
 | Atlantique Mobile | 654 | 5 % | 32 % (sur 44 réponses seulement) | 4,07 |
 | My Nita, Wave, Amanata, Coris, My KEAZ, BSIC | — | 0 % | — | de 2,38 à 4,70 |
@@ -159,6 +159,7 @@ Un « message type » est une réponse dont les 12 premiers mots sont identiques
 - **Fiabilité du classement par sujet** : 100 avis négatifs, tirés au hasard une fois la liste de mots-clés terminée, ont été lus et annotés un par un, puis comparés au classement automatique. Résultat : 89 % des sujets présents sont retrouvés et 81 % des sujets détectés sont corrects. Le point faible est « Mise à jour / Installation » : environ un tiers des avis rangés dans ce sujet ne s'en plaignent pas vraiment (« j'ai installé l'appli, mais… »). Sa part de 21 % est donc surestimée. L'annotation a été faite par une IA (Claude), sans relecture humaine : elle est consultable et corrigeable dans `analysis/avis_temoins.csv`.
 - **Égalités** : deux motifs de plainte sont dits « à égalité » quand l'écart entre eux peut venir du hasard (test de McNemar à 95 %).
 - **Note ajustée** : (somme des notes + 50 × 4,10) ÷ (nombre d'avis + 50). **Fourchettes** des pourcentages : marge d'erreur à 95 % (méthode dite de Wilson).
+- **Noms des auteurs** : ils ne sont pas conservés. Le masquage est automatique et peut laisser passer une tournure inhabituelle.
 - **Représentativité** : les avis Play Store ne sont pas un sondage. Les utilisateurs très satisfaits et très mécontents s'expriment davantage, et une appli qui demande une note à ses utilisateurs en reçoit plus de positives.
 - **Pays** : les applis présentes dans plusieurs pays (Wave, Airtel, Ecobank, BOA…) incluent des avis d'utilisateurs hors Niger. Google n'indique pas le pays de l'auteur.
 - **Langue** : analyse volontairement limitée aux avis en français : c'est un choix du projet.
@@ -175,6 +176,7 @@ Mêmes avis, mêmes notes, même classement des applications. Seule l'analyse de
 - **Le service client pèse deux fois plus qu'annoncé** (9,0 % des plaintes au lieu de 4,8 %), car les passages en agence et les messages restés sans réponse sont maintenant comptés.
 - **Égalités signalées.** Certains « premiers motifs » reposaient sur un écart de moins d'un point.
 - **MyBOA atteint aussi le plafond de 5 000 avis**, ce que l'analyse ne signalait pas : ses avis ne remontent qu'à août 2022.
+- **Les noms des auteurs ont été retirés des données publiées.** La colonne est supprimée, et les noms cités dans les réponses (« Hello Aïcha, … ») ou en signature d'un avis sont remplacés par « [nom] ». Un nom différent ne cache donc plus un copier-coller : la part de messages types passe de 96 % à 97 %.
 
 ### Deuxième version (novembre 2026)
 

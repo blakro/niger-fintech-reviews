@@ -96,7 +96,49 @@ def test_fichiers_publies_a_jour(tmp_path, monkeypatch):
         assert same, f"{name} n'est plus à jour : relancez python analysis/analyze_reviews.py"
 
 
-def test_pas_de_noms_d_auteurs_dans_les_fichiers_produits():
-    header = (ROOT / "data/reviews_clean.csv").open(encoding="utf-8-sig").readline()
-    assert "userName" not in header
-    assert "userName" not in (ROOT / "docs/data.js").read_text(encoding="utf-8")
+# ── Noms des auteurs ──
+@pytest.fixture(scope="module")
+def mask_names():
+    """La fonction d'anonymisation du notebook de collecte."""
+    nb = json.loads((ROOT / "notebooks/scrape_playstore_reviews.ipynb").read_text(encoding="utf-8"))
+    cells = ["".join(c["source"]) for c in nb["cells"]]
+    env: dict = {}
+    exec(next(c for c in cells if c.startswith("# 3 bis. Anonymisation")), env)
+    return env["mask_names"]
+
+
+@pytest.mark.parametrize("reply, user, expected", [
+    ("Hello Aïcha, Thanks for the rating.", "Aicha Test", "Hello [nom], Thanks for the rating."),
+    ("Chère Aïcha Test, merci.", "Un utilisateur de Google", "Chère [nom], merci."),
+    ("Bonjour Aïcha Test Nous vous présentons nos excuses.", "Aïcha Test",
+     "Bonjour [nom] Nous vous présentons nos excuses."),
+    ("Merci de nous avoir contacté Aïcha Test. À bientôt.", "Autre Pseudo",
+     "Merci de nous avoir contacté [nom]. À bientôt."),
+    ("Cher client, merci pour votre avis.", "Merci Client", "Cher client, merci pour votre avis."),
+    ("Bonjour, merci pour votre feedback.", "Aïcha Test", "Bonjour, merci pour votre feedback."),
+    ("Bonjour , nous vous remercions.", "Aïcha Test", "Bonjour , nous vous remercions."),
+])
+def test_noms_masques_dans_les_reponses(mask_names, reply, user, expected):
+    assert mask_names("Très bien", reply, user) == ("Très bien", expected)
+
+
+@pytest.mark.parametrize("content, user, expected", [
+    ("je suis aicha test, bonne appli", "Aïcha TEST", "je suis [nom], bonne appli"),
+    ("je suis Aïcha Lato Testeur, mon compte est bloqué", "Testeur Aïcha", "je suis [nom], mon compte est bloqué"),
+    ("Aïcha testeur", "Aïcha B", "[nom]"),                            # avis réduit à une signature
+    ("je suis Aïcha, bravo", "Aïcha Testeur", "je suis [nom], bravo"),  # court, mais il dit quelque chose
+    ("Super appli, merci", "Super Aïcha", "Super appli, merci"),      # mots courants présents dans un pseudo
+    ("Vive Amana pour toujours", "Amana Aïcha", "Vive Amana pour toujours"),
+])
+def test_noms_masques_quand_l_auteur_signe(mask_names, content, user, expected):
+    assert mask_names(content, None, user) == (expected, None)
+
+
+@pytest.mark.parametrize("path", ["data/all_playstore_reviews.csv", "data/reviews_clean.csv"])
+def test_aucun_nom_d_auteur_dans_les_fichiers_publies(path):
+    df = pd.read_csv(ROOT / path, keep_default_na=False)
+    assert "userName" not in df.columns
+    greeted = df["replyContent"].str.extract(r"^\s*Hello ([^,!.\n]{1,40})[,!.]")[0].dropna()
+    assert len(greeted) > 4000
+    left = {x for x in greeted if "[nom]" not in x} - {"Merci", "You", "Ami"}     # pseudos qui ne sont pas des noms
+    assert not left, "réponses qui nomment encore l'auteur"
