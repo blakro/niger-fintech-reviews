@@ -3,6 +3,7 @@
 Chaque test reconstruit la phrase ou la ligne de tableau attendue à partir de analysis/aggregates.json.
 En cas d'échec, le message donne le texte à recopier.
 """
+import re
 from decimal import ROUND_HALF_UP, Decimal
 
 import pytest
@@ -17,6 +18,11 @@ def fr(x, nd: int = 0) -> str:
     """1234.5 → « 1 234,5 » (arrondi commercial, comme le tableau de bord)."""
     q = Decimal(str(x)).quantize(Decimal(1).scaleb(-nd), ROUND_HALF_UP)
     return f"{q:,}".replace(",", " ").replace(".", ",")
+
+
+def signed(x) -> str:
+    """0.87 → « +0,87 »"""
+    return ("+" if x > 0 else "−" if x < 0 else "") + fr(abs(x), 2)
 
 
 def check(name: str, expected: list[str]) -> None:
@@ -64,7 +70,21 @@ def test_rapport_classement(v):
         if a["ranked"]:
             row = (f"| {a['app_name']} | {a['cat']} | {fr(a['reviews'])} | {fr(a['avg'], 2)} "
                    f"| {fr(a['adj'], 2)} | {fr(a['pct_neg'], 1)} % |")
-            assert row in content, f"Ligne attendue : {row}"
+            trend = ("n.d." if a["trend"] is None else signed(a["trend"]) if a["trend_clear"] else "pas net")
+            assert re.search(re.escape(f"{row} {trend}") + "¹? \\|", content), f"Ligne attendue : {row} {trend} |"
+
+
+def test_rapport_tendances(v):
+    """Le rapport n'annonce comme établies que les hausses qui se distinguent du hasard."""
+    clear = [a for a in v["app"].values() if a["trend_clear"]]
+    assert {a["app_name"] for a in clear} == {"Coris Money V2", "Amanata", "My Nita"} \
+        and all(a["trend"] > 0 for a in clear), "Tendances nettes modifiées : revoir la partie 1 du rapport"
+    coris, amanata = v["app"]["Coris Money V2"], v["app"]["Amanata"]
+    check("report/rapport_business.md", [
+        f"Coris Money V2 ({signed(coris['trend'])}, marge d'erreur de {signed(coris['trend_lo'])} à {signed(coris['trend_hi'])})",
+        f"Amanata ({signed(amanata['trend'])}, de {signed(amanata['trend_lo'])} à {signed(amanata['trend_hi'])})",
+        *[f"{app} ({signed(v['app'][app]['trend'])}" for app in ("My Nita", "CCP Mobile", "Ecobank Mobile", "Atlantique Mobile")],
+    ])
 
 
 def test_rapport_sujets(v):

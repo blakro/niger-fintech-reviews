@@ -35,7 +35,7 @@
 
 ## 1. Classement des applications (100 avis ou plus)
 
-La **note ajustée** évite qu'une appli avec très peu d'avis se retrouve en tête par hasard : chaque appli démarre comme si elle avait déjà 50 avis à la note moyenne du secteur (4,10). La **tendance** compare les 6 derniers mois (janvier → juillet 2026) aux 6 mois précédents, uniquement quand les deux périodes sont complètes. « n.d. » (non disponible) signale qu'il n'y a pas assez de recul ou pas assez d'avis pour la calculer. Un tiret (—) dans la dernière colonne signale moins de 30 avis sur la période commune.
+La **note ajustée** évite qu'une appli avec très peu d'avis se retrouve en tête par hasard : chaque appli démarre comme si elle avait déjà 50 avis à la note moyenne du secteur (4,10). La **tendance** compare les 6 derniers mois (janvier → juillet 2026) aux 6 mois précédents, uniquement quand les deux périodes sont complètes. « Pas net » signale que l'écart mesuré est trop petit, ou les avis trop peu nombreux, pour exclure le hasard. « n.d. » (non disponible) signale qu'il n'y a pas assez de recul ou pas assez d'avis pour la calculer. Un tiret (—) dans la dernière colonne signale moins de 30 avis sur la période commune.
 
 | Application | Catégorie | Avis | Note | Note ajustée | % négatifs | Tendance 6 mois | Note période commune |
 |---|---|---|---|---|---|---|---|
@@ -44,17 +44,19 @@ La **note ajustée** évite qu'une appli avec très peu d'avis se retrouve en t�
 | My Airtel | Mobile Money | 5 000 | 4,42 | **4,42** | 8,5 % | n.d.¹ | 4,49 |
 | Amanata | Mobile Money | 1 694 | 4,42 | **4,41** | 10,3 % | +0,22 | 4,51 |
 | Al Izza Business Pay | Mobile Money | 186 | 4,35 | **4,30** | 10,2 % | n.d. | — |
-| MyBOA | Banque | 4 999 | 4,14 | **4,14** | 11,2 % | stable | 4,35 |
+| MyBOA | Banque | 4 999 | 4,14 | **4,14** | 11,2 % | pas net | 4,35 |
 | BIA Niger Mobile | Banque | 126 | 4,13 | **4,13** | 14,3 % | n.d. | — |
-| Atlantique Mobile | Banque | 4 263 | 4,07 | **4,07** | 15,3 % | +0,14 | 4,43 |
-| CCP Mobile | Mobile Money | 125 | 3,87 | **3,94** | 25,6 % | +0,21 | 3,90 |
+| Atlantique Mobile | Banque | 4 263 | 4,07 | **4,07** | 15,3 % | pas net | 4,43 |
+| CCP Mobile | Mobile Money | 125 | 3,87 | **3,94** | 25,6 % | pas net | 3,90 |
 | BSIC NET | Banque | 150 | 3,27 | **3,48** | 36,7 % | n.d. | — |
 | Coris Money V2 | Mobile Money | 572 | 2,97 | **3,06** | 46,5 % | **+0,87** | 4,26² |
-| Ecobank Mobile | Banque | 5 000 | 2,78 | **2,79** | 51,2 % | +0,19 | 3,31 |
+| Ecobank Mobile | Banque | 5 000 | 2,78 | **2,79** | 51,2 % | pas net | 3,31 |
 | My KEAZ (Orabank) | Banque | 222 | 2,38 | **2,70** | 61,3 % | n.d. | — |
 
 ¹ Collecte plafonnée à 5 000 avis : les avis de Wave ne remontent qu'à mars 2026, ceux de My Airtel à septembre 2025. La période précédente est incomplète, donc pas de tendance calculable.
 ² Sur 31 avis seulement : signal encourageant, à confirmer.
+
+**Sur les 6 derniers mois, trois hausses seulement sont établies** : Coris Money V2 (+0,87, marge d'erreur de +0,20 à +1,55), Amanata (+0,22, de +0,06 à +0,37) et My Nita (+0,05, donc minime). Pour CCP Mobile (+0,21), Ecobank Mobile (+0,19) et Atlantique Mobile (+0,14), la note a monté, mais le hasard suffit à expliquer l'écart. Cela ne contredit pas les progrès des banques sur plusieurs années (partie 2), qui sont nets.
 
 Les 7 applis restantes ont moins de 100 avis (de 2 à 89) : elles sont visibles dans le tableau de bord mais leurs notes sont trop fragiles pour être classées.
 
@@ -159,6 +161,7 @@ Un « message type » est une réponse dont les 12 premiers mots sont identiques
 - **Fiabilité du classement par sujet** : 100 avis négatifs, tirés au hasard une fois la liste de mots-clés terminée, ont été lus et annotés un par un, puis comparés au classement automatique. Résultat : 89 % des sujets présents sont retrouvés et 81 % des sujets détectés sont corrects. Le point faible est « Mise à jour / Installation » : environ un tiers des avis rangés dans ce sujet ne s'en plaignent pas vraiment (« j'ai installé l'appli, mais… »). Sa part de 21 % est donc surestimée. L'annotation a été faite par une IA (Claude), sans relecture humaine : elle est consultable et corrigeable dans `analysis/avis_temoins.csv`.
 - **Égalités** : deux motifs de plainte sont dits « à égalité » quand l'écart entre eux peut venir du hasard (test de McNemar à 95 %).
 - **Note ajustée** : (somme des notes + 50 × 4,10) ÷ (nombre d'avis + 50). **Fourchettes** des pourcentages : marge d'erreur à 95 % (méthode dite de Wilson).
+- **Tendance** : une hausse ou une baisse n'est retenue que si sa marge d'erreur à 95 % (méthode dite de Welch) exclut zéro et si elle atteint au moins 0,05 point.
 - **Noms des auteurs** : ils ne sont pas conservés. Le masquage est automatique et peut laisser passer une tournure inhabituelle.
 - **Représentativité** : les avis Play Store ne sont pas un sondage. Les utilisateurs très satisfaits et très mécontents s'expriment davantage, et une appli qui demande une note à ses utilisateurs en reçoit plus de positives.
 - **Pays** : les applis présentes dans plusieurs pays (Wave, Airtel, Ecobank, BOA…) incluent des avis d'utilisateurs hors Niger. Google n'indique pas le pays de l'auteur.
@@ -168,7 +171,7 @@ Un « message type » est une réponse dont les 12 premiers mots sont identiques
 
 ### Troisième version (décembre 2026) : un classement par sujet mesuré et corrigé
 
-Mêmes avis, mêmes notes, même classement des applications. Seule l'analyse des sujets de plainte change.
+Mêmes avis, mêmes notes, même classement des applications. L'analyse des sujets de plainte change, et les tendances ont maintenant une marge d'erreur.
 
 - **Nouveau sujet « Forfaits / Bonus ».** Ces plaintes n'étaient rangées nulle part. Le premier motif de plainte de My Airtel n'est donc pas la transaction, comme indiqué auparavant, mais les forfaits et bonus.
 - **Les mots tels que les gens les écrivent.** « je narrive pas », « n arrive plus », « MAJ », « refuse de s'ouvrir », « profil verouillé » sont désormais reconnus. La part des sujets retrouvés passe de 74 % à 89 %.
@@ -176,6 +179,7 @@ Mêmes avis, mêmes notes, même classement des applications. Seule l'analyse de
 - **Le service client pèse deux fois plus qu'annoncé** (9,0 % des plaintes au lieu de 4,8 %), car les passages en agence et les messages restés sans réponse sont maintenant comptés.
 - **Égalités signalées.** Certains « premiers motifs » reposaient sur un écart de moins d'un point.
 - **MyBOA atteint aussi le plafond de 5 000 avis**, ce que l'analyse ne signalait pas : ses avis ne remontent qu'à août 2022.
+- **Les tendances ont une marge d'erreur.** Trois hausses annoncées auparavant (Ecobank Mobile, Atlantique Mobile et CCP Mobile) ne se distinguent pas du hasard.
 - **Les noms des auteurs ont été retirés des données publiées.** La colonne est supprimée, et les noms cités dans les réponses (« Hello Aïcha, … ») ou en signature d'un avis sont remplacés par « [nom] ». Un nom différent ne cache donc plus un copier-coller : la part de messages types passe de 96 % à 97 %.
 
 ### Deuxième version (novembre 2026)

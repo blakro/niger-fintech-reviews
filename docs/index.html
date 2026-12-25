@@ -136,7 +136,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
     <div><dt>Note ajustée</dt><dd>La note moyenne, corrigée pour ne pas surclasser une appli qui n'a que quelques avis.</dd></div>
     <div><dt>Fourchette</dt><dd>La marge d'erreur d'un pourcentage. Peu d'avis = fourchette large = résultat fragile.</dd></div>
     <div><dt>Période commune</dt><dd>Les mêmes mois pour toutes les applis (<span id="glossWin"></span>), pour comparer ce qui est comparable.</dd></div>
-    <div><dt>Tendance</dt><dd>La note des <span id="glossTrend"></span> derniers mois comparée aux <span id="glossTrend2"></span> mois d'avant. ▲ ça monte, ▼ ça baisse.</dd></div>
+    <div><dt>Tendance</dt><dd>La note des <span id="glossTrend"></span> derniers mois comparée aux <span id="glossTrend2"></span> mois d'avant. ▲ ça monte, ▼ ça baisse. « Pas de changement net » : l'écart est trop petit, ou les avis trop peu nombreux, pour exclure le hasard.</dd></div>
     <div><dt>Sujet</dt><dd>Ce dont parle un avis (connexion, frais, bugs…), repéré grâce à une liste de mots-clés.</dd></div>
     <div><dt>Message type</dt><dd>Une réponse d'entreprise copiée-collée : son début est identique à celui d'autres réponses.</dd></div>
   </dl>
@@ -161,7 +161,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
 </section>
 <section class="card">
   <h3>Détail par application</h3>
-  <p class="how">Cliquez sur un titre de colonne pour trier, sur le nom d'une appli pour ouvrir sa fiche. La « fourchette » est la marge d'erreur du pourcentage d'avis négatifs : plus l'appli a d'avis, plus elle est étroite. « À égalité » : l'écart entre deux sujets est trop faible pour les départager. « Pas assez de recul » : la période précédente n'est pas complète, ou compte trop peu d'avis, pour calculer une tendance.</p>
+  <p class="how">Cliquez sur un titre de colonne pour trier, sur le nom d'une appli pour ouvrir sa fiche. La « fourchette » est la marge d'erreur du pourcentage d'avis négatifs : plus l'appli a d'avis, plus elle est étroite. « À égalité » : l'écart entre deux sujets est trop faible pour les départager. « Pas assez de recul » : la période précédente n'est pas complète, ou compte trop peu d'avis, pour calculer une tendance. « Pas de changement net » : l'écart observé peut n'être dû qu'au hasard ; sa marge d'erreur est dans la fiche de l'appli.</p>
   <p class="swipe">↔ Sur téléphone, faites glisser le tableau vers la gauche pour voir toutes les colonnes.</p>
   <div class="tbl"><table id="tblApps"></table></div>
 </section>
@@ -424,9 +424,10 @@ const COLS = [
   ['window_avg', 'Note période commune', 1],
 ];
 const ties = t => !t.length ? '' : t.length > 2 ? `, à égalité avec ${t.length} autres sujets` : `, à égalité avec ${t.join(' et ')}`;
+const signed = x => (x > 0 ? '+' : x < 0 ? '−' : '') + nf(Math.abs(x), 2);
 function trendText(r) {
-  return r.trend == null ? ['pas assez de recul', 'sub-v'] : Math.abs(r.trend) < 0.05 ? ['≈ stable', null]
-    : [(r.trend > 0 ? '▲ +' : '▼ ') + nf(r.trend, 2), r.trend > 0 ? 'up' : 'down'];
+  return r.trend == null ? ['pas assez de recul', 'sub-v'] : !r.trend_clear ? ['pas de changement net', 'sub-v']
+    : [(r.trend > 0 ? '▲ ' : '▼ ') + signed(r.trend), r.trend > 0 ? 'up' : 'down'];
 }
 function renderTable() {
   const rows = filteredApps().sort((a, b) => {
@@ -468,7 +469,8 @@ function renderApp() {
     ['Note moyenne', nf(a.avg, 2) + ' / 5', `${nf(a.reviews)} avis depuis ${mo(a.first.slice(0, 7))}` + (a.capped ? ' (plafond atteint)' : '')],
     ['Place au classement', rank ? `${rank === 1 ? '1re' : rank + 'e'} sur ${byRank.length}` : 'Non classée', rank ? `note ajustée : ${nf(a.adj, 2)}` : `moins de ${P.min_reviews_ranking} avis : résultats fragiles`],
     ['Avis négatifs (1–2★)', pc(a.pct_neg), `fourchette : ${nf(a.neg_lo, 0)} à ${nf(a.neg_hi, 0)} %`],
-    [`Tendance ${P.trend_months} mois`, noTrend ? '—' : trendText(a)[0], noTrend ? 'pas assez de recul pour la calculer' : `de ${nf(a.prev_avg, 2)} à ${nf(a.recent_avg, 2)}`],
+    [`Tendance ${P.trend_months} mois`, noTrend ? '—' : a.trend_clear ? trendText(a)[0] : 'Pas nette', noTrend ? 'pas assez de recul pour la calculer'
+      : `de ${nf(a.prev_avg, 2)} à ${nf(a.recent_avg, 2)}. ` + (a.trend_clear ? `Marge d'erreur : ${signed(a.trend_lo)} à ${signed(a.trend_hi)}` : `L'écart réel peut aller de ${signed(a.trend_lo)} à ${signed(a.trend_hi)}`)],
     ['Avis négatifs ayant reçu une réponse', pc(a.reply_neg, 0), a.templated == null ? (a.reply ? `${pc(a.reply)} en comptant tous les avis` : 'aucune réponse, même aux avis positifs') : `${pc(a.templated, 0)} de ses réponses sont des messages types`],
   ].map(([l, v, s]) => h('div', {class: 'card kpi'}, h('div', {class: 'l', text: l}), h('div', {class: 'v', text: v}), h('div', {class: 's', text: s}))));
 
@@ -618,7 +620,7 @@ $('#method').append(...[
   'Sujets : détectés par mots-clés, en ignorant majuscules et accents et en cherchant des mots entiers (« lent » ne correspond pas à « excellent »). Méthode simple et vérifiable, mais qui ne comprend ni l\'ironie ni les avis en haoussa ou en zarma.',
   `Fiabilité du classement par sujet : vérifiée sur ${nf(Q.n_reviews)} avis négatifs tirés au hasard et annotés un par un (par une IA, sans voir le résultat du programme). ${pc(Q.recall, 0)} des sujets réellement présents sont détectés, et ${pc(Q.precision, 0)} des sujets détectés sont corrects. Le moins fiable est « Mise à jour / Installation » (${pc(Q.by_theme['Mise à jour / Installation'].precision, 0)} de corrects) : certains avis disent seulement « j'ai installé l'appli » sans s'en plaindre.`,
   `Note ajustée : (somme des notes + ${P.prior_weight} × moyenne du secteur) ÷ (nombre d'avis + ${P.prior_weight}). Fourchettes : marge d'erreur à 95 % (méthode dite de Wilson).`,
-  `Tendance : note des ${P.trend_months} derniers mois (${W.trend_recent.split(' → ').map(dt).join(' → ')}) comparée aux ${P.trend_months} mois précédents (${W.trend_prev.split(' → ').map(dt).join(' → ')}), seulement si les deux périodes sont complètes et ont au moins ${P.min_reviews_window} avis chacune. En dessous de 0,05 point d'écart, la note est dite stable.`,
+  `Tendance : note des ${P.trend_months} derniers mois (${W.trend_recent.split(' → ').map(dt).join(' → ')}) comparée aux ${P.trend_months} mois précédents (${W.trend_prev.split(' → ').map(dt).join(' → ')}), seulement si les deux périodes sont complètes et ont au moins ${P.min_reviews_window} avis chacune. Une hausse ou une baisse n'est affichée que si sa marge d'erreur à 95 % exclut zéro et si elle atteint ${nf(P.trend_min_change, 2)} point ; sinon, la page indique « pas de changement net ».`,
   'Limites : les avis Play Store ne sont pas un sondage représentatif (les très contents et les très mécontents s\'expriment plus). Les applis présentes dans plusieurs pays (Wave, Airtel, Ecobank, BOA…) incluent des avis d\'autres pays : Google ne dit pas d\'où vient l\'auteur.',
 ].map(t => h('li', {text: t})));
 

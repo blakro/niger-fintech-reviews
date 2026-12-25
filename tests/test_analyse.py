@@ -96,6 +96,25 @@ def test_fichiers_publies_a_jour(tmp_path, monkeypatch):
         assert same, f"{name} n'est plus à jour : relancez python analysis/analyze_reviews.py"
 
 
+# ── Tendances ──
+def test_marge_d_erreur_d_un_ecart():
+    before, after = pd.Series([1, 5] * 50), pd.Series([1, 5, 5, 5] * 25)
+    d, lo, hi = A.mean_diff(before, after)
+    assert (round(d, 2), round(lo, 2), round(hi, 2)) == (1.0, 0.48, 1.52)
+    d, lo, hi = A.mean_diff(before[:10], after[:12])      # même écart, trop peu d'avis pour conclure
+    assert round(d, 2) == 1.0 and lo < 0 < hi
+
+
+def test_une_tendance_affichee_exclut_le_hasard(agg):
+    with_trend = [a for a in agg["by_app"] if a["trend"] is not None]
+    assert with_trend
+    for a in with_trend:
+        assert a["trend_lo"] <= a["trend"] <= a["trend_hi"], a["app_name"]
+        if a["trend_clear"]:
+            assert a["trend_lo"] >= 0 or a["trend_hi"] <= 0, a["app_name"]
+            assert abs(a["trend"]) >= A.TREND_MIN_CHANGE, a["app_name"]
+
+
 # ── Avis cités sur le tableau de bord ──
 def test_reperage_des_coordonnees():
     for text in ("appelez-moi au 90 12 34 56", "écrivez à moi@exemple.com", "voir https://exemple.com"):

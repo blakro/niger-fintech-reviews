@@ -37,6 +37,7 @@
   "prior_weight": 50,
   "min_reviews_window": 30,
   "trend_months": 6,
+  "trend_min_change": 0.05,
   "min_version_reviews": 40,
   "short_review_words": 3,
   "min_neg_for_matrix": 50
@@ -70,6 +71,9 @@
    "prev_avg": 3.04,
    "recent_avg": 3.23,
    "trend": 0.19,
+   "trend_lo": -0.18,
+   "trend_hi": 0.55,
+   "trend_clear": false,
    "n_neg": 2560,
    "top_pain": {
     "theme": "Connexion / Accès",
@@ -100,6 +104,9 @@
    "prev_avg": null,
    "recent_avg": null,
    "trend": null,
+   "trend_lo": null,
+   "trend_hi": null,
+   "trend_clear": null,
    "n_neg": 424,
    "top_pain": {
     "theme": "Forfaits / Bonus",
@@ -130,6 +137,9 @@
    "prev_avg": 4.69,
    "recent_avg": 4.74,
    "trend": 0.05,
+   "trend_lo": 0.01,
+   "trend_hi": 0.09,
+   "trend_clear": true,
    "n_neg": 136,
    "top_pain": {
     "theme": "Transactions / Argent",
@@ -164,6 +174,9 @@
    "prev_avg": null,
    "recent_avg": null,
    "trend": null,
+   "trend_lo": null,
+   "trend_hi": null,
+   "trend_clear": null,
    "n_neg": 262,
    "top_pain": {
     "theme": "Transactions / Argent",
@@ -194,6 +207,9 @@
    "prev_avg": 4.35,
    "recent_avg": 4.34,
    "trend": -0.01,
+   "trend_lo": -0.14,
+   "trend_hi": 0.13,
+   "trend_clear": false,
    "n_neg": 558,
    "top_pain": {
     "theme": "Transactions / Argent",
@@ -226,6 +242,9 @@
    "prev_avg": 4.28,
    "recent_avg": 4.42,
    "trend": 0.14,
+   "trend_lo": -0.01,
+   "trend_hi": 0.29,
+   "trend_clear": false,
    "n_neg": 654,
    "top_pain": {
     "theme": "Bugs / Plantages",
@@ -258,6 +277,9 @@
    "prev_avg": 4.31,
    "recent_avg": 4.52,
    "trend": 0.22,
+   "trend_lo": 0.06,
+   "trend_hi": 0.37,
+   "trend_clear": true,
    "n_neg": 174,
    "top_pain": {
     "theme": "Lenteur / Réseau",
@@ -293,6 +315,9 @@
    "prev_avg": 3.33,
    "recent_avg": 4.21,
    "trend": 0.87,
+   "trend_lo": 0.2,
+   "trend_hi": 1.55,
+   "trend_clear": true,
    "n_neg": 266,
    "top_pain": {
     "theme": "Connexion / Accès",
@@ -325,6 +350,9 @@
    "prev_avg": null,
    "recent_avg": null,
    "trend": null,
+   "trend_lo": null,
+   "trend_hi": null,
+   "trend_clear": null,
    "n_neg": 136,
    "top_pain": {
     "theme": "Inscription / Activation",
@@ -358,6 +386,9 @@
    "prev_avg": null,
    "recent_avg": null,
    "trend": null,
+   "trend_lo": null,
+   "trend_hi": null,
+   "trend_clear": null,
    "n_neg": 19,
    "top_pain": null,
    "ranked": true
@@ -384,6 +415,9 @@
    "prev_avg": null,
    "recent_avg": null,
    "trend": null,
+   "trend_lo": null,
+   "trend_hi": null,
+   "trend_clear": null,
    "n_neg": 55,
    "top_pain": {
     "theme": "Connexion / Accès",
@@ -414,6 +448,9 @@
    "prev_avg": null,
    "recent_avg": null,
    "trend": null,
+   "trend_lo": null,
+   "trend_hi": null,
+   "trend_clear": null,
    "n_neg": 18,
    "top_pain": null,
    "ranked": true
@@ -440,6 +477,9 @@
    "prev_avg": 3.79,
    "recent_avg": 4.0,
    "trend": 0.21,
+   "trend_lo": -0.38,
+   "trend_hi": 0.8,
+   "trend_clear": false,
    "n_neg": 32,
    "top_pain": {
     "theme": "Bugs / Plantages",
@@ -474,6 +514,9 @@
    "prev_avg": null,
    "recent_avg": null,
    "trend": null,
+   "trend_lo": null,
+   "trend_hi": null,
+   "trend_clear": null,
    "n_neg": 14,
    "top_pain": null,
    "ranked": false
@@ -500,6 +543,9 @@
    "prev_avg": null,
    "recent_avg": null,
    "trend": null,
+   "trend_lo": null,
+   "trend_hi": null,
+   "trend_clear": null,
    "n_neg": 20,
    "top_pain": {
     "theme": "Connexion / Accès",
@@ -541,6 +587,9 @@
    "prev_avg": null,
    "recent_avg": null,
    "trend": null,
+   "trend_lo": null,
+   "trend_hi": null,
+   "trend_clear": null,
    "n_neg": 10,
    "top_pain": null,
    "ranked": false
@@ -567,6 +616,9 @@
    "prev_avg": null,
    "recent_avg": null,
    "trend": null,
+   "trend_lo": null,
+   "trend_hi": null,
+   "trend_clear": null,
    "n_neg": 9,
    "top_pain": null,
    "ranked": false
@@ -593,6 +645,9 @@
    "prev_avg": null,
    "recent_avg": null,
    "trend": null,
+   "trend_lo": null,
+   "trend_hi": null,
+   "trend_clear": null,
    "n_neg": 1,
    "top_pain": null,
    "ranked": false
@@ -619,6 +674,9 @@
    "prev_avg": null,
    "recent_avg": null,
    "trend": null,
+   "trend_lo": null,
+   "trend_hi": null,
+   "trend_clear": null,
    "n_neg": 2,
    "top_pain": null,
    "ranked": false
@@ -645,6 +703,9 @@
    "prev_avg": null,
    "recent_avg": null,
    "trend": null,
+   "trend_lo": null,
+   "trend_hi": null,
+   "trend_clear": null,
    "n_neg": 0,
    "top_pain": null,
    "ranked": false

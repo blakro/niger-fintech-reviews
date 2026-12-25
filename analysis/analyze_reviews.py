@@ -35,6 +35,7 @@ MIN_REVIEWS_RANKING = 100   # en dessous, l'app n'entre pas dans le classement p
 PRIOR_WEIGHT = 50           # note ajustée : chaque app « démarre » avec 50 avis à la note moyenne du secteur
 MIN_REVIEWS_WINDOW = 30     # nb d'avis minimum pour publier une note sur une sous-période
 TREND_MONTHS = 6            # tendance : 6 derniers mois vs 6 mois précédents
+TREND_MIN_CHANGE = 0.05     # en dessous de 0,05 point, un écart est jugé trop petit pour compter
 MIN_VERSION_REVIEWS = 40    # une version d'app doit réunir ≥ 40 avis pour être analysée
 MIN_NEG_FOR_MATRIX = 50     # une app doit avoir ≥ 50 avis négatifs pour figurer dans la matrice app × thème
 QUOTES_MONTHS = 24          # fiche par application : on cite d'abord les avis des 24 derniers mois
@@ -232,6 +233,16 @@ def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
     centre = (p + z**2 / (2 * n)) / den
     half = z * math.sqrt(p * (1 - p) / n + z**2 / (4 * n**2)) / den
     return (100 * max(0.0, centre - half), 100 * min(1.0, centre + half))
+
+
+def mean_diff(before: pd.Series, after: pd.Series, z: float = 1.96) -> tuple[float, float, float]:
+    """Écart entre deux notes moyennes (après − avant) et sa marge d'erreur à 95 % (méthode de Welch).
+
+    Si la fourchette contient 0, l'écart peut n'être dû qu'au hasard des avis reçus.
+    """
+    d = after.mean() - before.mean()
+    half = z * math.sqrt(before.var() / len(before) + after.var() / len(after))
+    return (d, d - half, d + half)
 
 
 def r(x, nd: int = 2):
@@ -438,8 +449,9 @@ def main() -> None:
     agg["params"] = {
         "cap_per_app": CAP_PER_APP, "min_reviews_ranking": MIN_REVIEWS_RANKING,
         "prior_weight": PRIOR_WEIGHT, "min_reviews_window": MIN_REVIEWS_WINDOW,
-        "trend_months": TREND_MONTHS, "min_version_reviews": MIN_VERSION_REVIEWS,
-        "short_review_words": SHORT_REVIEW_WORDS, "min_neg_for_matrix": MIN_NEG_FOR_MATRIX,
+        "trend_months": TREND_MONTHS, "trend_min_change": TREND_MIN_CHANGE,
+        "min_version_reviews": MIN_VERSION_REVIEWS, "short_review_words": SHORT_REVIEW_WORDS,
+        "min_neg_for_matrix": MIN_NEG_FOR_MATRIX,
     }
     agg["windows"] = {
         "common_start": str(window_start.date()), "common_end": str(end.date()),
@@ -460,6 +472,7 @@ def main() -> None:
         recent = g[g["at"] > trend_mid]
         prev_complete = (not c["capped"]) or c["first"] <= trend_start
         trend_ok = prev_complete and len(prev) >= MIN_REVIEWS_WINDOW and len(recent) >= MIN_REVIEWS_WINDOW
+        d, d_lo, d_hi = mean_diff(prev["score"], recent["score"]) if trend_ok else (None, None, None)
         top_pain = main_complaint(gn, pain) if len(gn) >= 20 else None
         tpl = templated_by_app["mean"].get(app) if templated_by_app["size"].get(app, 0) >= 20 else None
         rows.append({
@@ -473,7 +486,9 @@ def main() -> None:
             "window_pct_neg": r(pct(w["is_neg"]), 1) if len(w) >= MIN_REVIEWS_WINDOW else None,
             "prev_avg": r(prev["score"].mean()) if trend_ok else None,
             "recent_avg": r(recent["score"].mean()) if trend_ok else None,
-            "trend": r(recent["score"].mean() - prev["score"].mean()) if trend_ok else None,
+            "trend": r(d), "trend_lo": r(d_lo), "trend_hi": r(d_hi),
+            # hausse ou baisse « nette » : la marge d'erreur exclut 0 ET l'écart est assez grand pour compter
+            "trend_clear": bool((d_lo > 0 or d_hi < 0) and abs(d) >= TREND_MIN_CHANGE) if trend_ok else None,
             "n_neg": len(gn), "top_pain": top_pain,
             "ranked": b["n"] >= MIN_REVIEWS_RANKING,
         })
